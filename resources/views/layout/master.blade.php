@@ -135,7 +135,7 @@
                 </li>
                 <li>
                     <a href="/hospital-design-quotation" class="menu-item {{ Request::is('hospital-design-quotation') ? 'active' : '' }}">
-                        <i class="bi bi-hospital"></i> Hospital Design
+                        <i class="bi bi-hospital"></i> Healthcare Design
                     </a>
                 </li>
             </ul>

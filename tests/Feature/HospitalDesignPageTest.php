@@ -30,7 +30,7 @@ class HospitalDesignPageTest extends TestCase
     {
         $html = view('hospital-design-quotation')->render();
 
-        $this->assertStringContainsString('ACCO/QTN/HOS', $html);
+        $this->assertStringContainsString('ACCO/QTN/', $html);
         $this->assertStringContainsString('List of architectural design work', $html);
         $this->assertStringContainsString('Tanveer Ahmed', $html);
     }

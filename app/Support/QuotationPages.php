@@ -11,12 +11,12 @@ class QuotationPages
     const PAGES = [
         'house'    => ['label' => 'House construction', 'short' => 'House',    'url' => '/house-construction-cost-calculator', 'icon' => 'bi-house-door'],
         'plaza'    => ['label' => 'Commercial plaza',   'short' => 'Plaza',    'url' => '/commercial-plaza-cost-calculator',   'icon' => 'bi-building'],
-        'hospital' => ['label' => 'Hospital design',    'short' => 'Hospital', 'url' => '/hospital-design-quotation',          'icon' => 'bi-hospital'],
+        'hospital' => ['label' => 'Healthcare & interior design', 'short' => 'Healthcare', 'url' => '/hospital-design-quotation', 'icon' => 'bi-hospital'],
     ];
 
     // matched against the category title, case-insensitive; first match wins
     const KEYWORDS = [
-        'hospital' => ['hospital', 'clinic', 'medical', 'health'],
+        'hospital' => ['hospital', 'clinic', 'medical', 'health', 'pharmacy', 'day care', 'interior', 'physiotherapy', 'rehabilitation'],
         'plaza'    => ['commercial', 'plaza', 'shop', 'office', 'mall'],
         'house'    => ['residential', 'house', 'home', 'villa'],
     ];

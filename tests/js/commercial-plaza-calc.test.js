@@ -34,10 +34,10 @@ test("1. simple ground-floor project", () => {
   assert.equal(e.a.total, 1800);
   assert.equal(e.gray, 6660000);                 // 1,800 × 3,700
   const t = C.estimate(bare());
-  assert.equal(t.fin, 5400000);                  // 1,800 × 3,000
-  assert.equal(t.build, 12060000);
+  assert.equal(t.fin, 3600000);                  // 1,800 × 2,000
+  assert.equal(t.build, 10260000);
   assert.equal(t.fee.fee, 1500000);              // 1,800 × 220 = 396,000 < minimum
-  assert.equal(t.total, 13560000);
+  assert.equal(t.total, 11760000);
 });
 
 // ── 2. G+4 ────────────────────────────────────────────────────────────
@@ -46,9 +46,9 @@ test("2. ground plus four floors", () => {
   assert.equal(e.a.up, 9000);                    // 5 × 1,800
   assert.equal(e.a.roof, 350);                   // mumty 275 + lift room 75
   assert.equal(e.gray, 34770000);                // 9,000 × 3,700 + 350 × 4,200
-  assert.equal(e.fin, 27665000);                 // 9,000 × 3,000 + 350 × 1,900
+  assert.equal(e.fin, 18665000);                 // 9,000 × 2,000 + 350 × 1,900
   assert.equal(e.fee.fee, 2057000);              // 9,350 × 220
-  assert.equal(e.total, 64492000);
+  assert.equal(e.total, 55492000);
 });
 
 // ── 3. one basement ───────────────────────────────────────────────────
@@ -58,9 +58,9 @@ test("3. one basement uses basement rates, never above-ground rates", () => {
   assert.equal(bg.rate, 6500);
   assert.equal(bg.amt, 11700000);                // 1,800 × 6,500
   assert.equal(e.gray, 18360000);                // + ground 1,800 × 3,700
-  assert.equal(e.fin, 10800000);                 // shops: (1,800 + 1,800) × 3,000
+  assert.equal(e.fin, 7200000);                  // shops: (1,800 + 1,800) × 2,000
   const park = C.estimate(bare({b:1, bmtUse:"park"}));
-  assert.equal(park.fin, 7740000);               // 1,800 × 1,300 + 1,800 × 3,000
+  assert.equal(park.fin, 5940000);               // 1,800 × 1,300 + 1,800 × 2,000
 });
 
 // ── 4. mezzanine ──────────────────────────────────────────────────────
@@ -126,21 +126,35 @@ test("9. shell and core", () => {
 });
 test("10. turnkey, standard finishing", () => {
   const e = C.estimate(cfg());
-  assert.equal(e.fin, 36575000);                 // 10,170×3,000 + 1,800×3,000 + 350×1,900
-  assert.equal(e.build, 87374000);
+  assert.equal(e.fin, 24605000);                 // 11,970×2,000 + 350×1,900
+  assert.equal(e.build, 75404000);
 });
 test("11. turnkey, premium finishing", () => {
   const e = C.estimate(cfg({level:"prem"}));
-  assert.equal(e.fin, 66500000);                 // 10,170×5,500 + 1,800×5,500 + 350×1,900
-  assert.equal(e.build, 117299000);
+  assert.equal(e.fin, 42560000);                 // 11,970×3,500 + 350×1,900
+  assert.equal(e.build, 93359000);
+});
+test("A+ finishing uses its own default rate", () => {
+  const e = C.estimate(cfg({level:"aplus"}));
+  const line = e.lines.find(item => item.label.startsWith("A+ finishing"));
+  assert.equal(line.rate, 2500);
+  assert.equal(line.amt, 10170 * 2500);
+  assert.equal(e.fin, 30590000);                 // 11,970×2,500 + 350×1,900
 });
 
 // ── 12. custom rates ──────────────────────────────────────────────────
 test("12. custom rates replace every standard rate", () => {
-  const rates = {g:4000, bg:7000, mg:4500, sc:2000, fs:3200, fp:6000, bp:1500};
+  const rates = {...C.STD, g:4000, bg:7000, mg:4500, sc:2000, fs:3200, fp:6000, bp:1500};
   const e = C.estimate(cfg({rates, bmtUse:"park"}));
   assert.equal(e.gray, 54855000);                // 1,800×7,000 + 10,170×4,000 + 350×4,500
   assert.equal(e.fin, 35944000);                 // 10,170×3,200 + 1,800×1,500 + 350×2,000
+});
+
+test("custom rates preserve an entered whole-rupee rate", () => {
+  const e = C.estimate(cfg({level:"prem", rates:{...C.STD, fp:2500}}));
+  const premium = e.lines.find(line => line.label.startsWith("Premium finishing"));
+  assert.equal(premium.rate, 2500);
+  assert.equal(premium.amt, premium.qty * 2500);
 });
 
 // ── 13–15. design fee ─────────────────────────────────────────────────
@@ -158,7 +172,7 @@ test("15. design fee below the minimum, and exactly at it", () => {
   assert.deepEqual(C.designFeeOf(5000, {sft:220, min:1500000}), {fee:1500000, raw:1100000, atMin:true});
   assert.deepEqual(C.designFeeOf(5000, {sft:300, min:1500000}), {fee:1500000, raw:1500000, atMin:false});
   assert.equal(C.estimate(cfg({design:false})).fee, null);
-  assert.equal(C.estimate(cfg({design:false})).total, 87374000);
+  assert.equal(C.estimate(cfg({design:false})).total, 75404000);
 });
 
 // ── 16. add-ons ───────────────────────────────────────────────────────
@@ -169,22 +183,33 @@ test("16. add-ons are counted exactly once", () => {
   // facade 30 ft × (17 + 11 × 4 + 3 = 64 ft) = 1,920 SFT × 3,500 = 6,720,000 · ramp unavailable on 1,800 SFT
   assert.deepEqual(e.ads.map(l => [l.id, l.amt]), [["lift", 3600000], ["falarm", 739200], ["facade", 6720000]]);
   assert.equal(e.addT, 11059200);
-  assert.equal(e.contract, 98433200);            // 87,374,000 + 11,059,200
-  assert.equal(e.total, 101143600);              // + design 2,710,400
+  assert.equal(e.contract, 86463200);            // 75,404,000 + 11,059,200
+  assert.equal(e.total, 89173600);               // + design 2,710,400
   assert.equal(e.total - e.feeT - e.build, e.addT);
   const typed = C.estimate(cfg({ads:{falarm:{on:true, qty:10000, rate:75}}}));
   assert.equal(typed.addT, 750000);              // typed quantity and rate win
+});
+
+test("add-on option rates follow the selected option and allow manual overrides", () => {
+  const rates = {6:3000000, 8:3600000, 10:4500000, 13:5500000};
+  for(const [opt, rate] of Object.entries(rates)){
+    const e = C.estimate(cfg({ads:{lift:{on:true, opt, qty:1}}}));
+    assert.equal(e.ads[0].rate, rate, `${opt}-person lift`);
+    assert.equal(e.ads[0].amt, rate);
+  }
+  const custom = C.estimate(cfg({ads:{lift:{on:true, opt:"6", qty:1, rate:4200000}}}));
+  assert.equal(custom.ads[0].rate, 4200000);
 });
 
 // ── 17. city settings ─────────────────────────────────────────────────
 test("17. city factors, rounded half-up to Rs 10", () => {
   assert.deepEqual(C.cityRates(LHR), C.STD);
   // Islamabad: g 3,700×1.075 = 3,977.5 → 3,980 · bg 6,500×1.15 = 7,475 → 7,480 · mg 4,515 → 4,520
-  //            sc 1,995 → 2,000 · fs 3,150 · fp 5,775 → 5,780 · bp 1,365 → 1,370
-  assert.deepEqual(C.cityRates(C.byId(C.CITIES, "isb")), {g:3980, bg:7480, mg:4520, sc:2000, fs:3150, fp:5780, bp:1370});
+  //            sc 1,995 → 2,000 · fs 2,100 · fa 2,625 → 2,630 · fp 3,675 → 3,680 · bp 1,365 → 1,370
+  assert.deepEqual(C.cityRates(C.byId(C.CITIES, "isb")), {g:3980, bg:7480, mg:4520, sc:2000, fs:2100, fa:2630, fp:3680, bp:1370});
   // Karachi: g 3,422.5 → 3,420 · bg 7,637.5 → 7,640 · mg 3,885 → 3,890 · sc 1,947.5 → 1,950
-  //          fs 3,075 → 3,080 · fp 5,637.5 → 5,640 · bp 1,332.5 → 1,330
-  assert.deepEqual(C.cityRates(C.byId(C.CITIES, "khi")), {g:3420, bg:7640, mg:3890, sc:1950, fs:3080, fp:5640, bp:1330});
+  //          fs 2,050 · fa 2,562.5 → 2,560 · fp 3,587.5 → 3,590 · bp 1,332.5 → 1,330
+  assert.deepEqual(C.cityRates(C.byId(C.CITIES, "khi")), {g:3420, bg:7640, mg:3890, sc:1950, fs:2050, fa:2560, fp:3590, bp:1330});
   const isb = C.estimate(cfg({scope:"gray", rates:C.cityRates(C.byId(C.CITIES, "isb"))}));
   assert.equal(isb.gray, 1800*7480 + 10170*3980 + 350*4520);
 });
@@ -277,6 +302,19 @@ test("23. every schedule totals 100% and its amounts total the contract", () => 
     assert.equal(amts.reduce((t, x) => t + x, 0), Math.round(total));
     assert.ok(amts[amts.length - 1] >= 0);
   }
+});
+
+test("construction payment schedules consolidate milestones without changing their totals", () => {
+  const turnkey = C.payStages(cfg());
+  const gray = C.payStages(cfg({scope:"gray"}));
+  assert.equal(turnkey.length, 7);
+  assert.equal(gray.length, 6);
+  assert.equal(turnkey[2][0], "All floor slabs, roof, mumty and machine room complete");
+  [turnkey, gray].forEach(stages => {
+    assert.equal(stages.reduce((total, stage) => total + stage[1], 0), 100);
+    assert.ok(stages.every(stage => stage[1] > 0));
+  });
+  assert.equal(C.stageAmounts(87374000, turnkey).reduce((total, amount) => total + amount, 0), 87374000);
 });
 
 // ── reference data: DHA bylaw envelopes match the research PDF ────────

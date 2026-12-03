@@ -16,8 +16,8 @@
 
   // ── 2026 commercial base rates, Lahore, Rs per SFT ──
   // g gray above ground · bg basement gray · mg mumty & lift machine room gray
-  // sc shell & core finishing · fs standard finishing · fp premium finishing · bp basement parking finishing
-  var STD    = {g:3700, bg:6500, mg:4200, sc:1900, fs:3000, fp:5500, bp:1300};
+  // sc shell & core finishing · fs standard finishing · fa A+ finishing · fp premium finishing · bp basement parking finishing
+  var STD    = {g:3700, bg:6500, mg:4200, sc:1900, fs:2000, fa:2500, fp:3500, bp:1300};
   var DESIGN = {sft:220, min:1500000};   // design fee per SFT of total covered area, with a minimum
   var LMR_AREA = 75;
   var MAX = {b:5, u:60};
@@ -150,7 +150,7 @@
   // which would wrongly round down to 7470 instead of 7480.
   function cityRates(city){
     var f = city.f, r = function(v, k){ return Math.round(v * Math.round(k * 1000) / 10000) * 10; };
-    return {g:r(STD.g, f.g), bg:r(STD.bg, f.b), mg:r(STD.mg, f.g), sc:r(STD.sc, f.fin), fs:r(STD.fs, f.fin), fp:r(STD.fp, f.fin), bp:r(STD.bp, f.fin)};
+    return {g:r(STD.g, f.g), bg:r(STD.bg, f.b), mg:r(STD.mg, f.g), sc:r(STD.sc, f.fin), fs:r(STD.fs, f.fin), fa:r(STD.fa, f.fin), fp:r(STD.fp, f.fin), bp:r(STD.bp, f.fin)};
   }
 
   // ── input safety ──────────────────────────────
@@ -241,12 +241,15 @@
 
   // ── construction cost ─────────────────────────
   function levelName(cfg){
-    return cfg.scope === "shell" ? "Shell & core finishing" : (cfg.level === "prem" ? "Premium finishing" : "Standard finishing");
+    return cfg.scope === "shell" ? "Shell & core finishing"
+      : cfg.level === "prem" ? "Premium finishing"
+      : cfg.level === "aplus" ? "A+ finishing" : "Standard finishing";
   }
   // finishing rates by floor group: above ground at the selected level; basement at the parking rate
   // or the same level; mumty and machine room always at the shell & core rate
   function finRates(cfg){
-    var r = cfg.rates, up = cfg.scope === "shell" ? r.sc : (cfg.level === "prem" ? r.fp : r.fs);
+    var r = cfg.rates, up = cfg.scope === "shell" ? r.sc
+      : cfg.level === "prem" ? r.fp : cfg.level === "aplus" ? r.fa : r.fs;
     return {up:up, bmt: cfg.bmtUse === "park" ? r.bp : up, roof:r.sc};
   }
   //   gray      = basement SFT × bg + above-ground SFT × g + roof SFT × mg          (all construction scopes)
@@ -267,6 +270,7 @@
       if(a.up) L.push({g:"fin", label:name + " — ground, mezzanine and upper floors", qty:a.up, rate:f.up,
         desc: cfg.scope === "shell" ? "Facade, lobby, stairs, corridors, common washrooms, risers; units left bare"
             : cfg.level === "prem" ? "Premium finishes to every unit and common area"
+            : cfg.level === "aplus" ? "A+ finishes to every unit and common area"
             : "Tiles, paint, ceilings, glazing, shopfronts, washrooms, electrical and plumbing to every unit"});
       if(a.bmt) L.push({g:"fin", label:"Basement finishing — " + (cfg.bmtUse === "park" ? "parking" : "shops / offices"),
         qty:a.bmt, rate:f.bmt,
@@ -327,11 +331,11 @@
   }
 
   // ── payment schedule ──────────────────────────
-  // head and tail stages are fixed; what is left is shared equally by the mezzanine and upper slabs
+  // Detailed phase percentages are preserved but grouped into fewer quote milestones.
   function payStages(cfg){
     if(cfg.scope === "none") return [];
     var gray = cfg.scope === "gray", shell = cfg.scope === "shell", hasB = cfg.b > 0;
-    var slabs = (cfg.m ? 1 : 0) + cfg.u, s = [], i;
+    var slabs = (cfg.m ? 1 : 0) + cfg.u, s = [], slabStages = [], i;
     s.push(["Mobilisation advance — on signing, against bank guarantee or post-dated cheques", 10]);
     if(hasB){
       s.push(["Excavation, shoring and basement raft / foundation complete", cfg.b > 3 ? 6 : 8]);
@@ -360,12 +364,26 @@
       var poolT = Math.round(pool * 10), baseT = Math.floor(poolT / slabs), rem = poolT - baseT * slabs;
       for(i = 0; i < slabs; i++){
         var lbl = (cfg.m && i === 0) ? "Mezzanine slab cast" : ordinal(cfg.m ? i : i + 1) + " floor slab cast";
-        s.push([lbl, (baseT + (i < rem ? 1 : 0)) / 10]);
+        slabStages.push([lbl, (baseT + (i < rem ? 1 : 0)) / 10]);
       }
     } else {
       s[s.length - 1][1] += pool;
     }
-    return s.concat(tail);
+    var grouped = [
+      s[0],
+      ["Foundation and basement works complete", sum(s.slice(1))],
+      ["All floor slabs, roof, mumty and machine room complete", sum(slabStages) + tail[0][1]],
+      tail[1]
+    ];
+    if(gray){
+      grouped.push(tail[2], tail[3]);
+    } else {
+      grouped.push([
+        shell ? "MEP, facade and common-area finishes complete" : "MEP, facade and internal finishes complete",
+        tail[2][1] + tail[3][1] + tail[4][1]
+      ], tail[5], tail[6]);
+    }
+    return grouped;
   }
   // amounts per stage in whole rupees; the last stage absorbs rounding so the stages sum to the total
   function stageAmounts(total, stages){
