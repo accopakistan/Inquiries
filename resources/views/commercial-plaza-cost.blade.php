@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="@modernAsset('assets/img/Favicon.png')">
 <title>Commercial Plaza Design &amp; Construction Cost 2026 | Ahmed Construction Company (ACCO)</title>
 <meta name="description" content="2026 commercial plaza design and construction cost guide for Pakistan by Ahmed Construction Company (ACCO). Gray structure Rs 3,700/sft, basement Rs 6,500/sft, finishing from Rs 1,900/sft. Estimator for any city and any society — DHA, Bahria Town, LDA, CDA and private schemes.">
 <meta name="robots" content="index, follow">
@@ -12,7 +13,9 @@
 <meta property="og:description" content="2026 plaza construction rates, bylaw references and a live estimator with PDF quotation, for any city and society in Pakistan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="@modernAsset('css/acco-calculators.css')?v={{ filemtime(public_path('css/acco-calculators.css')) }}">
+<style id="acco-quote-style">{!! file_get_contents(public_path('css/acco-quotation-doc.css')) !!}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,503 +45,13 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"What is the commercial plaza construction rate in Pakistan in 2026?","acceptedAnswer":{"@type":"Answer","text":"In Lahore, gray structure is about Rs 3,700 per square foot above ground and Rs 6,500 per square foot for the basement. Finishing is Rs 1,900 per square foot for shell and core, Rs 3,000 for standard finishing and Rs 5,500 for premium finishing. Islamabad and Rawalpindi run about 5 to 10 percent higher on gray structure; Karachi about 5 to 10 percent lower."}},
+    {"@type":"Question","name":"What is the commercial plaza construction rate in Pakistan in 2026?","acceptedAnswer":{"@type":"Answer","text":"In Lahore, gray structure is about Rs 3,700 per square foot above ground and Rs 6,500 per square foot for the basement. Finishing is Rs 1,900 per square foot for shell and core, Rs 2,000 for standard, Rs 2,500 for A+ and Rs 3,500 for premium finishing. Islamabad and Rawalpindi run about 5 to 10 percent higher on gray structure; Karachi about 5 to 10 percent lower."}},
     {"@type":"Question","name":"How many floors can I build on a commercial plot?","acceptedAnswer":{"@type":"Answer","text":"It depends on the society and the plot. In DHA Lahore, 4 and 8 Marla plots are allowed B+G+M+2F in Phases I to IV and B+G+M+4F from Phase V. LDA commercial centres allow B+G+5 on 4 to 8 Marla. CDA controls commercial plots by floor area ratio rather than floor count. Bahria Town sets floors per plot."}},
     {"@type":"Question","name":"How much does commercial plaza design cost?","acceptedAnswer":{"@type":"Answer","text":"Architectural, structural and MEP design for a commercial plaza is charged at Rs 220 per square foot of covered area, with a minimum of Rs 1,500,000 for small plazas."}},
-    {"@type":"Question","name":"Should I build shell and core or fully finished?","acceptedAnswer":{"@type":"Answer","text":"Shell and core saves about Rs 1,100 per square foot against standard finishing and lets tenants fit out to their own brand. Full finishing rents faster for small offices."}}
+    {"@type":"Question","name":"Should I build shell and core or fully finished?","acceptedAnswer":{"@type":"Answer","text":"Shell and core is about Rs 100 per square foot below standard finishing and lets tenants fit out to their own brand. Full finishing rents faster for small offices."}}
   ]
 }
 </script>
-<style>
-:root{
-  --ink:#08182F;
-  --navy:#003478;
-  --blue:#1A6FC4;
-  --blue-bright:#0057B8;
-  --paper:#FFFFFF;
-  --mist:#F2F5FA;
-  --line:#D6E0EE;
-  --line-strong:#B4C6DE;
-  --text:#222222;
-  --muted:#5A6B82;
-  --maxw:1140px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{
-  margin:0;background:var(--paper);color:var(--text);
-  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
-  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
-}
-h1,h2,h3,h4{font-family:"Archivo",system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-0.02em;color:var(--ink)}
-p{margin:0 0 1em}
-a{color:var(--blue-bright)}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-
-/* ── eyebrow / dimension label ─────────────────────────── */
-.eyebrow{
-  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--blue);margin:0 0 14px;display:flex;align-items:center;gap:10px;
-}
-.eyebrow::after{content:"";flex:1;height:1px;background:var(--line);max-width:120px}
-.dark .eyebrow{color:#7FB2E8}
-.dark .eyebrow::after{background:rgba(255,255,255,.18)}
-
-/* ── timeline ─────────────────────────────────────────── */
-section.dark .tablewrap{border-color:rgba(255,255,255,.2)}
-section.dark table tbody tr:nth-child(even){background:rgba(255,255,255,.04)}
-section.dark table tbody tr:hover{background:rgba(255,255,255,.08)}
-section.dark table td{color:#DCE7F4;border-bottom-color:rgba(255,255,255,.13)}
-section.dark table td.name{color:#7FB2E8}
-ol.timeline{list-style:none;margin:34px 0 22px;padding:0;counter-reset:tl}
-ol.timeline li{display:grid;grid-template-columns:86px 1fr;gap:22px;padding:20px 0;border-top:1px solid rgba(255,255,255,.14);align-items:start}
-ol.timeline li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
-.tl-pct{font-family:"Archivo";font-weight:800;font-size:26px;color:#5FA3E8;letter-spacing:-.03em;line-height:1;padding-top:2px}
-.tl-body h4{font-size:17px;color:#fff;margin-bottom:5px}
-.tl-body p{font-size:14px;color:#A9C2DC;margin:0;line-height:1.55;max-width:74ch}
-@media(max-width:600px){ol.timeline li{grid-template-columns:1fr;gap:8px}}
-
-/* ── faq ──────────────────────────────────────────────── */
-.faq{margin-top:32px;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{
-  cursor:pointer;list-style:none;padding:18px 40px 18px 0;position:relative;
-  font-family:"Archivo";font-weight:600;font-size:17px;color:var(--ink);
-}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{
-  content:"+";position:absolute;right:8px;top:15px;font-family:"IBM Plex Mono";
-  font-size:22px;color:var(--blue);font-weight:400;line-height:1;
-}
-.faq details[open] summary::after{content:"−"}
-.faq summary:hover{color:var(--blue-bright)}
-.faq .ans{padding:0 40px 20px 0;font-size:15px;color:#3B4A5E;max-width:78ch}
-.faq .ans p{margin:0 0 .8em}
-.faq .ans p:last-child{margin:0}
-
-/* ── cities ───────────────────────────────────────────── */
-.citygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
-.citycell{background:#fff;padding:18px 16px}
-.citycell b{display:block;font-family:"Archivo";font-weight:700;font-size:15.5px;color:var(--navy);margin-bottom:4px}
-.citycell span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
-@media(max-width:900px){.citygrid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.citygrid{grid-template-columns:repeat(2,1fr)}}
-
-/* ── header ───────────────────────────────────────────── */
-header.bar{
-  position:sticky;top:0;z-index:50;background:rgba(8,24,47,.94);
-  backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);
-}
-.bar .wrap{display:flex;align-items:center;gap:24px;height:62px}
-.logo{display:flex;align-items:baseline;gap:9px;color:#fff;text-decoration:none;font-family:"Archivo";font-weight:800;font-size:19px;letter-spacing:-.01em}
-.logo span{font-family:"IBM Plex Mono";font-weight:400;font-size:10.5px;letter-spacing:.16em;color:#8FB8E4;text-transform:uppercase}
-nav.links{margin-left:auto;display:flex;gap:22px}
-nav.links a{color:#C9DAF0;text-decoration:none;font-size:13.5px;font-weight:500}
-nav.links a:hover{color:#fff}
-.btn{
-  display:inline-block;background:var(--blue-bright);color:#fff;text-decoration:none;
-  font-weight:600;font-size:14px;padding:11px 20px;border-radius:2px;border:1px solid var(--blue-bright);
-  transition:background .18s ease;
-}
-.btn:hover{background:#0068D8;border-color:#0068D8}
-.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.btn.ghost:hover{background:rgba(255,255,255,.1)}
-@media(max-width:900px){nav.links{display:none}}
-
-/* ── hero ─────────────────────────────────────────────── */
-.hero{
-  background:var(--ink);color:#EAF1FA;padding:76px 0 0;position:relative;overflow:hidden;
-}
-.hero::before{
-  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
-  background-image:linear-gradient(rgba(122,166,220,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(122,166,220,.09) 1px,transparent 1px);
-  background-size:44px 44px;
-  mask-image:radial-gradient(ellipse 90% 70% at 70% 20%,#000,transparent 75%);
-  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 70% 20%,#000,transparent 75%);
-}
-.hero .wrap{position:relative}
-.hero h1{
-  color:#fff;font-size:clamp(38px,6.2vw,72px);font-weight:800;max-width:15ch;margin:0 0 20px;
-}
-.hero h1 em{font-style:normal;color:#5FA3E8}
-.hero .lede{font-size:clamp(16px,2vw,19px);color:#B7CBE2;max-width:60ch;margin-bottom:34px}
-.year-tag{
-  display:inline-block;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.2em;
-  border:1px solid rgba(127,178,232,.45);color:#9FC6EC;padding:6px 12px;margin-bottom:26px;
-}
-
-/* rate plates */
-.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);margin-top:8px;border:1px solid rgba(255,255,255,.14)}
-.rate{background:var(--ink);padding:26px 24px}
-.rate.opt .val{font-size:clamp(22px,2.6vw,27px)}
-.rate.opt .val + .val{margin-top:10px}
-@media(max-width:980px){.rates{grid-template-columns:repeat(2,minmax(0,1fr))}.rate.opt{grid-column:1 / -1}}
-.rate .lbl{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FB8E4;margin-bottom:10px}
-.rate .val{font-family:"Archivo";font-weight:800;font-size:clamp(30px,4.6vw,44px);color:#fff;line-height:1;letter-spacing:-.03em}
-.rate .val small{font-family:"IBM Plex Mono";font-weight:400;font-size:13px;color:#9FC6EC;letter-spacing:0;margin-left:6px}
-.rate .sub{font-size:13.5px;color:#A9C2DC;margin-top:8px}
-@media(max-width:620px){.rates{grid-template-columns:1fr}}
-
-.citystrip{
-  margin-top:56px;border-top:1px solid rgba(255,255,255,.13);padding:16px 0 20px;
-  display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;
-}
-.citystrip b{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7FB2E8;font-weight:500}
-.citystrip span{font-size:13.5px;color:#AFC7E0}
-
-/* ── sections ─────────────────────────────────────────── */
-section{padding:78px 0;border-top:1px solid var(--line)}
-section.tint{background:var(--mist)}
-section.dark{background:var(--ink);color:#DCE7F4;border-top:none}
-section.dark h2,section.dark h3{color:#fff}
-h2{font-size:clamp(27px,3.7vw,40px);font-weight:700;margin-bottom:16px}
-h3{font-size:19px;font-weight:700;margin-bottom:10px}
-.section-lede{font-size:17px;color:var(--muted);max-width:66ch}
-.dark .section-lede{color:#A9C2DC}
-
-/* ── estimator (signature) ────────────────────────────── */
-.est{display:grid;grid-template-columns:1.05fr 1fr;gap:0;border:1px solid var(--line-strong);background:#fff;margin-top:34px}
-.est-controls{padding:30px;border-right:1px solid var(--line)}
-.est-out{padding:30px;background:var(--ink);color:#fff}
-@media(max-width:880px){.est{grid-template-columns:1fr}.est-controls{border-right:none;border-bottom:1px solid var(--line)}}
-
-.ctrl-label{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:block}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
-.chip{
-  font-family:"IBM Plex Mono";font-size:13px;padding:9px 13px;border:1px solid var(--line-strong);
-  background:#fff;color:var(--navy);cursor:pointer;border-radius:2px;transition:all .15s ease;
-}
-.chip:hover{border-color:var(--blue)}
-.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.chip:focus-visible,.seg button:focus-visible,input:focus-visible,.tab:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-
-.field{margin-bottom:22px}
-.field input[type=number]{
-  width:100%;font-family:"IBM Plex Mono";font-size:19px;padding:12px 14px;
-  border:1px solid var(--line-strong);border-radius:2px;color:var(--ink);background:#fff;
-}
-.field .hint{font-size:12.5px;color:var(--muted);margin-top:7px}
-.seg{display:flex;border:1px solid var(--line-strong);border-radius:2px;overflow:hidden}
-.seg button{
-  flex:1;padding:11px 8px;background:#fff;border:0;border-right:1px solid var(--line);
-  font-family:"IBM Plex Sans";font-size:13.5px;font-weight:500;color:var(--navy);cursor:pointer;
-}
-.seg button:last-child{border-right:0}
-.seg button[aria-pressed="true"]{background:var(--blue-bright);color:#fff}
-.d-pay-rows{display:grid;gap:8px;margin-top:12px}
-.d-pay-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 36px;gap:8px;align-items:center}
-.d-pay-row input{width:100%;min-width:0}
-.d-pay-row button{height:38px;border:1px solid var(--line-strong);background:#fff;color:var(--muted);font-size:20px;cursor:pointer}
-.d-pay-row button:hover{color:#B3261E;border-color:#B3261E}
-
-.plotdraw{margin-top:8px;border-top:1px dashed var(--line-strong);padding-top:18px}
-.plotdraw svg{width:100%;height:auto;max-height:210px;display:block}
-
-/* estimator output */
-.out-row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.13);gap:12px}
-.out-row .k{font-size:14px;color:#A9C2DC}
-.out-row .k em{font-style:normal;display:block;font-family:"IBM Plex Mono";font-size:11px;color:#7FA0C4;letter-spacing:.05em}
-.out-row .v{font-family:"IBM Plex Mono";font-size:17px;color:#fff;white-space:nowrap}
-.total{margin-top:22px;padding-top:20px;border-top:2px solid var(--blue)}
-.total .k{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FB8E4;margin-bottom:8px}
-.total .big{font-family:"Archivo";font-weight:800;font-size:clamp(30px,4.4vw,42px);letter-spacing:-.03em;line-height:1.05;color:#fff}
-.total .alt{font-family:"IBM Plex Mono";font-size:14px;color:#7FB2E8;margin-top:8px}
-.split{display:flex;height:8px;margin:20px 0 8px;background:rgba(255,255,255,.12)}
-.split i{display:block;height:100%}
-.split .g{background:#5FA3E8}
-.split .f{background:#0057B8}
-.legend{display:flex;gap:18px;font-size:12px;color:#A9C2DC;font-family:"IBM Plex Mono"}
-.legend s{text-decoration:none;display:inline-block;width:9px;height:9px;margin-right:6px}
-.disclaim{font-size:12px;color:#7FA0C4;margin-top:22px;line-height:1.55}
-
-/* ── tables ───────────────────────────────────────────── */
-.tablewrap{overflow-x:auto;border:1px solid var(--line-strong);background:#fff;margin-top:30px}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px}
-thead th{
-  background:var(--navy);color:#fff;font-family:"IBM Plex Mono";font-size:11px;
-  letter-spacing:.13em;text-transform:uppercase;font-weight:500;border-bottom:0;
-}
-tbody tr:nth-child(even){background:#F7FAFD}
-tbody tr:hover{background:#EDF3FA}
-td.num,th.num{text-align:right;font-family:"IBM Plex Mono";font-variant-numeric:tabular-nums}
-td.name{font-weight:600;color:var(--navy);white-space:nowrap}
-tfoot td{background:var(--mist);font-weight:600;color:var(--navy);border-bottom:0}
-.tbl-note{font-size:12.5px;color:var(--muted);margin-top:12px}
-
-/* ── scope cards ──────────────────────────────────────── */
-.two{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:34px}
-@media(max-width:820px){.two{grid-template-columns:1fr}}
-.card{border:1px solid var(--line-strong);background:#fff;padding:28px}
-.card .price{font-family:"Archivo";font-weight:800;font-size:32px;color:var(--navy);letter-spacing:-.03em;margin:6px 0 4px}
-.card .price small{font-family:"IBM Plex Mono";font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:6px}
-ul.check{list-style:none;padding:0;margin:18px 0 0;columns:2;column-gap:22px}
-ul.check li{font-size:14px;padding:5px 0 5px 22px;position:relative;break-inside:avoid;color:#3B4A5E}
-ul.check li::before{
-  content:"";position:absolute;left:0;top:12px;width:11px;height:2px;background:var(--blue);
-}
-@media(max-width:520px){ul.check{columns:1}}
-
-/* ── variables grid ───────────────────────────────────── */
-.grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
-.grid3 .cell{background:#fff;padding:22px 20px}
-.grid3 .cell .n{font-family:"IBM Plex Mono";font-size:11px;color:var(--blue);letter-spacing:.12em;margin-bottom:9px}
-.grid3 .cell h4{font-size:15.5px;font-weight:700;margin-bottom:6px}
-.grid3 .cell p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.5}
-@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.grid3{grid-template-columns:1fr}}
-
-/* ── brands ───────────────────────────────────────────── */
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
-.tab{
-  font-size:13.5px;font-weight:500;padding:9px 15px;background:#fff;border:1px solid var(--line-strong);
-  color:var(--navy);cursor:pointer;border-radius:2px;
-}
-.tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.brandgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
-@media(max-width:880px){.brandgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.brandgrid{grid-template-columns:1fr}}
-.brand{background:#fff;padding:20px}
-.brand h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em;font-family:"IBM Plex Sans"}
-.brand ul{list-style:none;margin:0;padding:0}
-.brand li{font-size:14px;color:#3B4A5E;padding:3px 0}
-.brand li b{font-weight:600;color:var(--blue-bright);font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.08em;margin-left:6px;vertical-align:1px}
-
-/* ── why acco ─────────────────────────────────────────── */
-.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);margin-top:34px}
-.cap{background:var(--ink);padding:24px 22px}
-.cap .n{font-family:"IBM Plex Mono";font-size:11px;color:#5FA3E8;letter-spacing:.14em;margin-bottom:10px}
-.cap h4{font-size:16px;color:#fff;margin-bottom:6px}
-.cap p{font-size:13.5px;color:#A9C2DC;margin:0;line-height:1.55}
-@media(max-width:880px){.caps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.caps{grid-template-columns:1fr}}
-
-/* ── CTA ──────────────────────────────────────────────── */
-.cta{background:var(--navy);color:#fff;padding:70px 0;border-top:none}
-.cta h2{color:#fff;max-width:18ch}
-.cta .services{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 34px}
-.cta .services span{border:1px solid rgba(255,255,255,.32);padding:7px 13px;font-size:13.5px;color:#DCE7F4;border-radius:2px}
-.ctagrid{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:start}
-@media(max-width:820px){.ctagrid{grid-template-columns:1fr;gap:30px}}
-.contact{border:1px solid rgba(255,255,255,.28);padding:26px}
-.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14.5px}
-.contact dt{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9FC6EC;padding-top:4px}
-.contact dd{margin:0;color:#fff}
-.contact a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-
-footer{background:var(--ink);color:#7FA0C4;padding:34px 0;font-size:13px;border-top:1px solid rgba(255,255,255,.1)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-footer b{color:#C9DAF0;font-weight:600}
-
-
-/* ══ QUOTATION DOCUMENT ══════════════════════════════════ */
-.quote-toolbar{
-  position:sticky;top:0;z-index:80;background:var(--ink);color:#fff;
-  padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15);
-}
-.quote-toolbar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.quote-toolbar .ttl{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FB8E4;margin-right:auto}
-.quote-stage{background:#E8EDF3;padding:26px 16px 60px}
-.quote-doc{
-  width:210mm;max-width:100%;margin:0 auto;background:#fff;color:#1A1A1A;
-  min-height:297mm;
-  padding:16mm 15mm;box-shadow:0 2px 24px rgba(0,40,90,.16);
-  font-size:11.2px;line-height:1.5;
-}
-.quote-doc *{box-sizing:border-box}
-
-.lh{display:flex;align-items:flex-start;gap:20px;padding-bottom:12px;border-bottom:3px solid var(--navy)}
-.lh img{width:118px;height:auto;flex:none}
-.lh .co{margin-left:auto;text-align:right;font-size:10.4px;color:#333;line-height:1.62}
-.lh .co b{display:block;font-family:"Archivo";font-weight:800;font-size:14px;color:var(--navy);letter-spacing:-.01em;margin-bottom:2px}
-.lh .co span{display:block;color:#5A6B82;margin-bottom:2px}
-.lh .co .qfor{display:block;margin-top:6px;padding-top:6px;border-top:1px solid #D6E0EE;font-weight:700;color:var(--navy);font-size:11px}
-.lh-rule{height:3px;background:var(--blue);width:96px;margin-top:-3px}
-
-.qtitle{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:18px 0 14px}
-.qtitle h1{font-family:"Archivo";font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.02em;margin:0}
-.qtitle .sub{font-family:"IBM Plex Sans";font-weight:600;font-size:9.6px;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);margin-top:4px}
-.qmeta{font-family:"IBM Plex Sans";font-variant-numeric:tabular-nums;font-size:10.6px;text-align:right;color:#444;line-height:1.8;white-space:nowrap}
-.qmeta b{color:var(--navy)}
-
-.qto{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #C9D6E6;margin-bottom:16px}
-.qto > div{padding:10px 13px}
-.qto > div:first-child{border-right:1px solid #C9D6E6}
-.qto .lbl{font-family:"IBM Plex Sans";font-weight:600;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#5A6B82;margin-bottom:4px}
-.qto .val{font-weight:600;color:var(--navy);font-size:12px}
-
-.qsection{margin:0 0 16px;page-break-inside:avoid}
-.qsection > h2{
-  font-family:"Archivo";font-weight:700;font-size:12.4px;color:#fff;background:var(--navy);
-  padding:6px 12px;margin:0 0 9px;letter-spacing:.02em;
-  display:flex;align-items:baseline;gap:9px;
-}
-.qsection > h2 i{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-size:9.8px;color:#8FB8E4;letter-spacing:.05em}
-
-table.qt{width:100%;border-collapse:collapse;min-width:0}
-table.qt th,table.qt td{border:1px solid #C9D6E6;padding:6px 9px;font-size:10.6px;text-align:left;vertical-align:top}
-table.qt thead th{background:#EAF1FA;color:var(--navy);font-family:"IBM Plex Sans";font-size:9.2px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
-table.qt td.n,table.qt th.n{text-align:right;font-family:"IBM Plex Sans";font-variant-numeric:tabular-nums;white-space:nowrap}
-table.qt td.c,table.qt th.c{text-align:center;width:34px;font-family:"IBM Plex Sans";font-variant-numeric:tabular-nums}
-table.qt tr.grand td{background:var(--navy);color:#fff;font-weight:700;font-size:12px;border-color:var(--navy)}
-table.qt tr.sub td{background:#F4F8FC;font-weight:600;color:var(--navy)}
-.inwords{border:1px solid #C9D6E6;border-top:0;padding:8px 12px;background:#FAFCFE;font-size:10.6px}
-.inwords b{font-family:"IBM Plex Sans";font-weight:600;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:#5A6B82;margin-right:8px}
-
-.qcols{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #C9D6E6}
-.qcols > div{padding:10px 13px}
-.qcols > div:first-child{border-right:1px solid #C9D6E6}
-.qcols > div:only-child{border-right:0}
-.qcols h4{font-family:"Archivo";font-weight:700;font-size:11.4px;color:var(--navy);margin:0 0 7px}
-.qlist{list-style:none;margin:0;padding:0;columns:2;column-gap:14px}
-.qlist li{font-size:10.2px;padding:1.5px 0 1.5px 11px;position:relative;break-inside:avoid;color:#333}
-.qlist li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:1.5px;background:var(--blue)}
-
-.spec{width:100%;border-collapse:collapse}
-.spec td{border:1px solid #C9D6E6;padding:5px 9px;font-size:10.2px;vertical-align:top}
-.spec td.k{width:26%;background:#F4F8FC;font-weight:600;color:var(--navy);font-size:10px}
-.terms{margin:0;padding-left:17px;font-size:10.3px;color:#333}
-.terms li{padding:2.5px 0}
-.sign{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px;page-break-inside:avoid}
-.sign div{padding-top:44px;border-top:1px solid #333}
-.sign .r{font-family:"Archivo";font-weight:700;font-size:11.4px;color:var(--navy)}
-.sign .s{font-size:9.6px;color:#5A6B82;margin-top:2px}
-.qfoot{margin-top:22px;padding-top:9px;border-top:1px solid #C9D6E6;font-size:9.2px;color:#5A6B82;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-
-@media screen and (max-width:760px){
-  .quote-doc{width:100%;padding:18px 14px;font-size:11.6px}
-  .qto,.qcols{grid-template-columns:1fr}
-  .qto > div:first-child,.qcols > div:first-child{border-right:0;border-bottom:1px solid #C9D6E6}
-  .qtitle{flex-direction:column;align-items:flex-start}
-  .qmeta{text-align:left}
-  .qlist{columns:1}
-  .sign{grid-template-columns:1fr;gap:16px}
-}
-
-@media print{
-  @page{size:210mm 297mm portrait;margin:14mm 12mm 14mm 12mm}
-  html,body{background:#fff!important;width:auto!important}
-  body.quote-mode .qhead{
-    background:#fff;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;
-  }
-  body.quote-mode #site{display:none!important}
-  body.quote-mode header.bar,body.quote-mode .quote-toolbar{display:none!important}
-  body.quote-mode .quote-stage{background:#fff;padding:0}
-  body.quote-mode .quote-doc{
-    width:auto!important;max-width:none!important;min-width:0!important;
-    padding:0!important;box-shadow:none!important;margin:0!important;
-    font-size:10.2px;transform:none!important;
-  }
-  body.quote-mode .quote-stage{margin:0!important;border:0!important}
-  body.quote-mode table.qt,body.quote-mode table.spec{table-layout:fixed;width:100%!important}
-  body.quote-mode table.qt td,body.quote-mode table.spec td{word-wrap:break-word;overflow-wrap:anywhere}
-  .qsection,.sign,.qto{page-break-inside:avoid}
-  .lh,table.qt thead th,table.qt tr.grand td,.qsection > h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-
-/* ── print ────────────────────────────────────────────── */
-@media print{
-  header.bar,.actions,.est-controls .seg,.printhide{display:none!important}
-  body{font-size:11pt}
-  .hero,section.dark,.cta,footer,.est-out,.rate,.cap{background:#fff!important;color:#000!important}
-  .hero h1,section.dark h2,.cta h2,.cap h4,.total .big,.out-row .v,.rate .val{color:var(--navy)!important}
-  .hero::before{display:none}
-  .rates,.caps,.est{border-color:#999!important}
-  .out-row .k,.rate .sub,.cap p,.citystrip span,.section-lede{color:#333!important}
-  section{page-break-inside:avoid;padding:26px 0;border-top:1px solid #ccc}
-  #site thead th{background:#003478!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  a[href^="http"]::after{content:""}
-}
-
-/* ══ PLAZA ESTIMATOR ADDITIONS ═════════════════════════ */
-.est-out{position:sticky;top:76px;align-self:start}
-@media(max-width:880px){.est-out{position:static}}
-.mini{display:block;font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.badge{display:inline-block;font-family:"IBM Plex Mono";font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border:1px solid #C9A227;color:#7A5F00;background:#FFF8E1;border-radius:2px;vertical-align:2px;margin-left:6px;font-weight:500;white-space:nowrap}
-.dark .badge{background:transparent;color:#E6C766;border-color:#8A7432}
-.note-box{border-left:4px solid #C9A227;background:#FFFBEA;padding:11px 15px;font-size:13px;color:#5A4A00;margin-top:12px;line-height:1.5}
-.note-box:empty{display:none}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
-.grid3c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px}
-@media(max-width:520px){.grid3c{grid-template-columns:1fr 1fr}}
-.field .grid3c input[type=number]{font-size:15px;padding:9px 10px}
-.field .grid3c .ctrl-label{font-size:10px;letter-spacing:.1em;margin-bottom:6px}
-.sel{width:100%;font-family:"IBM Plex Sans";font-size:15px;padding:11px 12px;border:1px solid var(--line-strong);border-radius:2px;background:#fff;color:var(--ink)}
-.txt{width:100%;font-family:"IBM Plex Sans";font-size:15px;padding:11px 14px;border:1px solid var(--line-strong);border-radius:2px}
-.seg button:disabled{color:#A9B6C8;cursor:not-allowed;background:#F4F6F9}
-.lookup{display:flex;gap:8px}
-.field .lookup input[type=number]{flex:1;min-width:0;font-family:"IBM Plex Sans";font-size:15px;padding:11px 14px}
-.lookup .btn{padding:10px 16px;white-space:nowrap;cursor:pointer;font-family:inherit}
-.lookstat{font-size:12.5px;margin:7px 0 10px;color:var(--muted);min-height:1em}
-.lookstat.ok{color:#1E7B3A}
-.lookstat.err{color:#B3261E}
-.counts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
-.stepper{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:2px;background:#fff;width:max-content}
-.stepper button{width:38px;height:40px;border:0;background:#fff;color:var(--navy);font-size:19px;cursor:pointer;line-height:1}
-.stepper button:hover{background:var(--mist)}
-.stepper button:disabled{color:#B8C3D3;cursor:not-allowed;background:#fff}
-.field .stepper input[type=number]{width:58px;height:40px;padding:0;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;text-align:center;font-size:16px;-moz-appearance:textfield;appearance:textfield}
-.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.counts .seg{min-width:130px}
-.chkline{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--navy);margin-top:14px;cursor:pointer}
-.chkline input,.addon .chk input{width:17px;height:17px;accent-color:var(--blue-bright);margin:0}
-.advice{margin-top:12px;border:1px solid var(--line-strong);background:var(--mist);padding:12px 14px;font-size:13px;color:#3B4A5E;line-height:1.5}
-.advice:empty{display:none}
-.advice b{color:var(--navy)}
-.advice .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.advice .opts button{font-family:"IBM Plex Sans";font-size:12.5px;padding:7px 11px;border:1px solid var(--line-strong);background:#fff;color:var(--navy);cursor:pointer;border-radius:2px;text-align:left;line-height:1.35}
-.advice .opts button:hover{border-color:var(--blue)}
-.advice .opts button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.advice .opts button span{display:block;font-family:"IBM Plex Mono";font-size:11px;opacity:.8}
-.plotarea{font-family:"IBM Plex Mono";font-size:12.5px;color:var(--navy);margin-top:8px}
-.floortbl{border:1px solid var(--line-strong);background:#fff}
-.floortbl table{min-width:0}
-.floortbl th,.floortbl td{padding:7px 10px;font-size:13.5px;vertical-align:middle}
-.floortbl td .r{display:block;font-size:11.5px;color:var(--muted);font-weight:400;line-height:1.35}
-.floortbl td.name{white-space:normal}
-.field .floortbl input[type=number]{width:108px;font-size:14px;padding:6px 8px;text-align:right}
-.floortbl tr.edited input{border-color:var(--blue-bright);background:#EEF5FF}
-.floortbl tfoot td{font-family:"IBM Plex Mono";font-size:13px}
-.linkbtn{background:none;border:0;padding:6px 0;color:var(--blue-bright);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.addon{border-top:1px solid var(--line);padding:10px 0}
-.addon:last-child{border-bottom:1px solid var(--line)}
-.addon .chk{display:flex;gap:10px;align-items:center;font-weight:500;color:var(--navy);cursor:pointer;font-size:14px}
-.addon .why{font-size:12px;color:var(--muted);margin-left:27px;display:block}
-.addon .ad-body{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:10px 0 2px 27px}
-.addon .ad-body .full{grid-column:1 / -1}
-.field .addon .ad-body input[type=number]{width:100%;font-size:14px;padding:8px 10px}
-.addon .ad-amt{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-family:"IBM Plex Mono";font-size:14px;color:var(--ink)}
-.addon .ad-amt .mini{margin:0;text-transform:none;letter-spacing:0;font-family:"IBM Plex Sans";font-size:12px;text-align:right}
-.addon.off{opacity:.55}
-.split .a{background:#9CC3EA}
-.split .d{background:#C9A227}
-.legend{flex-wrap:wrap}
-.qd{color:#5A6B82;font-size:9.6px}
-.est-out .out-row .v.muted{color:#7FA0C4;font-size:14px}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
-@media(max-width:980px){.cards3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.cards3{grid-template-columns:1fr}}
-.cards3 .card{padding:24px}
-.cards3 .card .price{font-size:28px}
-.cards3 ul.check{columns:1}
-ol.deliv{margin:14px 0 0;padding-left:20px;font-size:14px;color:#3B4A5E;columns:2;column-gap:34px}
-ol.deliv li{padding:3px 0;break-inside:avoid}
-@media(max-width:700px){ol.deliv{columns:1}}
-@media print{
-  .faq details{display:block!important}
-  .faq .ans{display:block!important}
-  .faq summary::after{display:none}
-  ol.timeline li{border-color:#ccc!important;page-break-inside:avoid}
-  .tl-pct{color:#003478!important}
-  .tl-body h4{color:#003478!important}
-  .tl-body p{color:#333!important}
-  .est-out{position:static}
-}
-</style>
 </head>
 <body>
 
@@ -546,53 +59,66 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
 
 <header class="bar">
   <div class="wrap">
-    <a class="logo" href="#top">ACCO <span>Ahmed Construction Co.</span></a>
-    <nav class="links">
-      <a href="#estimator">Estimator</a>
-      <a href="#bylaws">Bylaws</a>
-      <a href="#rates">Rates</a>
-      <a href="#costs">Cost table</a>
-      <a href="#design">Design</a>
-      <a href="#addons">Add-ons</a>
-      <a href="#payment">Payments</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn printhide" href="#contact">Get a quote</a>
+    <a class="logo" href="#top" aria-label="ACCO — Ahmed Construction Company"><img class="logo-img" src="@modernAsset('assets/img/Blue-Logo.png')" alt="ACCO — Ahmed Construction Company"></a>
+    <div class="calc-switch" aria-label="Calculators">
+      <a href="{{ url('/house-construction-cost-calculator') }}">House</a>
+      <a href="{{ url('/commercial-plaza-cost-calculator') }}" class="active">Commercial Plaza</a>
+      <a href="{{ url('/hospital-design-quotation') }}">Healthcare</a>
+    </div>
+    <div class="nav-right">
+      <a class="btn ghost printhide" href="{{ url('/inquiries') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Inquiries</a>
+      <a class="btn gold printhide" href="#estimator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>Price your plaza</a>
+    </div>
   </div>
 </header>
 
 <!-- ═══ HERO ═══ -->
 <div class="hero" id="top">
   <div class="wrap">
-    <div class="year-tag">EDITION 2026 · PAKISTAN</div>
+    <div class="year-tag">2026 Pakistan Commercial Rates</div>
     <h1>Commercial plaza design &amp; construction, <em>priced floor by floor.</em></h1>
-    <p class="lede">2026 plaza construction rates and a live estimator for any city and any society — DHA, Bahria Town, LDA, CDA or a private scheme. Enter your plot, basements and floors as your bylaws allow; the covered area, cost, programme and payment schedule follow.</p>
+    <p class="lede">2026 plaza construction rates and a live estimator for any city and any society — DHA, Bahria Town, LDA, CDA, or private schemes. Set your plot, basements, and floors to compute covered area, cost, timeline, and payment schedule.</p>
 
     <div class="rates">
       <div class="rate">
-        <div class="lbl">Gray structure — above ground</div>
+        <div class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E356B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>Gray structure — above ground</div>
         <div class="val">Rs 3,700<small>/ SFT</small></div>
-        <div class="sub">RCC frame for commercial loads and 20–30 ft spans, stair and lift core, masonry, plaster, roof and parapet.</div>
+        <div class="sub">RCC frame for commercial loads and 20–30 ft spans, stair and lift core, masonry, plaster, roof, and parapet.</div>
       </div>
       <div class="rate">
-        <div class="lbl">Basement — gray structure</div>
+        <div class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2991FB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Basement — gray structure</div>
         <div class="val">Rs 6,500<small>/ SFT</small></div>
-        <div class="sub">Excavation, shoring, RCC retaining walls, raft, waterproofing and dewatering.</div>
+        <div class="sub">Excavation, shoring, RCC retaining walls, raft, waterproofing, and dewatering.</div>
       </div>
       <div class="rate opt">
-        <div class="lbl">Finishing</div>
-        <div class="val">Rs 1,900<small>/ SFT SHELL &amp; CORE</small></div>
-        <div class="val">Rs 3,000<small>/ SFT STANDARD</small></div>
-        <div class="sub">Premium Rs 5,500 / SFT. Lahore base rates — the estimator adjusts for your city.</div>
+        <div class="lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E356B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>Finishing tiers</div>
+        <div class="val">Rs 1,900<small>/ SFT shell &amp; core</small></div>
+        <div class="val">Rs 2,000<small>/ SFT standard</small></div>
+        <div class="val">Rs 2,500<small>/ SFT A+</small></div>
+        <div class="sub">Premium Rs 3,500 / SFT. Lahore base rates — the estimator adjusts automatically for your city.</div>
       </div>
     </div>
 
     <div class="citystrip">
       <b>Cities served</b>
-      <span>Lahore · Islamabad · Rawalpindi · Karachi · Faisalabad · Multan · Gujranwala · Sialkot · Peshawar · and all major cities of Pakistan</span>
+      <span>Lahore · Islamabad · Rawalpindi · Karachi · Faisalabad · Multan · Gujranwala · Sialkot · Peshawar · Nationwide</span>
     </div>
   </div>
 </div>
+
+<nav class="subnav printhide" aria-label="Page sections">
+  <div class="wrap">
+    <a href="#estimator">Live Estimator</a>
+    <a href="#bylaws">Bylaws</a>
+    <a href="#rates">Rates &amp; Scope</a>
+    <a href="#costs">Cost Table</a>
+    <a href="#design">Design</a>
+    <a href="#addons">Add-ons</a>
+    <a href="#payment">Payments</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
 
 <!-- ═══ INTRODUCTION ═══ -->
 <section>
@@ -608,7 +134,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
       <div class="cell"><div class="n">FACTOR 04</div><h4>City</h4><p>Rock strata in Islamabad, saline soil and a high water table in Karachi, and freight on finishes all shift the rate.</p></div>
       <div class="cell"><div class="n">FACTOR 05</div><h4>Facade</h4><p>ACP, glass or stone frontage. A glass curtain wall can cost more per SFT of facade than the floor behind it.</p></div>
       <div class="cell"><div class="n">FACTOR 06</div><h4>Lifts and fire safety</h4><p>Lifts, fire alarm, hose reels, sprinklers and pumps are priced as add-ons, sized to the building.</p></div>
-      <div class="cell"><div class="n">FACTOR 07</div><h4>Finishing level</h4><p>Shell &amp; core leaves units bare for tenants. Standard and premium finishing complete every unit.</p></div>
+      <div class="cell"><div class="n">FACTOR 07</div><h4>Finishing level</h4><p>Shell &amp; core leaves units bare for tenants. Standard, A+ and premium finishing complete every unit.</p></div>
       <div class="cell"><div class="n">FACTOR 08</div><h4>Ground conditions</h4><p>Water table, soil strength and neighbouring buildings decide shoring, piling and dewatering.</p></div>
     </div>
   </div>
@@ -621,169 +147,240 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
     <h2>Price your plaza</h2>
     <p class="section-lede">Choose your city and society, enter the plot, then set the basements, floors and mezzanine your bylaws allow. Coverage rules fill in for the society you pick and can be changed to match your approved plan.</p>
 
+    <div class="wf-steps printhide" aria-label="Quotation workflow steps">
+      <a class="wf-step" href="#step-client"><b>1</b>Client &amp; Inquiry</a>
+      <a class="wf-step" href="#step-location"><b>2</b>Location &amp; Plot</a>
+      <a class="wf-step" href="#step-floors"><b>3</b>Floors &amp; Bylaws</a>
+      <a class="wf-step" href="#step-scope"><b>4</b>Scope, Design &amp; Rates</a>
+      <a class="wf-step" href="#step-addons"><b>5</b>Add-ons</a>
+    </div>
+
     <div class="est">
       <div class="est-controls">
-        <div id="qInqSource"></div>
-        <div class="field">
-          <span class="ctrl-label">Location</span>
-          <div class="grid2">
-            <div><label class="mini" for="citySel">City</label><select class="sel" id="citySel"></select></div>
-            <div><label class="mini" for="authSel">Society / authority</label><select class="sel" id="authSel"></select></div>
+        <!-- Step 1: Client & Inquiry -->
+        <div class="ecard" id="step-client">
+          <div class="ecard-head">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Client &amp; Inquiry Lookup</h3>
+              <p>Fetch client, location, and plot hints from an inquiry number or type them manually.</p>
+            </div>
+            <span class="opt-badge">Optional</span>
           </div>
-          <input type="text" id="qSociety" class="txt" style="margin-top:8px" placeholder="Society or scheme name — e.g. DHA Phase 6, Bahria Orchard, Gulberg">
-          <div class="note-box" id="authNote"></div>
+          <div class="field">
+            <label class="ctrl-label" for="qInq">Client ID — inquiry number</label>
+            <div class="lookup">
+              <input type="number" id="qInq" class="txt" min="1" step="1" inputmode="numeric" placeholder="e.g. 1235" aria-label="Client ID — inquiry number">
+              <button type="button" class="btn" id="qInqGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Fetch client</button>
+            </div>
+            <div class="lookstat" id="qInqStat" role="status"></div>
+            <div id="qInqSource"></div>
+            <div class="grid2">
+              <div><label class="mini" for="qClient">Client name</label><input type="text" id="qClient" class="txt" placeholder="Client name"></div>
+              <div><label class="mini" for="qSite">Plot / street / block</label><input type="text" id="qSite" class="txt" placeholder="Plot no. / street / block"></div>
+            </div>
+          </div>
         </div>
 
-        <label class="ctrl-label" id="plotlabel">Plot size</label>
-        <div class="chips" role="group" aria-labelledby="plotlabel" id="plotChips"></div>
-        <div class="field">
-          <div class="grid2">
-            <div><label class="mini" for="cW">Frontage (ft)</label><input type="number" id="cW" min="10" max="600" step="any" value="30" inputmode="decimal"></div>
-            <div><label class="mini" for="cD">Depth (ft)</label><input type="number" id="cD" min="10" max="600" step="any" value="60" inputmode="decimal"></div>
+        <!-- Step 2: City, Society & Plot -->
+        <div class="ecard" id="step-location">
+          <div class="ecard-head">
+            <span class="step-num">2</span>
+            <div>
+              <h3>City, Society &amp; Plot Dimensions</h3>
+              <p>City rates and bylaw coverage presets load automatically based on your location.</p>
+            </div>
           </div>
-          <div class="plotarea" id="plotArea">—</div>
+
+          <div class="field">
+            <span class="ctrl-label">Location</span>
+            <div class="grid2">
+              <div><label class="mini" for="citySel">City</label><select class="sel" id="citySel"></select></div>
+              <div><label class="mini" for="authSel">Society / authority</label><select class="sel" id="authSel"></select></div>
+            </div>
+            <input type="text" id="qSociety" class="txt" style="margin-top:8px" placeholder="Society or scheme name — e.g. DHA Phase 6, Bahria Orchard, Gulberg">
+            <div class="note-box" id="authNote"></div>
+          </div>
+
+          <label class="ctrl-label" id="plotlabel">Plot size</label>
+          <div class="chips" role="group" aria-labelledby="plotlabel" id="plotChips"></div>
+          <div class="field">
+            <div class="grid2">
+              <div><label class="mini" for="cW">Frontage (ft)</label><input type="number" id="cW" min="10" max="600" step="any" value="30" inputmode="decimal"></div>
+              <div><label class="mini" for="cD">Depth (ft)</label><input type="number" id="cD" min="10" max="600" step="any" value="60" inputmode="decimal"></div>
+            </div>
+            <div class="plotarea" id="plotArea">—</div>
+          </div>
+
+          <div class="plotdraw">
+            <span class="ctrl-label">Plot footprint</span>
+            <svg id="plotSVG" viewBox="0 0 360 230" role="img" aria-labelledby="plotTitle"><title id="plotTitle">Plot dimension drawing</title></svg>
+          </div>
         </div>
 
-        <div class="field">
-          <span class="ctrl-label">Floors — as your bylaws allow</span>
-          <div class="counts">
-            <div><span class="mini">Basements</span>
-              <div class="stepper" data-k="b"><button type="button" data-d="-1" aria-label="Fewer basements">−</button><input type="number" id="vB" min="0" max="5" step="1" inputmode="numeric" aria-label="Number of basements"><button type="button" data-d="1" aria-label="More basements">+</button></div>
+        <!-- Step 3: Floors & Bylaw Coverage -->
+        <div class="ecard" id="step-floors">
+          <div class="ecard-head">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Floors &amp; Bylaw Coverage</h3>
+              <p>Set basements, upper floors, mezzanine, and adjust per-floor areas if needed.</p>
             </div>
-            <div><span class="mini">Upper floors</span>
-              <div class="stepper" data-k="u"><button type="button" data-d="-1" aria-label="Fewer upper floors">−</button><input type="number" id="vU" min="0" max="60" step="1" inputmode="numeric" aria-label="Number of upper floors"><button type="button" data-d="1" aria-label="More upper floors">+</button></div>
+          </div>
+
+          <div class="field">
+            <span class="ctrl-label">Floors — as your bylaws allow</span>
+            <div class="counts">
+              <div><span class="mini">Basements</span>
+                <div class="stepper" data-k="b"><button type="button" data-d="-1" aria-label="Fewer basements">−</button><input type="number" id="vB" min="0" max="5" step="1" inputmode="numeric" aria-label="Number of basements"><button type="button" data-d="1" aria-label="More basements">+</button></div>
+              </div>
+              <div><span class="mini">Upper floors</span>
+                <div class="stepper" data-k="u"><button type="button" data-d="-1" aria-label="Fewer upper floors">−</button><input type="number" id="vU" min="0" max="60" step="1" inputmode="numeric" aria-label="Number of upper floors"><button type="button" data-d="1" aria-label="More upper floors">+</button></div>
+              </div>
+              <div><span class="mini">Mezzanine</span>
+                <div class="seg" role="group" aria-label="Mezzanine" id="mezSeg">
+                  <button type="button" data-v="1" aria-pressed="true">Included</button>
+                  <button type="button" data-v="0">Not included</button>
+                </div>
+              </div>
             </div>
-            <div><span class="mini">Mezzanine</span>
-              <div class="seg" role="group" aria-label="Mezzanine" id="mezSeg">
-                <button type="button" data-v="1" aria-pressed="true">Included</button>
-                <button type="button" data-v="0">Not included</button>
+            <label class="chkline"><input type="checkbox" id="lmrChk" checked> Lift machine room (75 SFT)</label>
+            <div class="hint" id="cfgHint"></div>
+            <div class="advice" id="bylawAdvice"></div>
+          </div>
+
+          <div class="field">
+            <span class="ctrl-label">Coverage rules <span style="font-weight:500;color:var(--muted)">— from your society's bylaws, edit if yours differ</span></span>
+            <div class="subpanel" style="margin-top:0">
+              <div class="grid3c">
+                <div><label class="ctrl-label" for="cvB">Basement % of plot</label><input type="number" id="cvB" min="0" max="100" step="any" inputmode="decimal"></div>
+                <div><label class="ctrl-label" for="cvG">Ground % of plot</label><input type="number" id="cvG" min="0" max="100" step="any" inputmode="decimal"></div>
+                <div><label class="ctrl-label" for="cvU">Upper floors % of plot</label><input type="number" id="cvU" min="0" max="100" step="any" inputmode="decimal"></div>
+                <div><label class="ctrl-label" for="cvM">Mezzanine %</label><input type="number" id="cvM" min="0" max="100" step="any" inputmode="decimal"></div>
+                <div><label class="ctrl-label" for="cvV">Verandah depth (ft)</label><input type="number" id="cvV" min="0" max="30" step="any" inputmode="decimal"></div>
+                <div><label class="ctrl-label" for="cvMt">Stair mumty (SFT)</label><input type="number" id="cvMt" min="0" max="2000" step="any" inputmode="decimal"></div>
+              </div>
+            </div>
+            <div class="hint">Mezzanine is a percentage of the ground floor less the verandah strip along the frontage. Set verandah to 0 where none applies.</div>
+          </div>
+
+          <div class="field">
+            <span class="ctrl-label">Covered area by floor (SFT)</span>
+            <div class="floortbl">
+              <table>
+                <thead><tr><th>Floor</th><th class="num">Area (SFT)</th></tr></thead>
+                <tbody id="floorBody"></tbody>
+                <tfoot><tr><td id="floorBreak">Total covered area</td><td class="num" id="floorTotal">—</td></tr></tfoot>
+              </table>
+            </div>
+            <button type="button" class="linkbtn" id="resetAreas">Reset floors to the coverage rules</button>
+            <div class="hint">Type over any floor to match your approved drawing.</div>
+          </div>
+        </div>
+
+        <!-- Step 4: Scope, Design, Timeline & Rates -->
+        <div class="ecard" id="step-scope">
+          <div class="ecard-head">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Scope, Finishing, Design &amp; Rates</h3>
+              <p>Choose construction scope, finishing tier, design services, and completion days.</p>
+            </div>
+          </div>
+
+          <div class="field" id="bmtUseField">
+            <span class="ctrl-label">Basement use</span>
+            <div class="seg" role="group" aria-label="Basement use" id="bmtUseSeg">
+              <button type="button" data-v="shop" aria-pressed="true">Shops / offices</button>
+              <button type="button" data-v="park">Parking</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="ctrl-label">Construction scope</span>
+            <div class="seg" role="group" aria-label="Construction scope" id="scopeSeg">
+              <button type="button" data-v="none">Design only</button>
+              <button type="button" data-v="gray">Gray structure</button>
+              <button type="button" data-v="shell">Shell &amp; core</button>
+              <button type="button" data-v="turnkey" aria-pressed="true">Turnkey</button>
+            </div>
+          </div>
+
+          <div class="field" id="levelField">
+            <span class="ctrl-label">Finishing level</span>
+            <div class="seg" role="group" aria-label="Finishing level" id="levelSeg">
+              <button type="button" data-v="std" aria-pressed="true">Standard</button>
+              <button type="button" data-v="aplus">A+</button>
+              <button type="button" data-v="prem">Premium</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="ctrl-label">Design services — architecture, structure, MEP</span>
+            <div class="seg" role="group" aria-label="Design services" id="designSeg">
+              <button type="button" data-v="1" aria-pressed="true">Included</button>
+              <button type="button" data-v="0">Not included</button>
+            </div>
+            <div class="hint" id="dHint"></div>
+            <div class="subpanel" id="designPayField" hidden>
+              <span class="ctrl-label">Design fee payment terms</span>
+              <div class="seg" role="group" aria-label="Design fee payment terms" id="designPaySeg">
+                <button type="button" data-v="advance" aria-pressed="true">100% advance</button>
+                <button type="button" data-v="custom">Instalments by stage</button>
+              </div>
+              <div id="designPayWrap" hidden style="margin-top:12px">
+                <div class="d-pay-rows" id="designPayRows"></div>
+                <button type="button" class="linkbtn" id="designPayAdd">+ Add instalment</button>
+                <div class="hint" id="designPayHint"></div>
               </div>
             </div>
           </div>
-          <label class="chkline"><input type="checkbox" id="lmrChk" checked> Lift machine room (75 SFT)</label>
-          <div class="hint" id="cfgHint"></div>
-          <div class="advice" id="bylawAdvice"></div>
-        </div>
 
-        <div class="field">
-          <span class="ctrl-label">Coverage rules <span style="text-transform:none;letter-spacing:0;color:#8B9AAE">— from your society's bylaws, edit if yours differ</span></span>
-          <div class="grid3c">
-            <div><label class="ctrl-label" for="cvB">Basement % of plot</label><input type="number" id="cvB" min="0" max="100" step="any" inputmode="decimal"></div>
-            <div><label class="ctrl-label" for="cvG">Ground % of plot</label><input type="number" id="cvG" min="0" max="100" step="any" inputmode="decimal"></div>
-            <div><label class="ctrl-label" for="cvU">Upper floors % of plot</label><input type="number" id="cvU" min="0" max="100" step="any" inputmode="decimal"></div>
-            <div><label class="ctrl-label" for="cvM">Mezzanine %</label><input type="number" id="cvM" min="0" max="100" step="any" inputmode="decimal"></div>
-            <div><label class="ctrl-label" for="cvV">Verandah depth (ft)</label><input type="number" id="cvV" min="0" max="30" step="any" inputmode="decimal"></div>
-            <div><label class="ctrl-label" for="cvMt">Stair mumty (SFT)</label><input type="number" id="cvMt" min="0" max="2000" step="any" inputmode="decimal"></div>
-          </div>
-          <div class="hint">Mezzanine is a percentage of the ground floor less the verandah strip along the frontage. Set the verandah to 0 where the society has none.</div>
-        </div>
-
-        <div class="field">
-          <span class="ctrl-label">Covered area by floor (SFT)</span>
-          <div class="floortbl">
-            <table>
-              <thead><tr><th>Floor</th><th class="num">Area (SFT)</th></tr></thead>
-              <tbody id="floorBody"></tbody>
-              <tfoot><tr><td id="floorBreak">Total covered area</td><td class="num" id="floorTotal">—</td></tr></tfoot>
-            </table>
-          </div>
-          <button type="button" class="linkbtn" id="resetAreas">Reset floors to the coverage rules</button>
-          <div class="hint">Type over any floor to match your approved drawing.</div>
-        </div>
-
-        <div class="field" id="bmtUseField">
-          <span class="ctrl-label">Basement use</span>
-          <div class="seg" role="group" aria-label="Basement use" id="bmtUseSeg">
-            <button type="button" data-v="shop" aria-pressed="true">Shops / offices</button>
-            <button type="button" data-v="park">Parking</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="ctrl-label">Construction scope</span>
-          <div class="seg" role="group" aria-label="Construction scope" id="scopeSeg">
-            <button type="button" data-v="none">Design only</button>
-            <button type="button" data-v="gray">Gray structure</button>
-            <button type="button" data-v="shell">Shell &amp; core</button>
-            <button type="button" data-v="turnkey" aria-pressed="true">Turnkey</button>
-          </div>
-        </div>
-
-        <div class="field" id="levelField">
-          <span class="ctrl-label">Finishing level</span>
-          <div class="seg" role="group" aria-label="Finishing level" id="levelSeg">
-            <button type="button" data-v="std" aria-pressed="true">Standard</button>
-            <button type="button" data-v="prem">Premium</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="ctrl-label">Design services — architecture, structure, MEP</span>
-          <div class="seg" role="group" aria-label="Design services" id="designSeg">
-            <button type="button" data-v="1" aria-pressed="true">Included</button>
-            <button type="button" data-v="0">Not included</button>
-          </div>
-          <div class="hint" id="dHint"></div>
-          <div class="field" id="designPayField" hidden style="margin-top:14px">
-            <span class="ctrl-label">Design fee payment terms</span>
-            <div class="seg" role="group" aria-label="Design fee payment terms" id="designPaySeg">
-              <button type="button" data-v="advance" aria-pressed="true">100% advance</button>
-              <button type="button" data-v="custom">Instalments by stage</button>
+          <div class="field">
+            <span class="ctrl-label">Completion time</span>
+            <div class="grid2">
+              <div id="cDaysBox"><label class="mini" for="cDays">Construction (days)</label><input type="number" id="cDays" min="1" step="1" inputmode="numeric" placeholder="Enter days"></div>
+              <div id="dDaysBox"><label class="mini" for="dDays">Design &amp; approval (days)</label><input type="number" id="dDays" min="1" step="1" inputmode="numeric" placeholder="Enter days"></div>
             </div>
-            <div id="designPayWrap" hidden style="margin-top:12px">
-              <div class="d-pay-rows" id="designPayRows"></div>
-              <button type="button" class="linkbtn" id="designPayAdd">+ Add instalment</button>
-              <div class="hint" id="designPayHint"></div>
+            <div class="hint" id="daysHint"></div>
+          </div>
+
+          <div class="field">
+            <span class="ctrl-label">Rates</span>
+            <div class="seg" role="group" aria-label="Rates" id="rateSeg">
+              <button type="button" data-v="std" aria-pressed="true">Standard 2026 rates</button>
+              <button type="button" data-v="custom">Enter rates manually</button>
+            </div>
+            <div class="hint" id="rateHint"></div>
+            <div id="rateWrap" hidden class="subpanel">
+              <div class="grid2" id="rateGrid"></div>
+              <div class="hint">Manual rates are used exactly as entered — no city adjustment. They apply to the estimate, cost table, payment schedule and PDF quotation.</div>
             </div>
           </div>
         </div>
 
-        <div class="field">
-          <span class="ctrl-label">Completion time</span>
-          <div class="grid2">
-            <div id="cDaysBox"><label class="mini" for="cDays">Construction (days)</label><input type="number" id="cDays" min="1" step="1" inputmode="numeric" placeholder="Enter days"></div>
-            <div id="dDaysBox"><label class="mini" for="dDays">Design &amp; approval (days)</label><input type="number" id="dDays" min="1" step="1" inputmode="numeric" placeholder="Enter days"></div>
+        <!-- Step 5: Building Add-ons -->
+        <div class="ecard" id="step-addons">
+          <div class="ecard-head">
+            <span class="step-num">5</span>
+            <div>
+              <h3>Add-ons — Supply &amp; Install</h3>
+              <p>Lifts, fire safety, facade, generators, HVAC, and utilities sized automatically to your plaza.</p>
+            </div>
+            <span class="opt-badge">Optional</span>
           </div>
-          <div class="hint" id="daysHint"></div>
-        </div>
-
-        <div class="field">
-          <span class="ctrl-label">Rates</span>
-          <div class="seg" role="group" aria-label="Rates" id="rateSeg">
-            <button type="button" data-v="std" aria-pressed="true">Standard 2026 rates</button>
-            <button type="button" data-v="custom">Enter rates manually</button>
+          <div class="field">
+            <div id="addonList"></div>
+            <div class="hint">Quantities fill in from the building and update automatically. Clear any typed field to return to the automatic value.</div>
           </div>
-          <div class="hint" id="rateHint"></div>
-          <div id="rateWrap" hidden style="margin-top:14px">
-            <div class="grid2" id="rateGrid"></div>
-            <div class="hint">Manual rates are used exactly as entered — no city adjustment. They apply to the estimate, cost table, payment schedule and PDF quotation.</div>
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="ctrl-label">Add-ons — supply and install</span>
-          <div id="addonList"></div>
-          <div class="hint">Quantities fill in from the building and update as it changes. Type over any quantity or rate; clear the field to return to the automatic value.</div>
-        </div>
-
-        <div class="field">
-          <span class="ctrl-label">Quotation details <span style="text-transform:none;letter-spacing:0;color:#8B9AAE">(optional)</span></span>
-          <div class="lookup">
-            <input type="number" id="qInq" class="txt" min="1" step="1" inputmode="numeric" placeholder="Client ID — inquiry number" aria-label="Client ID — inquiry number">
-            <button type="button" class="btn" id="qInqGo">Fetch client</button>
-          </div>
-          <div class="lookstat" id="qInqStat" role="status"></div>
-          <input type="text" id="qClient" class="txt" placeholder="Client name" style="margin-bottom:8px">
-          <input type="text" id="qSite" class="txt" placeholder="Plot no. / street / block">
-        </div>
-
-        <div class="plotdraw">
-          <span class="ctrl-label">Plot footprint</span>
-          <svg id="plotSVG" viewBox="0 0 360 230" role="img" aria-labelledby="plotTitle"><title id="plotTitle">Plot dimension drawing</title></svg>
         </div>
       </div>
 
       <div class="est-out" id="estOut">
+        <div class="est-out-head">
+          <h3>Plaza Estimate Summary</h3>
+          <span class="est-out-badge">Floor-by-Floor</span>
+        </div>
         <div class="out-row">
           <div class="k">Covered area<em id="oAreaBreak">—</em></div>
           <div class="v" id="oArea">—</div>
@@ -810,7 +407,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
         </div>
 
         <div class="split" aria-hidden="true"><i class="g" id="barG"></i><i class="f" id="barF"></i><i class="a" id="barA"></i><i class="d" id="barD"></i></div>
-        <div class="legend"><span><s style="background:#5FA3E8"></s>Gray</span><span><s style="background:#0057B8"></s>Finishing</span><span><s style="background:#9CC3EA"></s>Add-ons</span><span><s style="background:#C9A227"></s>Design</span></div>
+        <div class="legend"><span><s class="g"></s>Gray</span><span><s class="f"></s>Finishing</span><span><s class="a"></s>Add-ons</span><span><s class="d"></s>Design</span></div>
 
         <div class="note-box" id="calcWarn" role="status"></div>
         <div class="total">
@@ -819,7 +416,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
           <div class="alt" id="oAlt">—</div>
         </div>
 
-        <button class="btn" type="button" id="qGen" style="width:100%;margin-top:20px;padding:14px;font-size:15px">Create PDF quotation</button>
+        <button class="btn gold" type="button" id="qGen" style="width:100%;margin-top:16px;padding:13px 16px;font-size:14.5px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Create PDF quotation</button>
         <p class="disclaim">Estimate only. Excludes land, authority fees, NOCs, utility connections and anything not selected above. Floors and coverage are as entered — confirm them against your approved plan. Basement pricing assumes normal excavation; piling and heavy dewatering are confirmed after a soil investigation report. ACCO issues a line-item BOQ before any contract is signed.</p>
       </div>
     </div>
@@ -878,7 +475,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
   <div class="wrap">
     <p class="eyebrow">2026 rates</p>
     <h2>What is included in each rate</h2>
-    <p class="section-lede">Gray structure is charged on every floor. Finishing is charged once, at one level — shell &amp; core, standard or premium — never two together. Commercial gray structure runs 20–30% above residential because of heavier loads, wider spans and the full-plot basement. Rates below are for Lahore.</p>
+    <p class="section-lede">Gray structure is charged on every floor. Finishing is charged once, at one level — shell &amp; core, standard, A+ or premium — never two together. Commercial gray structure runs 20–30% above residential because of heavier loads, wider spans and the full-plot basement. Rates below are for Lahore.</p>
 
     <div class="cards3">
       <div class="card">
@@ -914,15 +511,22 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
       </div>
       <div class="card">
         <h3>Standard finishing</h3>
-        <div class="price">Rs 3,000<small>PER SFT</small></div>
+        <div class="price">Rs 2,000<small>PER SFT</small></div>
         <ul class="check">
           <li>Everything in shell &amp; core</li><li>Porcelain floor tiles in all units</li><li>Paint and false ceilings in units</li>
           <li>Aluminium glazing and shopfronts</li><li>Unit washrooms</li><li>Full electrical — wiring, DBs, lights</li><li>Plumbing and drainage</li>
         </ul>
       </div>
       <div class="card">
+        <h3>A+ finishing</h3>
+        <div class="price">Rs 2,500<small>PER SFT</small></div>
+        <ul class="check">
+          <li>Finishing scope and material selections confirmed in the project BOQ</li>
+        </ul>
+      </div>
+      <div class="card">
         <h3>Premium finishing</h3>
-        <div class="price">Rs 5,500<small>PER SFT</small></div>
+        <div class="price">Rs 3,500<small>PER SFT</small></div>
         <ul class="check">
           <li>Imported porcelain or marble lobby</li><li>Full glass shopfronts</li><li>Gypsum and acoustic ceilings</li>
           <li>Designer common washrooms</li><li>Central lighting control</li><li>Premium facade finish</li>
@@ -1099,7 +703,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
 
     <h3 style="margin-top:44px;font-size:20px">Completion time — DHA reference plazas</h3>
     <p class="section-lede" style="font-size:15px">Calendar months from mobilisation to handover with standard finishing. The estimator works out the programme for any number of basements and floors.</p>
-    <div class="tablewrap" style="margin-top:20px;border-color:rgba(255,255,255,.2);background:transparent">
+    <div class="tablewrap" style="margin-top:20px">
       <table>
         <thead>
           <tr>
@@ -1113,7 +717,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
         <tbody id="timeBody"></tbody>
       </table>
     </div>
-    <p class="tbl-note" style="color:#7FA0C4">Durations assume timely payments, timely approval of drawings and material selections, and normal weather. Finishing overlaps the structural programme from the lower floors upward.</p>
+    <p class="tbl-note">Durations assume timely payments, timely approval of drawings and material selections, and normal weather. Finishing overlaps the structural programme from the lower floors upward.</p>
   </div>
 </section>
 
@@ -1215,11 +819,11 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
       </details>
       <details>
         <summary>Is the basement worth it?</summary>
-        <div class="ans"><p>On a small plot a basement adds 900–1,800 SFT of rentable or storage area at about Rs 9,500 per SFT finished for shops (Rs 6,500 gray plus Rs 3,000 finishing), against about Rs 6,700 per SFT above ground. It pays when basement rents are at least 50–60% of ground-floor rents.</p></div>
+        <div class="ans"><p>On a small plot a basement adds 900–1,800 SFT of rentable or storage area at about Rs 8,500 per SFT finished for shops (Rs 6,500 gray plus Rs 2,000 finishing), against about Rs 5,700 per SFT above ground. It pays when basement rents are at least 50–60% of ground-floor rents.</p></div>
       </details>
       <details>
         <summary>Should I build shell &amp; core or fully finished?</summary>
-        <div class="ans"><p>Shell &amp; core saves about Rs 1,100 per SFT against standard finishing and lets tenants fit out to their own brand. Full finishing rents faster for small offices. Many owners finish the common areas and washrooms and leave units bare.</p></div>
+        <div class="ans"><p>Shell &amp; core is about Rs 100 per SFT below standard finishing and lets tenants fit out to their own brand. Full finishing rents faster for small offices. Many owners finish the common areas and washrooms and leave units bare.</p></div>
       </details>
       <details>
         <summary>How long will it take?</summary>
@@ -1242,9 +846,10 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
   <div class="wrap">
     <div class="ctagrid">
       <div>
-        <p class="eyebrow" style="color:#9FC6EC">Start your project</p>
+        <img class="cta-logo" src="@modernAsset('assets/img/Logo.png')" alt="ACCO — Ahmed Construction Company">
+        <p class="eyebrow">Start your project</p>
         <h2>Send us your plot number. We'll send back a real number.</h2>
-        <p style="color:#C9DAF0;max-width:52ch">Owners, investors and developers — book a free consultation and receive a bylaw study, a cost estimate and a line-item BOQ for your commercial plot, in any city.</p>
+        <p style="color:#CBD5E1;max-width:52ch">Owners, investors and developers — book a free consultation and receive a bylaw study, a cost estimate and a line-item BOQ for your commercial plot, in any city.</p>
         <div class="services">
           <span>Free consultation</span><span>Bylaw study</span><span>Plaza design</span>
           <span>Approvals</span><span>BOQ preparation</span><span>Gray structure</span>
@@ -1270,7 +875,10 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
 
 <footer>
   <div class="wrap">
-    <div><b>Ahmed Construction Company (ACCO)</b> — Architecture · Engineering · Construction · 25+ years</div>
+    <div class="foot-brand">
+      <img class="foot-logo" src="@modernAsset('assets/img/Blue-Logo.png')" alt="ACCO">
+      <div><b>Ahmed Construction Company (ACCO)</b> — Architecture · Engineering · Construction · 25+ years</div>
+    </div>
     <div>Commercial Plaza Cost Guide, 2026 Edition. Rates are indicative estimates, not a contractual offer.</div>
   </div>
 </footer>
@@ -1280,16 +888,17 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
 <div id="quoteWrap" hidden>
   <div class="quote-toolbar">
     <div class="wrap">
-      <span class="ttl">Quotation preview<br><span style="letter-spacing:0;text-transform:none;font-family:'IBM Plex Sans';font-size:11.5px;color:#7FA0C4">In the print dialog choose <b style="color:#B7CBE2">A4</b> paper and enable <b style="color:#B7CBE2">Background graphics</b></span></span>
-      <button class="btn ghost" type="button" id="qBack">Back to guide</button>
-      <button class="btn ghost" type="button" id="qSaveCopy">Save copy</button>
-      <button class="btn" type="button" id="qPrint">Save as PDF</button>
+      <span class="ttl">Quotation preview<br><span style="letter-spacing:0;text-transform:none;font-size:11.5px">In the print dialog choose <b>A4</b> paper and enable <b>Background graphics</b></span></span>
+      <button class="btn ghost" type="button" id="qBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to guide</button>
+      <button class="btn ghost" type="button" id="qSaveCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Save copy</button>
+      <button class="btn gold" type="button" id="qPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Save as PDF</button>
     </div>
   </div>
   <div class="quote-stage"><div class="quote-doc" id="quoteDoc"></div></div>
 </div>
 
 <script src="@modernAsset('js/inquiry-lookup.js')?v={{ filemtime(public_path('js/inquiry-lookup.js')) }}"></script>
+<script src="@modernAsset('js/acco-quotation-render.js')?v={{ filemtime(public_path('js/acco-quotation-render.js')) }}"></script>
 <script src="@modernAsset('js/commercial-plaza-calc.js')?v={{ filemtime(public_path('js/commercial-plaza-calc.js')) }}"></script>
 <script>
 
@@ -1701,7 +1310,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
   // manual rate inputs
   var RATE_FIELDS = [
     ["g","Gray — above ground"],["bg","Basement gray"],["mg","Mumty and machine room gray"],["sc","Shell & core finishing"],
-    ["fs","Standard finishing"],["fp","Premium finishing"],["bp","Basement finishing — parking"]
+    ["fs","Standard finishing"],["fa","A+ finishing"],["fp","Premium finishing"],["bp","Basement finishing — parking"]
   ];
   var DR_FIELDS = [["sft","Design fee (Rs / SFT)"],["min","Design minimum fee (Rs)"]];
   var rateGrid = document.getElementById("rateGrid");
@@ -1740,7 +1349,12 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
     addonList.appendChild(row);
     var q = function(a){ return row.querySelector('[data-a="' + a + '"]'); };
     q("on").addEventListener("change", function(e){ s.on = e.target.checked; q("body").hidden = !s.on; render(); });
-    if(ad.opts) q("opt").addEventListener("change", function(e){ s.opt = e.target.value; s.rate = null; render(); });
+    if(ad.opts) q("opt").addEventListener("change", function(e){
+      s.opt = e.target.value;
+      s.rate = null;
+      q("rate").value = optOf(ad, s.opt).rate;
+      render();
+    });
     ["qty","rate"].forEach(function(k){
       q(k).addEventListener("input", function(e){
         var v = parseFloat(e.target.value);
@@ -1831,8 +1445,8 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
     var cr = cityRates(city);
     document.getElementById("rateHint").textContent = state.customRates ? ""
       : (city.id === "lhr" || city.est)
-        ? "Lahore 2026 rates: gray Rs " + fmt(cr.g) + ", basement Rs " + fmt(cr.bg) + ", finishing Rs " + fmt(cr.sc) + " / " + fmt(cr.fs) + " / " + fmt(cr.fp) + " per SFT."
-        : city.label + " rates: gray Rs " + fmt(cr.g) + ", basement Rs " + fmt(cr.bg) + ", finishing Rs " + fmt(cr.sc) + " / " + fmt(cr.fs) + " / " + fmt(cr.fp) + " per SFT (" + city.why.toLowerCase() + ").";
+       ? "Lahore 2026 rates: gray Rs " + fmt(cr.g) + ", basement Rs " + fmt(cr.bg) + ", finishing (shell / standard / A+ / premium) Rs " + fmt(cr.sc) + " / " + fmt(cr.fs) + " / " + fmt(cr.fa) + " / " + fmt(cr.fp) + " per SFT."
+       : city.label + " rates: gray Rs " + fmt(cr.g) + ", basement Rs " + fmt(cr.bg) + ", finishing (shell / standard / A+ / premium) Rs " + fmt(cr.sc) + " / " + fmt(cr.fs) + " / " + fmt(cr.fa) + " / " + fmt(cr.fp) + " per SFT (" + city.why.toLowerCase() + ").";
   }
 
   function renderFloors(){
@@ -2011,6 +1625,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
     document.getElementById("costNote").textContent = (state.customRates ? "Manual rates" : cityObj().label + " rates") +
       " applied: gray Rs " + fmt(r.g) + ", basement Rs " + fmt(r.bg) + ", mumty and machine room Rs " + fmt(r.mg) +
       ", shell & core Rs " + fmt(r.sc) + ", standard finishing Rs " + fmt(r.fs) +
+      ", A+ finishing Rs " + fmt(r.fa) + ", premium finishing Rs " + fmt(r.fp) +
       " per SFT. Shell & core and turnkey columns include gray structure. 1 Crore = 100 Lakh = Rs 10,000,000.";
   }
 
@@ -2018,11 +1633,11 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
     var html = "";
     dhaRows(function(p, ph){
       var d = durOf(dhaCfg(p, ph)), nb = durOf(dhaCfg(p, ph, {b:0}));
-      html += '<tr><td class="name">' + esc(p.label) + '<br><span style="color:#7FA0C4;font-size:12px;font-weight:400">' + esc(ph.label) + '</span></td>' +
+      html += '<tr><td class="name">' + esc(p.label) + '<br><span style="color:#64748B;font-size:12px;font-weight:400">' + esc(ph.label) + '</span></td>' +
         '<td class="mono">' + configStr(ph.b, ph.m, ph.u) + '</td>' +
         '<td class="num">≈ ' + months(d.gray) + ' months</td>' +
-        '<td class="num"><strong>≈ ' + months(d.total) + ' months</strong><br><span style="color:#7FA0C4;font-size:12px">' + d.total + ' days</span></td>' +
-        '<td class="num">' + (ph.b > 1 ? '— <span style="color:#7FA0C4;font-size:12px">basements required</span>' : '≈ ' + months(nb.total) + ' months') + '</td></tr>';
+        '<td class="num"><strong>≈ ' + months(d.total) + ' months</strong><br><span style="color:#64748B;font-size:12px">' + d.total + ' days</span></td>' +
+        '<td class="num">' + (ph.b > 1 ? '— <span style="color:#64748B;font-size:12px">basements required</span>' : '≈ ' + months(nb.total) + ' months') + '</td></tr>';
     });
     document.getElementById("timeBody").innerHTML = html;
   }
@@ -2126,7 +1741,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
   });
 
   // ══ QUOTATION GENERATOR ═══════════════════════════════
-  var LOGO = "data:image/png;base64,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";
+  var LOGO = "data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/Logo.png'))) }}";
 
   var ONES = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve",
     "Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
@@ -2210,6 +1825,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
     "Roof waterproofing and insulation","Shops and offices left bare — plaster and floor screed"];
   var FIN_STD = ["Porcelain floor tiles in all units, 2×2 / 2×4","Paint throughout","False ceilings in units",
     "Aluminium glazing and shopfronts","Unit washrooms","Full electrical — wiring, DBs and light fittings","Plumbing and drainage"];
+  var FIN_APLUS = ["Finishing scope and material selections confirmed in the project BOQ"];
   var FIN_PREM = ["Imported porcelain or marble lobby","Full glass shopfronts","Gypsum and acoustic ceilings",
     "Designer common washrooms","Central lighting control","Premium facade finish"];
   var BMT_PARK = ["Power-floated or epoxy floor","Line marking","Mechanical ventilation — jet fans or ducted","Lighting",
@@ -2297,8 +1913,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
       var sc = BRAND_SCOPES[cat] || {};
       var show = (sc.gray && hasG) || (sc.fin && hasF) || (sc.ads || []).some(function(id){ return on[id]; });
       if(!show) return;
-      out += '<tr><td class="k" colspan="2" style="background:#EAF1FA;font-family:\'IBM Plex Sans\',sans-serif;font-weight:700;' +
-             'font-size:9.2px;letter-spacing:.07em;text-transform:uppercase">' + esc(cat) + '</td></tr>';
+      out += '<tr class="qgrp"><td colspan="2">' + esc(cat) + '</td></tr>';
       BRANDS[cat].forEach(function(r){
         out += '<tr><td class="k">' + esc(r.t) + '</td><td>' + r.v.map(function(v){ return esc(v.split("|")[0]); }).join(r.spec ? "; " : ", ") + (r.spec ? '' : ', or equivalent') + '</td></tr>';
       });
@@ -2310,7 +1925,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
     var s = cfg.scope === "none" ? "Architectural, Structural & MEP Design"
           : cfg.scope === "gray" ? "Gray Structure Construction"
           : cfg.scope === "shell" ? "Gray Structure with Shell & Core"
-          : "Turnkey Construction — " + (cfg.level === "prem" ? "Premium" : "Standard") + " Finishing";
+          : "Turnkey Construction — " + (cfg.level === "prem" ? "Premium" : cfg.level === "aplus" ? "A+" : "Standard") + " Finishing";
     return (cfg.design && cfg.scope !== "none" ? "Design + " : "") + s;
   }
 
@@ -2318,7 +1933,7 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
   function buildQuote(){
     QREF = refNo();
     var e = estimate(cfgNow(), designPaymentStages()), cfg = e.cfg, c = {build:e.build, a:e.a, rows:e.rows, L:e.lines};
-    var ads = e.ads, fee = e.fee, dur = e.dur, contract = e.contract, total = e.total;
+    var ads = e.ads, fee = e.fee, hasFee = !!fee && fee.fee > 0, dur = e.dur, contract = e.contract, total = e.total;
     var D = dims(cfg), a = e.a, cv = cfg.cov, hasG = cfg.scope !== "none", hasF = cfg.scope === "shell" || cfg.scope === "turnkey";
 
     var client  = document.getElementById("qClient").value.trim() || "—";
@@ -2326,16 +1941,19 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
     var siteIn  = document.getElementById("qSite").value.trim();
     var place   = (society || cfg.auth.label) + ", " + cfg.city.label;
     var site    = (siteIn ? siteIn + ", " : "") + place;
-    var kc = 'class="k" style="background:#F4F8FC;font-weight:600;color:#003478;width:24%"';
-    var k  = 'class="k" style="background:#F4F8FC;font-weight:600;color:#003478"';
+    var kc = 'class="k" style="width:24%"';
+    var k  = 'class="k"';
     var sec = 0;
-    var head = function(t){ sec++; return '<div class="qsection"><h2><i>' + (sec < 10 ? "0" : "") + sec + '</i> ' + t + '</h2>'; };
+    var nextNum = function(){ sec++; return String(sec); };
     var rateNote = state.customRates ? "Rates as agreed" : (cfg.city.id === "lhr" || cfg.city.est) ? "Lahore 2026 rates" : cfg.city.label + " 2026 rates";
+    var SVG = AccoQuoteRender.svg;
+    var avgPerSft = (total && a.total) ? 'Rs ' + fmt(total / a.total) + ' / SFT' : '—';
+    var totalDays = (hasG ? state.cDays : 0) + (hasFee ? state.dDays : 0);
 
     // ── particulars
-    var html1 = head("Project particulars") + '<table class="qt"><tbody>' +
+    var body1 = '<table class="qt"><tbody>' +
       '<tr><td ' + kc + '>Plot size</td><td>' + esc(cfg.label) + ' &nbsp;(' + num(D.w) + "' &times; " + num(D.d) + "')</td>" +
-          '<td ' + kc + '>Plot area</td><td>' + fmt(D.A) + ' SFT &nbsp;·&nbsp; ' + fmt(D.A / 9) + ' sq yd</td></tr>' +
+          '<td ' + kc + '>Plot area</td><td>' + fmt(D.A) + ' SFT &nbsp;&middot;&nbsp; ' + fmt(D.A / 9) + ' sq yd</td></tr>' +
       '<tr><td ' + k + '>Society / authority</td><td>' + esc(society || cfg.auth.label) + '</td>' +
           '<td ' + k + '>City</td><td>' + esc(cfg.city.label) + '</td></tr>' +
       '<tr><td ' + k + '>Configuration</td><td><b>' + configStr(cfg.b, cfg.m, cfg.u) + '</b></td>' +
@@ -2344,131 +1962,190 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
           'Basement ' + num(cv.bmt) + '%, ground ' + num(cv.g) + '%, mezzanine ' + num(cv.mz) + '%' + (cv.ver ? ' (excl. ' + num(cv.ver) + ' ft verandah)' : '') +
           ', upper floors ' + num(cv.u) + '% of plot, as entered for ' + esc(cfg.auth.label) + '</td></tr>' +
       '<tr><td ' + k + '>Total covered area</td><td><b>' + sft(a.total) + '</b></td>' +
-          '<td ' + k + '>Average cost per SFT</td><td>' + (total && a.total ? 'Rs ' + fmt(total / a.total) + ' / SFT' : '—') + ' &nbsp;<span class="qd">(' + esc(rateNote) + ')</span></td></tr>' +
+          '<td ' + k + '>Average cost per SFT</td><td>' + avgPerSft + ' &nbsp;<span class="qd">(' + esc(rateNote) + ')</span></td></tr>' +
       '<tr><td ' + k + '>Completion period</td><td colspan="3">' + (hasG
-          ? '<b>' + state.cDays + ' days</b> from mobilisation (&asymp; ' + months(state.cDays) + ' months)' + (fee ? ', after ' + state.dDays + ' days of design and approval' : '')
+          ? '<b>' + state.cDays + ' days</b> from mobilisation (&asymp; ' + months(state.cDays) + ' months)' + (hasFee ? ', after ' + state.dDays + ' days of design and approval' : '')
           : '<b>' + state.dDays + ' days</b> for design and approval (&asymp; ' + months(state.dDays) + ' months)') + '</td></tr>' +
-      '</tbody></table></div>';
+      '</tbody></table>';
 
-    // ── covered area schedule
-    var html2 = head("Covered area schedule") + '<table class="qt"><thead><tr><th>Floor</th><th>Basis</th><th class="n">Area (SFT)</th></tr></thead><tbody>' +
-      c.rows.map(function(r){
-        return '<tr><td>' + esc(r.label) + '</td><td>' + (r.area !== r.def ? 'As designed' : esc(r.rule)) + '</td><td class="n">' + qty(r.area) + '</td></tr>';
-      }).join("") +
-      '<tr class="sub"><td colspan="2">TOTAL COVERED AREA</td><td class="n">' + qty(a.total) + '</td></tr></tbody></table>' +
-      '<div class="inwords" style="border-top:0"><b>Note</b>Floors and coverage are as entered for ' + esc(place) + ' and are re-measured from the approved drawings before the contract.</div></div>';
-
-    // ── cost summary
+    // ── cost summary (Page 1 executive view)
     var rowsH = "", sr = 0;
     c.L.forEach(function(l){
+      if(l.amt <= 0) return;
       sr++;
       rowsH += '<tr><td class="c">' + sr + '</td><td><b>' + esc(l.label) + '</b><br><span class="qd">' + esc(l.desc) + '</span></td>' +
         '<td class="n">' + qty(l.qty) + ' SFT</td><td class="n">' + qty(l.rate) + '</td><td class="n">' + rs(l.amt) + '</td></tr>';
     });
     ads.forEach(function(l){
+      if(l.amt <= 0) return;
       sr++;
       rowsH += '<tr><td class="c">' + sr + '</td><td><b>' + esc(l.label) + '</b><br><span class="qd">Add-on, supply and install</span></td>' +
         '<td class="n">' + qty(l.qty) + ' ' + esc(l.short) + '</td><td class="n">' + qty(l.rate) + '</td><td class="n">' + rs(l.amt) + '</td></tr>';
     });
-    if(contract && fee) rowsH += '<tr class="sub"><td colspan="4">CONSTRUCTION CONTRACT VALUE</td><td class="n">' + rs(contract) + '</td></tr>';
-    if(fee){
+    if(contract && hasFee) rowsH += '<tr class="sub"><td colspan="4">CONSTRUCTION CONTRACT VALUE</td><td class="n">' + rs(contract) + '</td></tr>';
+    if(hasFee){
       sr++;
       rowsH += '<tr><td class="c">' + sr + '</td><td><b>Design services — architecture, structure, MEP and 3D</b><br><span class="qd">' +
         (fee.atMin ? 'Minimum design fee — ' + qty(a.total) + ' SFT at Rs ' + qty(cfg.dr.sft) + ' would be ' + rs(fee.raw) : 'Per SFT of total covered area') + '</span></td>' +
         '<td class="n">' + (fee.atMin ? '—' : qty(a.total) + ' SFT') + '</td>' +
         '<td class="n">' + (fee.atMin ? '—' : qty(cfg.dr.sft)) + '</td><td class="n">' + rs(fee.fee) + '</td></tr>';
     }
-    var html3 = head("Cost summary") +
+    var costLabel = hasFee && contract ? 'Preliminary Project Total — Construction + Design'
+                  : hasFee ? 'Preliminary Design Fee' : 'Preliminary Construction Contract Value';
+    var bodyCost =
       '<table class="qt"><thead><tr><th class="c">SR</th><th>Description</th><th class="n">Quantity</th><th class="n">Rate (Rs)</th><th class="n">Amount (Rs)</th></tr></thead>' +
-      '<tbody>' + rowsH + '<tr class="grand"><td colspan="4">' + (fee && contract ? 'PRELIMINARY PROJECT TOTAL — CONSTRUCTION + DESIGN' : fee ? 'PRELIMINARY DESIGN FEE' : 'PRELIMINARY CONSTRUCTION CONTRACT VALUE') + '</td><td class="n">' + rs(total) + '</td></tr>' +
-      // average = the total above ÷ total covered area
-      (a.total ? '<tr class="sub"><td colspan="4">AVERAGE COST PER SFT <span class="qd" style="font-weight:400">&nbsp;' + rs(total) + ' &divide; ' + qty(a.total) + ' SFT total covered area</span></td>' +
-        '<td class="n">Rs ' + fmt(total / a.total) + ' / SFT</td></tr>' : '') +
-      '</tbody></table>' +
-      '<div class="inwords"><b>In words</b>' + inWords(total) + '</div></div>';
+      '<tbody>' + rowsH + '</tbody></table>' +
+      '<div class="qcost-wrap" style="' + (a.total ? '' : 'grid-template-columns:1fr;') + '">' +
+        '<div class="qtotal-card">' +
+          '<div class="qtotal-lbl">' + SVG.rate + '<span>' + costLabel + '</span></div>' +
+          '<div class="qtotal-val">' + rs(total) + '</div>' +
+        '</div>' +
+        (a.total ? '<div class="qavg-card">' + SVG.layers + '<div class="qavg-title">Average Cost<br>per Square Foot</div><div class="qavg-badge">' + avgPerSft + '</div></div>' : '') +
+      '</div>' +
+      '<div class="qwords"><div class="qwords-tag">Amount in Words</div><div class="qwords-txt">' + inWords(total) + '</div></div>';
+
+    // ── covered area schedule
+    var bodyArea = '<table class="qt"><thead><tr><th>Floor</th><th>Basis</th><th class="n">Area (SFT)</th></tr></thead><tbody>' +
+      c.rows.map(function(r){
+        return '<tr><td><b>' + esc(r.label) + '</b></td><td>' + (r.area !== r.def ? 'As designed' : esc(r.rule)) + '</td><td class="n">' + qty(r.area) + '</td></tr>';
+      }).join("") +
+      '<tr class="sub"><td colspan="2">TOTAL COVERED AREA</td><td class="n">' + qty(a.total) + '</td></tr></tbody></table>' +
+      '<div class="qcallout"><b>Note</b>Floors and coverage are as entered for ' + esc(place) + ' and are re-measured from the approved drawings before the contract.</div>';
 
     // ── payment schedule
-    var stages = e.stages, html4 = head("Payment schedule");
+    var stages = e.stages, bodyPay = "";
     if(stages.length){
       var amts = e.payAmts;
-      html4 += '<table class="qt"><thead><tr><th class="c">SR</th><th>Construction stage</th><th class="n">%age</th><th class="n">Amount (Rs)</th></tr></thead><tbody>' +
-        stages.map(function(st, i){ return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(st[0]) + '</td><td class="n">' + pctTxt(st[1]) + '</td><td class="n">' + rs(amts[i]) + '</td></tr>'; }).join("") +
+      bodyPay += '<table class="qt"><thead><tr><th class="c">SR</th><th>Construction stage</th><th class="n">%age</th><th class="n">Amount (Rs)</th></tr></thead><tbody>' +
+        stages.map(function(st, i){ return '<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(st[0]) + '</b></td><td class="n">' + pctTxt(st[1]) + '</td><td class="n">' + rs(amts[i]) + '</td></tr>'; }).join("") +
         '<tr class="sub"><td class="c">—</td><td>TOTAL CONSTRUCTION</td><td class="n">100%</td><td class="n">' + rs(contract) + '</td></tr></tbody></table>';
     }
-    if(fee){
+    if(hasFee){
       var damts = e.dAmts;
-      html4 += '<table class="qt"' + (stages.length ? ' style="margin-top:8px"' : '') + '><thead><tr><th class="c">SR</th><th>Design stage</th><th class="n">%age</th><th class="n">Amount (Rs)</th></tr></thead><tbody>' +
-        e.dStages.map(function(st, i){ return '<tr><td class="c">' + (i + 1) + '</td><td>' + esc(st[0]) + '</td><td class="n">' + pctTxt(st[1]) + '</td><td class="n">' + rs(damts[i]) + '</td></tr>'; }).join("") +
+      bodyPay += '<table class="qt"' + (stages.length ? ' style="margin-top:8px"' : '') + '><thead><tr><th class="c">SR</th><th>Design stage</th><th class="n">%age</th><th class="n">Amount (Rs)</th></tr></thead><tbody>' +
+        e.dStages.map(function(st, i){ return '<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(st[0]) + '</b></td><td class="n">' + pctTxt(st[1]) + '</td><td class="n">' + rs(damts[i]) + '</td></tr>'; }).join("") +
         '<tr class="sub"><td class="c">—</td><td>TOTAL DESIGN FEE</td><td class="n">100%</td><td class="n">' + rs(fee.fee) + '</td></tr></tbody></table>';
     }
-    html4 += '<div class="inwords" style="border-top:0"><b>Note</b>' +
-      (hasG ? 'Construction instalments fall due on completion of the stage against it, verified on site before invoicing. Add-ons are included in the construction instalments.' : '') +
-      '</div></div>';
+    if(hasG || hasFee){
+      bodyPay += '<div class="qcallout"><span class="qcallout-title">Important Payment Note</span>' +
+        (hasG ? 'Construction instalments fall due on completion of the stage against it, verified on site before invoicing. Add-ons are included in the construction instalments. ' : '') +
+        (hasFee ? designPaymentTermsText() : '') +
+        '</div>';
+    }
 
     // ── timeline
-    // durations are the days entered in the estimator
-    var html5 = head("Project timeline") + '<table class="qt"><thead><tr><th>Stage</th><th class="n">Duration</th><th>Remarks</th></tr></thead><tbody>' +
-      (fee ? '<tr><td>Design and approval</td><td class="n">' + state.dDays + ' days</td><td>Soil report, concept, 3D, submission set and scrutiny — before mobilisation</td></tr>' : '') +
-      (hasG ? '<tr><td>Construction</td><td class="n">' + state.cDays + ' days</td><td>Mobilisation' + (cfg.b ? ', basement' + (cfg.b > 1 ? 's' : '') : '') + ', superstructure' +
+    var tlCards = (hasG && hasFee)
+      ? '<div class="qtl-cards">' +
+          '<div class="qtl-card total">' + SVG.calendar + '<div><span>Total Programme</span><b>' + totalDays + ' days (&asymp; ' + months(totalDays) + ' mo)</b></div></div>' +
+          '<div class="qtl-card">' + SVG.layers + '<div><span>Phase 1 &mdash; Design</span><b>' + state.dDays + ' days</b></div></div>' +
+          '<div class="qtl-card">' + SVG.plaza + '<div><span>Phase 2 &mdash; Build</span><b>' + state.cDays + ' days</b></div></div>' +
+        '</div>'
+      : '<div class="qtl-cards">' +
+          '<div class="qtl-card total">' + SVG.calendar + '<div><span>Total Programme</span><b>' + totalDays + ' days (&asymp; ' + months(totalDays) + ' mo)</b></div></div>' +
+          '<div class="qtl-card">' + SVG.clock + '<div><span>Start Trigger</span><b>' + (hasG ? 'Upon site mobilisation' : 'Advance payment &amp; brief') + '</b></div></div>' +
+          '<div class="qtl-card">' + SVG.plaza + '<div><span>Configuration</span><b>' + esc(configStr(cfg.b, cfg.m, cfg.u)) + '</b></div></div>' +
+        '</div>';
+    var bodyTime = tlCards + '<table class="qt"><thead><tr><th>Stage</th><th class="n">Duration</th><th>Remarks</th></tr></thead><tbody>' +
+      (hasFee ? '<tr><td><b>Design and approval</b></td><td class="n">' + state.dDays + ' days</td><td>Soil report, concept, 3D, submission set and scrutiny — before mobilisation</td></tr>' : '') +
+      (hasG ? '<tr><td><b>Construction</b></td><td class="n">' + state.cDays + ' days</td><td>Mobilisation' + (cfg.b ? ', basement' + (cfg.b > 1 ? 's' : '') : '') + ', superstructure' +
         (dur.fin ? ', ' + (cfg.scope === "shell" ? 'shell &amp; core finishing' : 'finishing') : '') + ' and handover</td></tr>' : '') +
-      '<tr class="sub"><td>TOTAL PROJECT DURATION</td><td class="n">' + ((hasG ? state.cDays : 0) + (fee ? state.dDays : 0)) + ' days</td><td>&asymp; ' +
-        months((hasG ? state.cDays : 0) + (fee ? state.dDays : 0)) + ' months' + (fee && hasG ? ', design and approval followed by construction' : '') + '</td></tr>' +
+      '<tr class="sub"><td>TOTAL PROJECT DURATION</td><td class="n">' + totalDays + ' days</td><td>&asymp; ' +
+        months(totalDays) + ' months' + (hasFee && hasG ? ', design and approval followed by construction' : '') + '</td></tr>' +
       '</tbody></table>' +
-      '<div class="inwords" style="border-top:0"><b>Note</b>Durations are in calendar days and assume timely payments, timely approval of drawings and material selections, and normal weather. RCC piling adds 20–30 days per basement.</div></div>';
-
-    // ── design deliverables
-    var html6 = fee ? head("Design services and deliverables") +
-      '<div class="qcols" style="grid-template-columns:1fr"><div><ul class="qlist">' + DELIVERABLES.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div></div>' +
-      '<div class="inwords" style="border-top:0"><b>Team</b>PCATP-registered architect and PEC consulting structural engineer.</div></div>' : '';
+      '<div class="qcallout"><b>Note</b>Durations are in calendar days and assume timely payments, timely approval of drawings and material selections, and normal weather. RCC piling adds 20–30 days per basement.</div>';
 
     // ── scope of work
     var col2 = "";
     if(hasF){
-      var fin = cfg.scope === "shell" ? SHELL_SCOPE : SHELL_SCOPE.slice(0, -1).concat(FIN_STD, cfg.level === "prem" ? FIN_PREM : []);
+      var fin = cfg.scope === "shell" ? SHELL_SCOPE
+        : SHELL_SCOPE.slice(0, -1).concat(FIN_STD, cfg.level === "prem" ? FIN_PREM : cfg.level === "aplus" ? FIN_APLUS : []);
       col2 = '<div><h4>' + esc(levelName(cfg)) + '</h4><ul class="qlist">' + fin.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' +
         (cfg.b > 0 && cfg.bmtUse === "park" ? '<h4 style="margin-top:9px">Basement — parking</h4><ul class="qlist">' + BMT_PARK.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : '') + '</div>';
     }
-    var html7 = hasG ? head("Scope of work") + '<div class="qcols"' + (hasF ? '' : ' style="grid-template-columns:1fr"') + '>' +
-      '<div><h4>Gray structure</h4><ul class="qlist">' + GRAY_SCOPE.filter(function(x, i){ return cfg.b > 0 || [2,3,5,13].indexOf(i) === -1; }).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' +
-      col2 + '</div></div>' : '';
 
-    // ── material specification
     var spec = specRows(cfg, ads);
-    var html8 = spec ? head("Material specification") + '<table class="spec"><tbody>' + spec + '</tbody></table>' +
-      '<div class="inwords" style="margin-top:6px;border-top:1px solid #C9D6E6"><b>Note</b>Final brand selection within each approved category is made jointly with the client before procurement.</div></div>' : '';
 
-    var html9  = head("Exclusions") + '<ol class="terms">' + exclusions(cfg, ads).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></div>';
-    var html10 = head("Terms and conditions") + '<ol class="terms">' + terms(cfg, ads).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></div>';
+    var sections = [
+      { num: nextNum(), titleHtml: "Project particulars", bodyHtml: body1, splitMode: "none" },
+      { num: nextNum(), titleHtml: "Cost summary", bodyHtml: bodyCost, splitMode: "none" },
+      { num: nextNum(), titleHtml: "Covered area schedule", breakBefore: true, bodyHtml: bodyArea, splitMode: "table" },
+      { num: nextNum(), titleHtml: "Payment schedule", bodyHtml: bodyPay, splitMode: "table" },
+      { num: nextNum(), titleHtml: "Project timeline", bodyHtml: bodyTime, splitMode: "none" }
+    ];
 
-    var html =
-    '<div class="qhead">' +
-      '<div class="lh">' +
-        '<img src="' + LOGO + '" alt="Ahmed Construction Company">' +
-        '<div class="co"><b>AHMED CONSTRUCTION COMPANY</b>' +
-          '<span>Architecture &middot; Engineering &middot; Construction</span>' +
-          'Office 2, 3rd Floor, Bigcity Plaza, Gulberg-III, Lahore<br>' +
-          '0322-8000190 &nbsp;|&nbsp; info@acco.com.pk &nbsp;|&nbsp; acco.com.pk' +
-          '<span class="qfor">Prepared for: ' + esc(client) + '</span></div>' +
-      '</div><div class="lh-rule"></div>' +
-    '</div>' +
-    '<div class="qtitle"><div><h1>Preliminary Quotation — Commercial Plaza</h1>' +
-      '<div class="sub">' + esc(scopeTitle(cfg)) + '</div></div>' +
-      '<div class="qmeta"><b>Ref</b> ' + QREF + '<br><b>Date</b> ' + today() + '<br><b>Valid till</b> ' + validTill() +
-        (INQ.number() ? '<br><b>Client ID</b> #' + INQ.number() : '') + '</div></div>' +
-    '<div class="qto">' +
-      '<div><div class="lbl">Quotation for</div><div class="val">' + esc(client) + '</div></div>' +
-      '<div><div class="lbl">Project site</div><div class="val">' + esc(site) + '</div></div>' +
-    '</div>' +
-    '<div class="inwords" style="border-top:1px solid #C9D6E6;margin:-6px 0 16px"><b>Preliminary estimate</b>Calculated from the floors, coverage and rates stated in this document. It is not a fixed-price offer; the contract amount is fixed only after a measured BOQ from the approved drawings.</div>' +
-    html1 + html2 + html3 + html4 + html5 + html6 + html7 + html8 + html9 + html10 +
-    '<div class="sign">' +
-      '<div><div class="r">For Ahmed Construction Company</div><div class="s">Authorised signatory &nbsp;|&nbsp; Date</div></div>' +
-      '<div><div class="r">Accepted by client</div><div class="s">Name, signature &amp; CNIC &nbsp;|&nbsp; Date</div></div>' +
-    '</div>' +
-    '<div class="qfoot"><span>Ahmed Construction Company (ACCO) &middot; Architecture, Engineering &amp; Construction &middot; 25+ years</span>' +
-      '<span>Preliminary quotation — supersedes all previous verbal or written estimates for this project.</span></div>';
+    if(hasFee){
+      sections.push({
+        num: nextNum(),
+        titleHtml: "Design services and deliverables",
+        breakBefore: true,
+        bodyHtml: '<div class="qcols" style="grid-template-columns:1fr"><div><ul class="qlist">' + DELIVERABLES.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div></div>' +
+          '<div class="qcallout"><b>Team</b>PCATP-registered architect and PEC consulting structural engineer.</div>',
+        splitMode: "none"
+      });
+    }
+    if(hasG){
+      sections.push({
+        num: nextNum(),
+        titleHtml: "Scope of work",
+        breakBefore: !hasFee,
+        bodyHtml: '<div class="qcols"' + (hasF ? '' : ' style="grid-template-columns:1fr"') + '>' +
+          '<div><h4>Gray structure</h4><ul class="qlist">' + GRAY_SCOPE.filter(function(x, i){ return cfg.b > 0 || [2,3,5,13].indexOf(i) === -1; }).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' +
+          col2 + '</div>',
+        splitMode: "none"
+      });
+    }
+    if(spec){
+      sections.push({
+        num: nextNum(),
+        titleHtml: "Material specification",
+        breakBefore: true,
+        bodyHtml: '<table class="spec"><tbody>' + spec + '</tbody></table>' +
+          '<div class="qcallout"><span class="qcallout-title">Technical Notes</span>Final brand selection within each approved category is made jointly with the client before procurement.</div>',
+        splitMode: "table"
+      });
+    }
 
-    document.getElementById("quoteDoc").innerHTML = html;
+    sections.push({
+      num: nextNum(),
+      titleHtml: "Exclusions (Not Included in Contract)",
+      breakBefore: true,
+      bodyHtml: '<div class="qcard-list"><ol class="terms qexcl">' + exclusions(cfg, ads).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></div>',
+      splitMode: "list"
+    });
+    sections.push({
+      num: nextNum(),
+      titleHtml: "Terms and conditions",
+      bodyHtml: '<div class="qcard-list"><ol class="terms">' + terms(cfg, ads).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></div>' +
+        '<p style="margin:8px 0 0;font-size:9.2px;color:#5A6270">Preliminary quotation — supersedes all previous verbal or written estimates for this project.</p>',
+      splitMode: "list"
+    });
+
+    AccoQuoteRender.render(document.getElementById("quoteDoc"), {
+      logoWhite: LOGO,
+      icon: "plaza",
+      title: "Preliminary Quotation — Commercial Plaza",
+      contTitle: "Preliminary Quotation — Commercial Plaza",
+      subtitle: scopeTitle(cfg),
+      ref: QREF,
+      date: today(),
+      glanceTag: rateNote,
+      metaRows: [
+        ["Client Name", "<b>" + esc(client) + "</b>"],
+        ["Project Location", esc(site)],
+        ["Quotation Ref.", "<b>" + esc(QREF) + "</b>"],
+        ["Date", esc(today())],
+        ["Validity", "30 Days (valid till " + esc(validTill()) + ")"]
+      ],
+      glanceItems: [
+        { k: "Plot Size", v: cfg.label + " (" + num(D.w) + "' × " + num(D.d) + "')" },
+        { k: "Configuration", v: configStr(cfg.b, cfg.m, cfg.u) },
+        { k: "Covered Area", v: sft(a.total) },
+        { k: "Preliminary Total", v: rs(total) },
+        { k: "Scope of Contract", v: scopeTitle(cfg), full: true }
+      ],
+      introExtraHtml: '<div class="qcallout" style="margin-top:9px"><b>Preliminary estimate</b>Calculated from the floors, coverage and rates stated in this document. It is not a fixed-price offer; the contract amount is fixed only after a measured BOQ from the approved drawings.</div>',
+      sections: sections
+    });
   }
 
   function showQuote(show){
@@ -2531,13 +2208,12 @@ ol.deliv li{padding:3px 0;break-inside:avoid}
     var doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<title>' + quoteFileName() + '</title>' +
-      '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">' +
+      '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">' +
       '<style>' + css +
-        'body{margin:0;background:#E8EDF3}' +
-        '@media print{@page{size:210mm 297mm portrait;margin:14mm 12mm 14mm 12mm}' +
-        'html,body{background:#fff!important}.quote-stage{padding:0!important;background:#fff!important}' +
-        '.quote-doc{width:auto!important;max-width:none!important;min-height:0!important;padding:0!important;box-shadow:none!important;font-size:10.2px}' +
-        '.qhead{background:#fff}}' +
+        'body{margin:0;background:#E2E8F0}' +
+        '@media print{@page{size:A4 portrait;margin:0}' +
+        'html,body{background:#fff!important;margin:0!important}.quote-stage{padding:0!important;background:#fff!important}' +
+        '.quote-doc{width:210mm!important;max-width:none!important;gap:0!important}}' +
       '</style></head>' +
       '<body class="quote-mode"><div class="quote-stage"><div class="quote-doc">' +
       document.getElementById("quoteDoc").innerHTML +

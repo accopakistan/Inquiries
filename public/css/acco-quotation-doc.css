@@ -1,0 +1,952 @@
+/* ==========================================================================
+   ACCO Quotation Document & Print Stylesheet — Design 2 (Corporate Proposal)
+   Inlined into #acco-quote-style inside each calculator so "Save copy"
+   downloads remain 100% self-contained without external network dependencies.
+   Palette: Primary #1E356B · Accent #2991FB · Background #FFFFFF · Text #2D323A
+   ========================================================================== */
+
+.quote-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: #1E356B;
+  color: #FFFFFF;
+  padding: 12px 0;
+  border-bottom: 2.5px solid #2991FB;
+  box-shadow: 0 4px 16px rgba(30, 53, 107, 0.25);
+}
+.quote-toolbar .wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.quote-toolbar .ttl { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: #FFFFFF; margin-right: auto; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+.quote-toolbar .ttl span { color: #E2E8F0 !important; font-weight: 400; font-family: "Inter", sans-serif !important; }
+.quote-toolbar .ttl b { color: #93C9FD !important; }
+.quote-toolbar .btn { min-height: 38px; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; border: 1px solid transparent; font-family: "Inter", sans-serif; }
+.quote-toolbar .btn svg { width: 15px; height: 15px; }
+.quote-toolbar .btn.ghost { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.28); }
+.quote-toolbar .btn.ghost:hover { background: rgba(255, 255, 255, 0.18); }
+.quote-toolbar #qPrint {
+  background: #2991FB;
+  border-color: #2991FB;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.quote-toolbar #qPrint:hover { background: #197FE6; border-color: #197FE6; }
+
+.quote-stage {
+  background: #F1F5F9;
+  padding: 28px 16px 64px;
+  min-height: 100vh;
+}
+
+.quote-doc {
+  width: 210mm;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-family: "Inter", system-ui, sans-serif;
+  color: #2D323A;
+  font-size: 10.6px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+.quote-doc * { box-sizing: border-box; }
+
+/* ── Individual A4 Sheet ──────────────────────────────────────────────── */
+.qsheet {
+  width: 210mm;
+  min-height: 296mm;
+  background: #FFFFFF;
+  color: #2D323A;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 0 14px 38px -8px rgba(30, 53, 107, 0.20);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.qsheet-body {
+  flex: 1 1 auto;
+  padding: 16px 26px 12px;
+  position: relative;
+  z-index: 2;
+}
+.qsheet-content {
+  display: flow-root;
+}
+.qsheet-1 .qsheet-body {
+  padding-top: 12px;
+}
+
+/* ── Page 1 Top Diagonal Primary/Accent Banner ────────────────────────── */
+.qhero {
+  position: relative;
+  height: 92px;
+  width: 100%;
+  background: #FFFFFF;
+  flex: none;
+  overflow: hidden;
+}
+.qhero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.qhero-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.qhero-logo {
+  height: 52px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.qhero-motto {
+  text-align: right;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #22262E;
+  letter-spacing: -0.01em;
+}
+.qhero-motto .dot { color: #2991FB; margin: 0 6px; }
+.qhero-motto small {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 9.2px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1E356B;
+  margin-top: 3px;
+}
+
+/* ── Continuation Pages Top Diagonal Header ───────────────────────────── */
+.qcont-head {
+  position: relative;
+  height: 60px;
+  width: 100%;
+  background: #FFFFFF;
+  border-bottom: 1.5px solid #2991FB;
+  flex: none;
+  overflow: hidden;
+}
+.qcont-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.qcont-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.qcont-logo-wrap {
+  width: 156px;
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.qcont-logo {
+  height: 32px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.qcont-mid {
+  margin-left: 12px;
+  margin-right: auto;
+  min-width: 0;
+}
+.qcont-mid b {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #22262E;
+}
+.qcont-mid span {
+  display: block;
+  font-size: 9.8px;
+  color: #1E356B;
+  font-weight: 600;
+}
+.qcont-ref {
+  text-align: right;
+  font-size: 9.5px;
+  color: #5A6270;
+  line-height: 1.45;
+}
+.qcont-ref b {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: #1E356B;
+  font-weight: 700;
+}
+
+/* ── Page 1 Title, Meta & Executive Glance Card ───────────────────────── */
+.qintro {
+  margin-bottom: 14px;
+}
+.qintro-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+.qdoc-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 23px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #22262E;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.qdoc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #DCE3EE;
+  border-left: 3.5px solid #2991FB;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: #1E356B;
+  margin-bottom: 12px;
+}
+.qdoc-pill svg { width: 15px; height: 15px; flex: none; color: #2991FB; }
+
+.qmeta-list {
+  width: 100%;
+  border-collapse: collapse;
+}
+.qmeta-list td {
+  padding: 2.5px 0;
+  font-size: 10.6px;
+  vertical-align: top;
+  border: 0;
+}
+.qmeta-list td.ml {
+  width: 112px;
+  font-weight: 700;
+  color: #22262E;
+}
+.qmeta-list td.mc {
+  width: 12px;
+  font-weight: 700;
+  color: #2991FB;
+}
+.qmeta-list td.mv {
+  color: #2D323A;
+  font-weight: 500;
+}
+.qmeta-list td.mv b { color: #22262E; font-weight: 700; }
+.qmeta-list td.mv small { display: block; color: #5A6270; font-size: 9.8px; margin-top: 1px; }
+
+.qglance {
+  background: #FFFFFF;
+  border: 1px solid #D9E1EC;
+  border-top: 3.5px solid #1E356B;
+  border-radius: 8px;
+  padding: 12px 14px;
+  position: relative;
+  overflow: hidden;
+}
+.qglance-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid #E2E8F0;
+}
+.qglance-bar span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1E356B;
+}
+.qglance-bar i {
+  font-style: normal;
+  font-size: 8.8px;
+  font-weight: 700;
+  color: #1E356B;
+  background: #EEF6FF;
+  border: 1px solid #B8DAFE;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.qglance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+.qglance-item {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.qglance-item.full { grid-column: 1 / -1; }
+.qglance-item .gk {
+  font-size: 8.4px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5A6270;
+  margin-bottom: 2px;
+}
+.qglance-item .gv {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11.4px;
+  font-weight: 800;
+  color: #22262E;
+  line-height: 1.25;
+}
+
+.qsubj {
+  border: 1px solid #D5DEE9;
+  border-left: 4px solid #2991FB;
+  border-radius: 6px;
+  background: #FFFFFF;
+  padding: 8px 12px;
+  margin-top: 10px;
+  font-weight: 700;
+  color: #22262E;
+  font-size: 10.6px;
+}
+.qsubj b {
+  font-size: 8.6px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1E356B;
+  margin-right: 8px;
+}
+
+.qletter {
+  margin: 8px 0 0;
+  font-size: 10.3px;
+  color: #2D323A;
+  line-height: 1.45;
+}
+.qletter p { margin: 0 0 3px; }
+
+/* ── Primary Pill Section Headings ────────────────────────────────────── */
+.qsection {
+  margin: 0 0 14px;
+}
+.qsheet-cont .qsection {
+  margin: 0 0 16px;
+}
+.qsection:last-child { margin-bottom: 0; }
+.qsection > h2 {
+  margin: 0 0 9px;
+  padding: 0;
+  border-bottom: 1.5px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.qsection > h2 .qsec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1E356B;
+  color: #FFFFFF;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5.5px 22px 5.5px 12px;
+  border-radius: 4px 20px 0 0;
+  border-bottom: 2px solid #2991FB;
+  margin-bottom: -1.5px;
+}
+.qsection > h2 .qsec-pill i {
+  font-style: normal;
+  font-weight: 800;
+  color: #7CC0FF;
+  font-size: 11px;
+}
+.qsection > h2 .qsec-cont {
+  font-family: "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  color: #5A6270;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Quick Particulars Highlight Strip (Page 1) ───────────────────────── */
+.qstrip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: #FFFFFF;
+  border: 1px solid #DCE3EE;
+  border-radius: 8px;
+  margin-bottom: 9px;
+  overflow: hidden;
+}
+.qstrip-cell {
+  padding: 8px 9px;
+  border-right: 1px solid #DCE3EE;
+  text-align: center;
+}
+.qstrip-cell:last-child { border-right: 0; }
+.qstrip-lbl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 8.6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5A6270;
+  margin-bottom: 4px;
+}
+.qstrip-lbl svg { width: 13px; height: 13px; color: #2991FB; flex: none; }
+.qstrip-val {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 10.6px;
+  color: #22262E;
+  line-height: 1.25;
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────── */
+table.qt { width: 100%; border-collapse: collapse; min-width: 0; background: #FFFFFF; }
+table.qt th, table.qt td {
+  border: 1px solid #CBD5E1;
+  padding: 5.5px 8px;
+  font-size: 10px;
+  text-align: left;
+  vertical-align: top;
+  color: #2D323A;
+}
+table.qt.qbom th, table.qt.qbom td {
+  padding: 4.4px 8px;
+  font-size: 9.6px;
+  line-height: 1.38;
+}
+table.qt thead th {
+  background: #1E356B;
+  color: #FFFFFF;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 8.8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-color: #2C4888;
+  padding: 6.5px 8px;
+}
+table.qt tbody tr:nth-child(even) td { background: #F8FAFC; }
+table.qt tbody tr.qgrp td {
+  background: #EEF4FF !important;
+  color: #1E356B !important;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+}
+table.qt td.n, table.qt th.n {
+  width: 1%;
+  min-width: 72px;
+  text-align: right;
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+table.qt td.c, table.qt th.c {
+  text-align: center;
+  width: 34px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+table.qt td.k {
+  background: #F8FAFC !important;
+  font-weight: 700;
+  color: #22262E !important;
+  width: 24%;
+}
+table.qt td.tick {
+  text-align: center;
+  width: 34px;
+  color: #2991FB;
+  font-weight: 800;
+  font-size: 12.5px;
+}
+table.qt tr.sub td {
+  background: #EEF6FF !important;
+  font-weight: 700;
+  color: #1E356B !important;
+  border-top: 1.5px solid #2991FB;
+}
+table.qt tr.grand td {
+  background: #1E356B !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: 11px;
+  border-color: #1E356B;
+}
+table.qt tr.grand td.n { color: #FFFFFF !important; }
+.qd { color: #5A6270; font-size: 9.2px; }
+
+/* Status Pills in BOM */
+.qstat {
+  display: inline-block;
+  padding: 1.5px 8px;
+  border-radius: 999px;
+  font-size: 8.8px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.qstat-inc { background: #ECFDF5; color: #166534; border: 1px solid #BBF7D0; }
+.qstat-opt { background: #EEF6FF; color: #1E356B; border: 1px solid #B8DAFE; }
+.qstat-exc { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+/* ── Cost Summary Hero Cards + Amount in Words (Page 1) ───────────────── */
+.qcost-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(175px, 0.72fr);
+  gap: 12px;
+  margin-top: 10px;
+  align-items: stretch;
+}
+.qtotal-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #F5F9FF 0%, #E6F2FF 100%);
+  border: 1.5px solid #2991FB;
+}
+.qtotal-lbl {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 11.5px;
+  color: #1E356B;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.qtotal-lbl svg { width: 22px; height: 22px; color: #2991FB; flex: none; }
+.qtotal-val {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: #22262E;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.qavg-card {
+  background: linear-gradient(145deg, #F5F9FF 0%, #E6F2FF 100%);
+  border: 1.5px solid #2991FB;
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.qavg-card svg { width: 20px; height: 20px; color: #1E356B; }
+.qavg-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #22262E;
+  line-height: 1.25;
+}
+.qavg-badge {
+  background: #1E356B;
+  color: #FFFFFF;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.qwords {
+  margin-top: 9px;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.qwords-tag {
+  background: #1E356B;
+  color: #FFFFFF;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  border-right: 3px solid #2991FB;
+  white-space: nowrap;
+}
+.qwords-txt {
+  padding: 8px 13px;
+  font-size: 10.4px;
+  font-weight: 600;
+  color: #22262E;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Highlighted Callout / Note Boxes ─────────────────────────────────── */
+.inwords, .qcallout {
+  border: 1px solid #B8DAFE;
+  border-left: 4px solid #2991FB;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: #F4F9FF;
+  font-size: 9.8px;
+  color: #2D323A;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.inwords b, .qcallout b {
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1E356B;
+  margin-right: 7px;
+}
+.qcallout-title {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 10px;
+  color: #1E356B;
+  margin-bottom: 3px;
+}
+
+/* ── Page 2 Visual Timeline Summary Cards ─────────────────────────────── */
+.qtl-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.qtl-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  background: #FFFFFF;
+  border: 1px solid #DCE3EE;
+  border-top: 2.5px solid #1E356B;
+  border-radius: 7px;
+  padding: 8px 11px;
+}
+.qtl-card.total { margin: 0; padding: 8px 11px; border-top-color: #2991FB; background: #F4F9FF; color: #22262E; }
+.qtl-card svg { width: 22px; height: 22px; color: #1E356B; flex: none; }
+.qtl-card span { display: block; font-size: 8.6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #5A6270; }
+.qtl-card b { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 12px; color: #22262E; }
+
+/* ── Scope Columns & Checklists ───────────────────────────────────────── */
+.qcols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid #DCE3EE;
+  border-radius: 7px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+.qcols > div { padding: 10px 13px; }
+.qcols > div:first-child { border-right: 1px solid #DCE3EE; }
+.qcols > div:only-child { border-right: 0; }
+.qcols h4 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 10.6px;
+  color: #1E356B;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid #2991FB;
+}
+.qcols p { font-size: 9.8px; color: #5A6270; margin: 0 0 5px; }
+.qlist { list-style: none; margin: 0 0 5px; padding: 0; columns: 2; column-gap: 14px; }
+.qlist li {
+  font-size: 9.6px;
+  padding: 2px 0 2px 15px;
+  position: relative;
+  break-inside: avoid;
+  color: #2D323A;
+}
+.qlist li::before {
+  content: "☑";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 10px;
+  color: #2991FB;
+}
+
+.spec { width: 100%; border-collapse: collapse; background: #FFFFFF; }
+.spec td { border: 1px solid #CBD5E1; padding: 5px 8px; font-size: 9.8px; vertical-align: top; color: #2D323A; }
+.spec td.k { width: 26%; background: #F8FAFC; font-weight: 700; color: #22262E; font-size: 9.6px; }
+.spec tr.qgrp td {
+  background: #EEF4FF !important;
+  color: #1E356B !important;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ── Exclusions & Terms Lists ─────────────────────────────────────────── */
+.qcard-list {
+  background: #FFFFFF;
+  border: 1px solid #DCE3EE;
+  border-radius: 7px;
+  padding: 10px 14px;
+}
+.terms { margin: 0; padding-left: 18px; font-size: 9.8px; color: #2D323A; line-height: 1.5; }
+.terms li { padding: 2.5px 0; }
+.terms.qexcl { list-style: none; padding-left: 0; columns: 2; column-gap: 22px; }
+.terms.qexcl li { padding: 2.5px 0 2.5px 16px; position: relative; break-inside: avoid; }
+.terms.qexcl li::before {
+  content: "☑";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 10px;
+  color: #2991FB;
+}
+
+/* ── Page 1 Bottom Pillars Strip ──────────────────────────────────────── */
+.qpillars {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #E2E8F0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.qpillar {
+  text-align: center;
+  padding: 6px 4px;
+}
+.qpillar-ico {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: #EEF6FF;
+  border: 1px solid #B8DAFE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1E356B;
+}
+.qpillar-ico svg { width: 17px; height: 17px; color: #2991FB; }
+.qpillar b {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 9.8px;
+  font-weight: 700;
+  color: #22262E;
+  line-height: 1.25;
+}
+
+/* ── Acceptance & Signature Block (Final Page) ────────────────────────── */
+.qaccept {
+  margin-top: 10px;
+  background: #FFFFFF;
+  border: 1px solid #DCE3EE;
+  border-radius: 7px;
+  padding: 11px 14px;
+}
+.qaccept-note {
+  font-size: 9.8px;
+  color: #2D323A;
+  margin: 0 0 14px;
+}
+.qaccept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.qsign-col b {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10.4px;
+  font-weight: 800;
+  color: #22262E;
+  margin-bottom: 10px;
+}
+.qsign-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 9.6px;
+  color: #5A6270;
+  margin-top: 14px;
+}
+.qsign-line span { flex: 1; border-bottom: 1px solid #94A3B8; height: 1px; }
+.qclose { margin: 0 0 10px; font-size: 10.2px; color: #2D323A; }
+.qclose p { margin: 0 0 2px; }
+.qclose .nm { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; color: #22262E; font-size: 11.2px; margin-top: 5px; }
+
+/* ── Page Footer Bar (#1E356B + #2991FB Diagonal Tab) ─────────────────── */
+.qsheet-foot {
+  position: relative;
+  height: 36px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #2991FB;
+  flex: none;
+  overflow: hidden;
+  z-index: 2;
+}
+.qsheet-foot-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.qsheet-foot-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.qfoot-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+  color: #F1F5F9;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.qfoot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.qfoot-item svg { width: 11.5px; height: 11.5px; color: #7CC0FF; flex: none; }
+.qfoot-page {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 9.8px;
+  color: #FFFFFF;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+@media screen and (max-width: 820px) {
+  .quote-doc, .qsheet { width: 100%; min-height: auto; }
+  .qintro-top, .qcost-wrap, .qcols, .qaccept-grid, .qtl-cards { grid-template-columns: 1fr; }
+  .qstrip { grid-template-columns: repeat(2, 1fr); }
+  .qpillars { grid-template-columns: repeat(2, 1fr); }
+  .qlist { columns: 1; }
+  .qhero-motto { display: none; }
+  .terms.qexcl { columns: 1; }
+  .qfoot-left { white-space: normal; font-size: 8.5px; gap: 8px; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; width: auto !important; }
+  body.quote-mode #site, body.quote-mode header.bar, body.quote-mode .quote-toolbar { display: none !important; }
+  body.quote-mode .quote-stage { background: #FFFFFF !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+  body.quote-mode .quote-doc {
+    width: 210mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+  .qsheet {
+    width: 210mm !important;
+    height: 296.5mm !important;
+    min-height: 296.5mm !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .qsheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .qhero, .qcont-head, .qsheet-foot, .qsec-pill, .qtotal-card, .qavg-badge, .qavg-card,
+  .qwords-tag, .qcallout, .inwords, .qglance, .qstrip, .qpillar-ico,
+  table.qt thead th, table.qt tr.grand td, table.qt tr.sub td, table.qt tr.qgrp td, .qstat {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.quote-mode table.qt { table-layout: auto; width: 100% !important; }
+  body.quote-mode table.spec { table-layout: fixed; width: 100% !important; }
+  body.quote-mode table.qt td:not(.n):not(.c), body.quote-mode table.spec td { word-wrap: break-word; overflow-wrap: anywhere; }
+  header.bar, .subnav, .actions, .est-controls .seg, .wf-steps, .printhide { display: none !important; }
+  .est-out { position: static; }
+  a[href^="http"]::after { content: ""; }
+}
