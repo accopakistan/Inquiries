@@ -2179,9 +2179,6 @@
         ["Date", esc(today())],
         ["Validity", "30 Days (valid till " + esc(validTill()) + ")"]
       ],
-      glanceItems: [
-        { k: "Preliminary Total", v: rs(total), full: true }
-      ],
       introExtraHtml: '<div class="qcallout" style="margin-top:9px"><b>Preliminary estimate</b>Calculated from the floors, coverage and rates stated in this document. It is not a fixed-price offer; the contract amount is fixed only after a measured BOQ from the approved drawings.</div>',
       sections: sections
     });

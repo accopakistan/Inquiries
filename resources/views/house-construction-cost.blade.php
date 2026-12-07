@@ -2291,9 +2291,6 @@
         ["Date", esc(today())],
         ["Validity", "30 Days (valid till " + esc(validTill()) + ")"]
       ],
-      glanceItems: [
-        { k: "Total Estimate", v: rs(total), full: true }
-      ],
       sections: sections
     });
   }

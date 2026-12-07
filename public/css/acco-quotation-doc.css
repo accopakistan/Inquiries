@@ -218,6 +218,7 @@
   gap: 18px;
   align-items: start;
 }
+.qintro-top.solo { grid-template-columns: 1fr; }
 .qdoc-title {
   font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 800;

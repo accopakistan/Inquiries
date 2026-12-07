@@ -404,8 +404,10 @@
     }).join(""), "margin:0");
     var left = p(HF + "font-weight:800;font-size:" + pt(23) + ";line-height:112%;letter-spacing:-0.02em;color:" + INK + ";text-transform:uppercase;margin:0 0 " + pt(8), esc(spec.title)) + pill + meta;
 
-    // proposal summary card
+    var tail = extraRoot.innerHTML + p("font-size:" + pt(14) + ";line-height:" + pt(14), "&nbsp;");
+    // proposal summary card (left out when the page passes no items)
     var items = spec.glanceItems || [], rows = "", pend = [];
+    if (!items.length) return left + tail;
     function item(it, attrs) {
       return td("background:" + PALE + ";border:" + bd(1, "#E2E8F0") + ";padding:" + pt(7) + " " + pt(9),
         p("font-size:" + pt(8.4) + ";font-weight:bold;letter-spacing:0.06em;text-transform:uppercase;color:" + MUTED + ";margin:0 0 " + pt(2), esc(it.k)) +
@@ -426,8 +428,7 @@
     var grid = '<table data-w="1" width="100%" border="0" cellspacing="5" cellpadding="0" style="width:100%;border-collapse:separate;margin:0 -' + pt(5) + '">' + rows + "</table>";
     var glance = box("background:#FFFFFF;border:" + bd(1, "#D9E1EC") + ";border-top:" + bd(3.5, NAVY) + ";padding:" + pt(12) + " " + pt(14), bar + grid, "margin:0");
 
-    return table("<tr>" + td("padding:0", left, 'width="56%"') + td("padding:0", "&nbsp;", 'width="2%"') + td("padding:0", glance, 'width="42%"') + "</tr>", "margin:0") +
-      extraRoot.innerHTML + p("font-size:" + pt(14) + ";line-height:" + pt(14), "&nbsp;");
+    return table("<tr>" + td("padding:0", left, 'width="56%"') + td("padding:0", "&nbsp;", 'width="2%"') + td("padding:0", glance, 'width="42%"') + "</tr>", "margin:0") + tail;
   }
 
   function pillarsHtml(spec) {

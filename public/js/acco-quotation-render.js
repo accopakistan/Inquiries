@@ -103,16 +103,16 @@
 
     return (
       '<div class="qintro">' +
-        '<div class="qintro-top">' +
+        '<div class="qintro-top' + (glanceItems ? '' : ' solo') + '">' +
           '<div>' +
             '<h1 class="qdoc-title">' + esc(spec.title) + '</h1>' +
             '<div class="qdoc-pill">' + iconSvg + '<span>' + esc(spec.subtitle) + '</span></div>' +
             '<table class="qmeta-list"><tbody>' + metaRows + '</tbody></table>' +
           '</div>' +
-          '<div class="qglance">' +
+          (glanceItems ? '<div class="qglance">' +
             '<div class="qglance-bar"><span>Proposal summary</span><i>' + esc(spec.glanceTag || '2026 Rates') + '</i></div>' +
             '<div class="qglance-grid">' + glanceItems + '</div>' +
-          '</div>' +
+          '</div>' : '') +
         '</div>' +
         (spec.introExtraHtml || '') +
       '</div>'

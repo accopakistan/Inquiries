@@ -712,9 +712,6 @@
         ["Date", esc(today())],
         ["Valid Till", esc(validTill())]
       ],
-      glanceItems: [
-        { k: "Design Fee", v: rs(e.net) + "/-", full: true }
-      ],
       introExtraHtml:
         '<div class="qsubj"><b>SUBJECT</b>' + esc(subject.toUpperCase()) + '</div>' +
         '<div class="qletter"><p>Dear ' + esc(document.getElementById("qSal").value) + ',</p><p>ACCO is pleased to submit our best quote for the subject work as follows:</p></div>',
