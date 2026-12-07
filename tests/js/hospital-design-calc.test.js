@@ -88,3 +88,16 @@ test("standard package has the six drawings from the current quotation format", 
   assert.deepEqual(std, ["3D Elevation Views", "Furniture Layout Plans", "Architectural Drawings",
     "Structural Drawings with Stability Certificate", "Public Health Drawings", "Electrical Drawings"]);
 });
+
+test("discount comes off the fee, and never more than the fee", () => {
+  const e = C.estimate(cfg({disc:35000}));
+  // 5,400 SFT × 25 = 135,000; less 35,000
+  assert.equal(e.fee, 135000);
+  assert.equal(e.disc, 35000);
+  assert.equal(e.net, 100000);
+  assert.equal(C.estimate(cfg()).net, 135000);
+  const big = C.estimate(cfg({disc:200000}));
+  assert.equal(big.disc, 135000);
+  assert.equal(big.net, 0);
+  assert.ok(big.warnings.some(w => /limited to Rs 135,000/.test(w)));
+});

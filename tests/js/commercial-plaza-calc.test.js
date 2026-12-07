@@ -336,3 +336,28 @@ test("timeline responds to basements, floors and scope", () => {
   assert.equal(C.durOf(cfg({scope:"shell"})).fin, 125);           // 210 × 0.6 = 126 → nearest 5
   assert.equal(C.durOf(cfg({scope:"none"})).total, 0);
 });
+
+test("discount comes off the construction contract and its instalments", () => {
+  const plain = C.estimate(cfg({design:true}));
+  const e = C.estimate(cfg({design:true, disc:500000}));
+  assert.equal(e.disc, 500000);
+  assert.equal(e.discOnBuild, true);
+  assert.equal(e.contractNet, plain.contract - 500000);
+  assert.equal(e.feeNet, plain.feeT);
+  assert.equal(e.total, plain.total - 500000);
+  assert.equal(e.payAmts.reduce((a, b) => a + b, 0), e.contractNet);
+  assert.equal(e.dAmts.reduce((a, b) => a + b, 0), plain.feeT);
+});
+
+test("design-only discount comes off the design fee, never more than it", () => {
+  const plain = C.estimate(cfg({scope:"none", design:true}));
+  const e = C.estimate(cfg({scope:"none", design:true, disc:100000}));
+  assert.equal(e.discOnBuild, false);
+  assert.equal(e.feeNet, plain.feeT - 100000);
+  assert.equal(e.total, plain.total - 100000);
+  assert.equal(e.dAmts.reduce((a, b) => a + b, 0), e.feeNet);
+  const big = C.estimate(cfg({scope:"none", design:true, disc:plain.feeT + 1}));
+  assert.equal(big.disc, plain.feeT);
+  assert.equal(big.total, 0);
+  assert.ok(big.warnings.some(w => /limited to/.test(w)));
+});

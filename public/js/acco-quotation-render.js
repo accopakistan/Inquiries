@@ -270,6 +270,8 @@
 
   function render(targetEl, spec) {
     if (!targetEl) return;
+    // kept for the Word export (public/js/acco-quotation-word.js), which rebuilds the same content
+    global.AccoQuoteRender.lastSpec = spec;
 
     // Ensure target container is momentarily measurable if #quoteWrap is still hidden
     var wrap = document.getElementById("quoteWrap");
@@ -402,6 +404,20 @@
         }
       }
     }
+
+    // Where the pages broke, for the Word export: sections that start a new sheet, and the last
+    // section on sheet 1 (the pillars follow it there)
+    var layout = { breaks: [], pillarsAfter: firstPagePillarsPlaced ? 0 : null };
+    sheets.forEach(function (s, i) {
+      Array.prototype.forEach.call(s.body.children, function (el, j) {
+        if (!el.classList.contains("qsection")) return;
+        var pill = el.querySelector(".qsec-pill i"), num = pill ? parseInt(pill.textContent, 10) : 0;
+        var cont = !!el.querySelector(".qsec-cont");
+        if (i > 0 && j === 0 && !cont) layout.breaks.push(num);
+        if (i === 0 && firstPagePillarsPlaced && !cont) layout.pillarsAfter = num;
+      });
+    });
+    spec.layout = layout;
 
     // Stamp exact Page X of Y into every sheet footer
     var total = sheets.length;

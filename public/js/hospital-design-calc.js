@@ -6,6 +6,7 @@
  * tested by tests/js/hospital-design-calc.test.js.
  *
  * Fee = total covered area (all floors + other roof / service areas) × design rate, in whole rupees.
+ * Net fee = fee − discount (a lump sum, never more than the fee).
  */
 (function(root, factory){
   if(typeof module === "object" && module.exports) module.exports = factory();
@@ -75,6 +76,7 @@
     c.u     = count(cfg.u, MAX.u, "Upper floors");
     c.other = nonneg(cfg.other || 0, "Other covered area");
     c.rate  = nonneg(cfg.rate, "Design rate");
+    c.disc  = Math.round(nonneg(cfg.disc || 0, "Discount"));
     var over = {};
     if(cfg.over) Object.keys(cfg.over).forEach(function(k){
       if(cfg.over[k] == null) return;
@@ -105,13 +107,15 @@
     var total = rows.reduce(function(t, r){ return t + r.area; }, 0);
     var first = floorRows.length ? floorRows[0].area : 0;
     var uniform = floorRows.every(function(r){ return r.area === first; }) ? first : null;
+    var fee = Math.round(total * cfg.rate), disc = Math.min(cfg.disc, fee);
+    if(cfg.disc > disc) cfg.warnings.push("Discount is more than the design fee — limited to Rs " + fmt(disc));
     return {
       cfg:cfg, warnings:cfg.warnings, rows:rows,
       plotSft: plotSft(cfg.plot, cfg.unit),
       floors: cfg.b + 1 + cfg.u,
       desc: floorsDesc(cfg.b, cfg.u), config: configStr(cfg.b, cfg.u),
       uniform: uniform, total: total,
-      fee: Math.round(total * cfg.rate)
+      fee: fee, disc: disc, net: fee - disc
     };
   }
 

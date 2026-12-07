@@ -226,6 +226,16 @@
           </div>
 
           <div class="field">
+            <span class="ctrl-label">Discount</span>
+            <label class="chkline"><input type="checkbox" id="discOn"> Give a discount on this quotation</label>
+            <div id="discWrap" hidden class="subpanel">
+              <label class="mini" for="discAmt">Discount amount (Rs)</label>
+              <input type="number" id="discAmt" min="0" step="1000" inputmode="numeric" placeholder="Enter amount">
+              <div class="hint">Deducted from the total design fee and shown in the cost summary.</div>
+            </div>
+          </div>
+
+          <div class="field">
             <span class="ctrl-label">Quotation options</span>
             <label class="chkline"><input type="checkbox" id="optProfile" checked> Include "Why ACCO" — healthcare design profile</label>
           </div>
@@ -244,6 +254,7 @@
         <div class="out-row"><div class="k">Drawings<em id="oDrwBreak">—</em></div><div class="v" id="oDrw">—</div></div>
         <ul class="out-list" id="oDrwList"></ul>
         <div class="out-row"><div class="k">Completion time<em id="oDaysBreak">DESIGN DELIVERY</em></div><div class="v" id="oDays">—</div></div>
+        <div class="out-row" id="rowDisc" hidden><div class="k">Discount<em>DEDUCTED FROM THE DESIGN FEE</em></div><div class="v" id="oDisc">—</div></div>
 
         <div class="note-box" id="calcWarn" role="status"></div>
         <div class="total">
@@ -296,6 +307,7 @@
       <span class="ttl">Quotation preview<br><span style="letter-spacing:0;text-transform:none;font-size:11.5px">In the print dialog choose <b>A4</b> paper and enable <b>Background graphics</b></span></span>
       <button class="btn ghost" type="button" id="qBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to builder</button>
       <button class="btn ghost" type="button" id="qSaveCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Save copy</button>
+      <button class="btn ghost" type="button" id="qWord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m8 12 1.5 6 2.5-4 2.5 4 1.5-6"/></svg>Download Word</button>
       <button class="btn gold" type="button" id="qPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Save as PDF</button>
     </div>
   </div>
@@ -304,6 +316,7 @@
 
 <script src="@modernAsset('js/inquiry-lookup.js')?v={{ filemtime(public_path('js/inquiry-lookup.js')) }}"></script>
 <script src="@modernAsset('js/acco-quotation-render.js')?v={{ filemtime(public_path('js/acco-quotation-render.js')) }}"></script>
+<script src="@modernAsset('js/acco-quotation-word.js')?v={{ filemtime(public_path('js/acco-quotation-word.js')) }}"></script>
 <script src="@modernAsset('js/hospital-design-calc.js')?v={{ filemtime(public_path('js/hospital-design-calc.js')) }}"></script>
 <script>
 
@@ -372,11 +385,13 @@
 
   // ── state ─────────────────────────────────────
   var state = {plot:10, unit:"kanal", cov:C.COVERAGE, b:1, u:3, other:0, rate:C.RATE, over:{}, drw:{},
-               days:0};   // design completion time entered for the quotation (0 = not entered)
+               days:0,    // design completion time entered for the quotation (0 = not entered)
+               disc:false, discAmt:0};   // lump-sum discount off the design fee
   C.DRAWINGS.forEach(function(d){ state.drw[d.id] = d.on; });
 
   function cfgNow(){
-    return {plot:state.plot, unit:state.unit, cov:state.cov, b:state.b, u:state.u, other:state.other, rate:state.rate, over:state.over};
+    return {plot:state.plot, unit:state.unit, cov:state.cov, b:state.b, u:state.u, other:state.other, rate:state.rate, over:state.over,
+            disc:state.disc ? state.discAmt : 0};
   }
   function chosen(){ return C.DRAWINGS.filter(function(d){ return state.drw[d.id]; }); }
 
@@ -405,6 +420,13 @@
   numInput("other", function(v){ state.other = v; render(); });
   numInput("rate", function(v){ state.rate = v; render(); });
   numInput("days", function(v){ state.days = Math.round(v); render(); });
+  numInput("discAmt", function(v){ state.discAmt = v; render(); });
+  document.getElementById("discOn").addEventListener("change", function(e){
+    state.disc = e.target.checked;
+    document.getElementById("discWrap").hidden = !state.disc;
+    if(state.disc) document.getElementById("discAmt").focus();
+    render();
+  });
 
   function setCount(k, v){
     state[k] = Math.max(0, Math.min(C.MAX[k], Math.round(v)));
@@ -534,8 +556,10 @@
     document.getElementById("oDrwList").innerHTML = d.map(function(x){ return "<li>" + esc(x.label) + "</li>"; }).join("");
     document.getElementById("oDays").textContent = state.days ? state.days + " days" : "Enter days";
     document.getElementById("oDaysBreak").textContent = state.days ? "≈ " + months(state.days) + " MONTHS · DESIGN DELIVERY" : "DESIGN DELIVERY";
-    document.getElementById("oTotal").textContent = rs(e.fee);
-    document.getElementById("oAlt").textContent = e.fee ? words(e.fee) + "   ·   " + sft(e.total) + " × Rs " + qty(cfg.rate) : "";
+    document.getElementById("rowDisc").hidden = !e.disc;
+    document.getElementById("oDisc").textContent = "− " + rs(e.disc);
+    document.getElementById("oTotal").textContent = rs(e.net);
+    document.getElementById("oAlt").textContent = e.net ? words(e.net) + "   ·   " + sft(e.total) + " × Rs " + qty(cfg.rate) + (e.disc ? " − " + rs(e.disc) + " discount" : "") : "";
   }
 
   function renderAll(){ renderControls(); renderFloors(); render(); }
@@ -610,15 +634,17 @@
       '<table class="qt"><thead><tr><th class="c">Sr.#</th><th>Description</th><th class="n">Covered area</th><th class="n">Rate (Rs.)</th><th class="n">Amount (Rs.)</th></tr></thead><tbody>' +
       '<tr><td class="c">1</td><td><b>' + esc(costDescription) + ' (' + esc(e.desc) + ')</b><br><span class="qd">' + esc(areaNote) + '</span></td>' +
         '<td class="n">' + qty(e.total) + ' SFT</td><td class="n">' + qty(cfg.rate) + '/-</td><td class="n">' + fmt(e.fee) + '/-</td></tr>' +
+      (e.disc ? '<tr class="sub"><td colspan="4">SUBTOTAL</td><td class="n">' + fmt(e.fee) + '/-</td></tr>' +
+                '<tr><td class="c">2</td><td colspan="3"><b>Less: Discount</b><br><span class="qd">Deducted from the design fee</span></td><td class="n">&minus; ' + fmt(e.disc) + '/-</td></tr>' : '') +
       '</tbody></table>' +
       '<div class="qcost-wrap">' +
         '<div class="qtotal-card">' +
           '<div class="qtotal-lbl">' + SVG.rate + '<span>Total Cost</span></div>' +
-          '<div class="qtotal-val">' + rs(e.fee) + '/-</div>' +
+          '<div class="qtotal-val">' + rs(e.net) + '/-</div>' +
         '</div>' +
         '<div class="qavg-card">' + SVG.layers + '<div class="qavg-title">Design Rate<br>per Square Foot</div><div class="qavg-badge">Rs ' + qty(cfg.rate) + ' / SFT</div></div>' +
       '</div>' +
-      '<div class="qwords"><div class="qwords-tag">Amount in Words</div><div class="qwords-txt">' + inWords(e.fee) + '</div></div>';
+      '<div class="qwords"><div class="qwords-tag">Amount in Words</div><div class="qwords-txt">' + inWords(e.net) + '</div></div>';
 
     var bodyArea = '<table class="qt"><thead><tr><th>Floor</th><th class="n">Covered area (SFT)</th></tr></thead><tbody>' +
       e.rows.map(function(r){ return '<tr><td><b>' + esc(r.label) + '</b></td><td class="n">' + qty(r.area) + '</td></tr>'; }).join("") +
@@ -690,7 +716,7 @@
         { k: "Plot Size", v: qty(cfg.plot) + " " + unit.label + " (" + fmt(e.plotSft) + " SFT)" },
         { k: "Floors", v: e.floors + " — " + e.desc },
         { k: "Covered Area", v: sft(e.total) },
-        { k: "Design Fee", v: rs(e.fee) + "/-" },
+        { k: "Design Fee", v: rs(e.net) + "/-" },
         { k: "Facility", v: bldg, full: true }
       ],
       introExtraHtml:
@@ -715,6 +741,14 @@
   }
 
   document.getElementById("qGen").addEventListener("click", function(){
+    // a ticked discount needs its amount
+    if(state.disc && !state.discAmt){
+      var da = document.getElementById("discAmt");
+      da.style.borderColor = "#B3261E";
+      da.scrollIntoView({block:"center"});
+      da.focus();
+      return;
+    }
     // the completion time is always entered by hand
     if(!state.days){
       var d = document.getElementById("days");
@@ -751,6 +785,12 @@
     document.title = quoteFileName();
     window.print();
     setTimeout(function(){ document.title = t; }, 1200);
+  });
+
+  // Download Word — the same quotation as an editable A4 Word file (public/js/acco-quotation-word.js)
+  document.getElementById("qWord").addEventListener("click", function(){
+    if(needClient()) return;
+    AccoQuoteWord.download(AccoQuoteRender.lastSpec, quoteFileName());
   });
 
   // Save copy — downloads the quotation as a standalone HTML file

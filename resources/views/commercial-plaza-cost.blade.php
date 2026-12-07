@@ -357,6 +357,16 @@
               <div class="hint">Manual rates are used exactly as entered — no city adjustment. They apply to the estimate, cost table, payment schedule and PDF quotation.</div>
             </div>
           </div>
+
+          <div class="field">
+            <span class="ctrl-label">Discount</span>
+            <label class="chkline"><input type="checkbox" id="discOn"> Give a discount on this quotation</label>
+            <div id="discWrap" hidden class="subpanel">
+              <label class="ctrl-label" for="discAmt">Discount amount (Rs)</label>
+              <input type="number" id="discAmt" class="txt" min="0" step="1000" inputmode="numeric" placeholder="Enter amount">
+              <div class="hint" id="discHint">Deducted from the total and shown in the cost summary.</div>
+            </div>
+          </div>
         </div>
 
         <!-- Step 5: Building Add-ons -->
@@ -400,6 +410,10 @@
         <div class="out-row" id="rowDes">
           <div class="k">Design services<em id="lDes">—</em></div>
           <div class="v" id="oDes">—</div>
+        </div>
+        <div class="out-row" id="rowDisc" hidden>
+          <div class="k">Discount<em id="lDisc">DEDUCTED FROM THE TOTAL</em></div>
+          <div class="v" id="oDisc">—</div>
         </div>
         <div class="out-row">
           <div class="k">Completion time<em id="oDurBreak">—</em></div>
@@ -891,6 +905,7 @@
       <span class="ttl">Quotation preview<br><span style="letter-spacing:0;text-transform:none;font-size:11.5px">In the print dialog choose <b>A4</b> paper and enable <b>Background graphics</b></span></span>
       <button class="btn ghost" type="button" id="qBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to guide</button>
       <button class="btn ghost" type="button" id="qSaveCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Save copy</button>
+      <button class="btn ghost" type="button" id="qWord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m8 12 1.5 6 2.5-4 2.5 4 1.5-6"/></svg>Download Word</button>
       <button class="btn gold" type="button" id="qPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Save as PDF</button>
     </div>
   </div>
@@ -899,6 +914,7 @@
 
 <script src="@modernAsset('js/inquiry-lookup.js')?v={{ filemtime(public_path('js/inquiry-lookup.js')) }}"></script>
 <script src="@modernAsset('js/acco-quotation-render.js')?v={{ filemtime(public_path('js/acco-quotation-render.js')) }}"></script>
+<script src="@modernAsset('js/acco-quotation-word.js')?v={{ filemtime(public_path('js/acco-quotation-word.js')) }}"></script>
 <script src="@modernAsset('js/commercial-plaza-calc.js')?v={{ filemtime(public_path('js/commercial-plaza-calc.js')) }}"></script>
 <script>
 
@@ -1020,6 +1036,7 @@
     bmtUse:"shop", scope:"turnkey", level:"std",
     design:true, designPayMode:"advance", designPayRows:[], customRates:false,
     rates:extend(STD, {}), dr:extend(DESIGN, {}), ads:{},
+    disc:false, discAmt:0,   // lump-sum discount — off the construction contract, or the design fee on a design-only quote
     cDays:0, dDays:0   // completion times entered for the quotation — construction, and design & approval (0 = not entered)
   };
   ADDONS.forEach(function(ad){ state.ads[ad.id] = {on:false, qty:null, rate:null, opt:ad.defOpt || null}; });
@@ -1092,7 +1109,7 @@
     return {w:state.w, d:state.d, label:plotLabel(), cov:state.cov, mumty:state.mumty, lmr:state.lmr,
             b:state.b, m:state.m, u:state.u, clear:state.clear, setback:state.setback, over:state.over,
             bmtUse:state.bmtUse, scope:state.scope, level:state.level, rates:rates(),
-            design:state.design, dr:dRates(), ads:state.ads,
+            design:state.design, dr:dRates(), ads:state.ads, disc:state.disc ? state.discAmt : 0,
             auth:authObj(), city:cityObj(), applied:state.applied};
   }
   // full DHA envelope for a reference plot and phase
@@ -1292,6 +1309,20 @@
     state.applied = "DHA " + ph.label + " allowance — " + configStr(ph.b, ph.m, ph.u) + ", max height " + ph.h;
     state.appliedPh = ph.id;
     renderAll();
+  });
+
+  // discount
+  document.getElementById("discOn").addEventListener("change", function(e){
+    state.disc = e.target.checked;
+    document.getElementById("discWrap").hidden = !state.disc;
+    if(state.disc) document.getElementById("discAmt").focus();
+    render();
+  });
+  document.getElementById("discAmt").addEventListener("input", function(e){
+    var v = parseFloat(e.target.value);
+    state.discAmt = (isFinite(v) && v > 0) ? v : 0;
+    e.target.style.borderColor = "";
+    render();
   });
 
   [["cDays","cDays"],["dDays","dDays"]].forEach(function(f){
@@ -1518,9 +1549,14 @@
       (hasG && fee ? " and " : "") + (fee ? "about " + dur.pre + " days design & approval" : "") +
       ". The quotation shows the days you enter.";
 
-    var parts = [c.gray, c.fin, addT, feeT];
+    document.getElementById("rowDisc").hidden = !e.disc;
+    document.getElementById("oDisc").textContent = "− " + rs(e.disc);
+    document.getElementById("lDisc").textContent = e.discOnBuild ? "DEDUCTED FROM CONSTRUCTION" : "DEDUCTED FROM THE DESIGN FEE";
+    document.getElementById("discHint").textContent = "Deducted from the " + (cfg.scope !== "none" ? "construction contract" : "design fee") + " and shown in the cost summary.";
+
+    var parts = [c.gray, c.fin, addT, feeT], gross = e.gross;
     ["barG","barF","barA","barD"].forEach(function(id, i){
-      document.getElementById(id).style.width = (total ? parts[i] / total * 100 : 0) + "%";
+      document.getElementById(id).style.width = (gross ? parts[i] / gross * 100 : 0) + "%";
     });
 
     document.getElementById("totalLabel").textContent =
@@ -1532,7 +1568,7 @@
       : "";
 
     updateAddons(cfg, c);
-    renderPayments(cfg, contract, fee);
+    renderPayments(cfg, e.contractNet, fee, e.feeNet, e.disc);
     renderCostTable();
     drawPlot(cfg);
   }
@@ -1547,7 +1583,7 @@
     }).join("");
   }
 
-  function renderPayments(cfg, contract, fee){
+  function renderPayments(cfg, contract, fee, feeNet, disc){
     var stages = payStages(cfg), tb = document.getElementById("payBody");
     tb.innerHTML = stages.length ? payRowsHtml(stages, contract)
       : '<tr><td colspan="4" style="text-align:center;color:#5A6B82;padding:18px">Design only — no construction contract selected.</td></tr>';
@@ -1555,10 +1591,10 @@
     var scopeName = cfg.scope === "gray" ? "gray structure" : cfg.scope === "shell" ? "shell & core" : "turnkey";
     document.getElementById("payBasis").textContent = stages.length
       ? "Based on a " + scopeName + " contract for a " + configStr(cfg.b, cfg.m, cfg.u) + " plaza on a " + cfg.label +
-        " plot (" + num(cfg.w) + "' × " + num(cfg.d) + "') in " + cfg.city.label + " — " + rs(contract) + " including selected add-ons. Adjust the estimator to reprice."
+        " plot (" + num(cfg.w) + "' × " + num(cfg.d) + "') in " + cfg.city.label + " — " + rs(contract) + " including selected add-ons" + (disc && cfg.scope !== "none" ? ", after a discount of " + rs(disc) : "") + ". Adjust the estimator to reprice."
       : "Select a construction scope in the estimator to build the schedule.";
 
-    var dFee = (fee || designFeeOf(costOf(cfg).a.total, cfg.dr)).fee;
+    var dFee = fee ? feeNet : designFeeOf(costOf(cfg).a.total, cfg.dr).fee;
     var dStages = designPaymentStages();
     document.getElementById("dPayBody").innerHTML = dStages.length
       ? payRowsHtml(dStages, dFee)
@@ -1990,6 +2026,12 @@
         '<td class="n">' + (fee.atMin ? '—' : qty(a.total) + ' SFT') + '</td>' +
         '<td class="n">' + (fee.atMin ? '—' : qty(cfg.dr.sft)) + '</td><td class="n">' + rs(fee.fee) + '</td></tr>';
     }
+    if(e.disc){
+      rowsH += '<tr class="sub"><td colspan="4">SUBTOTAL</td><td class="n">' + rs(e.gross) + '</td></tr>';
+      sr++;
+      rowsH += '<tr><td class="c">' + sr + '</td><td colspan="3"><b>Less: Discount</b><br><span class="qd">Deducted from the ' +
+        (e.discOnBuild ? 'construction instalments' : 'design fee') + '</span></td><td class="n">&minus; ' + rs(e.disc) + '</td></tr>';
+    }
     var costLabel = hasFee && contract ? 'Preliminary Project Total — Construction + Design'
                   : hasFee ? 'Preliminary Design Fee' : 'Preliminary Construction Contract Value';
     var bodyCost =
@@ -2018,18 +2060,19 @@
       var amts = e.payAmts;
       bodyPay += '<table class="qt"><thead><tr><th class="c">SR</th><th>Construction stage</th><th class="n">%age</th><th class="n">Amount (Rs)</th></tr></thead><tbody>' +
         stages.map(function(st, i){ return '<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(st[0]) + '</b></td><td class="n">' + pctTxt(st[1]) + '</td><td class="n">' + rs(amts[i]) + '</td></tr>'; }).join("") +
-        '<tr class="sub"><td class="c">—</td><td>TOTAL CONSTRUCTION</td><td class="n">100%</td><td class="n">' + rs(contract) + '</td></tr></tbody></table>';
+        '<tr class="sub"><td class="c">—</td><td>TOTAL CONSTRUCTION' + (e.disc && e.discOnBuild ? ' (after discount)' : '') + '</td><td class="n">100%</td><td class="n">' + rs(e.contractNet) + '</td></tr></tbody></table>';
     }
     if(hasFee){
       var damts = e.dAmts;
       bodyPay += '<table class="qt"' + (stages.length ? ' style="margin-top:8px"' : '') + '><thead><tr><th class="c">SR</th><th>Design stage</th><th class="n">%age</th><th class="n">Amount (Rs)</th></tr></thead><tbody>' +
         e.dStages.map(function(st, i){ return '<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(st[0]) + '</b></td><td class="n">' + pctTxt(st[1]) + '</td><td class="n">' + rs(damts[i]) + '</td></tr>'; }).join("") +
-        '<tr class="sub"><td class="c">—</td><td>TOTAL DESIGN FEE</td><td class="n">100%</td><td class="n">' + rs(fee.fee) + '</td></tr></tbody></table>';
+        '<tr class="sub"><td class="c">—</td><td>TOTAL DESIGN FEE' + (e.disc && !e.discOnBuild ? ' (after discount)' : '') + '</td><td class="n">100%</td><td class="n">' + rs(e.feeNet) + '</td></tr></tbody></table>';
     }
     if(hasG || hasFee){
       bodyPay += '<div class="qcallout"><span class="qcallout-title">Important Payment Note</span>' +
         (hasG ? 'Construction instalments fall due on completion of the stage against it, verified on site before invoicing. Add-ons are included in the construction instalments. ' : '') +
         (hasFee ? designPaymentTermsText() : '') +
+        (e.disc ? ' The discount of ' + rs(e.disc) + ' is deducted from the ' + (e.discOnBuild ? 'construction instalments' : 'design fee') + ' above.' : '') +
         '</div>';
     }
 
@@ -2158,6 +2201,12 @@
   document.getElementById("qGen").addEventListener("click", function(){
     // completion times are always entered by hand: construction when there is construction, design & approval when design is included
     if(!validateDesignPayments()) return;
+    // a ticked discount needs its amount
+    if(state.disc && !state.discAmt){
+      var da = document.getElementById("discAmt");
+      da.style.borderColor = "#B3261E"; da.scrollIntoView({block:"center"}); da.focus();
+      return;
+    }
     var need = [];
     if(state.scope !== "none" && !state.cDays) need.push("cDays");
     if(state.design && !state.dDays) need.push("dDays");
@@ -2198,6 +2247,12 @@
     document.title = quoteFileName();
     window.print();
     setTimeout(function(){ document.title = t; }, 1200);
+  });
+
+  // Download Word — the same quotation as an editable A4 Word file (public/js/acco-quotation-word.js)
+  document.getElementById("qWord").addEventListener("click", function(){
+    if(needClient()) return;
+    AccoQuoteWord.download(AccoQuoteRender.lastSpec, quoteFileName());
   });
 
   // Save copy — downloads the quotation as a standalone HTML file

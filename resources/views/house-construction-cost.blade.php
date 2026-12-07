@@ -189,11 +189,18 @@
             <span class="step-num">2</span>
             <div>
               <h3>Plot Size &amp; Covered Area</h3>
-              <p>Choose a standard plot size or enter a custom covered area in square feet.</p>
+              <p>Choose a standard plot size or enter your own plot dimensions, then set the covered area in square feet.</p>
             </div>
           </div>
           <label class="ctrl-label" id="plotlabel">Plot size</label>
           <div class="chips" role="group" aria-labelledby="plotlabel" id="plotChips"></div>
+          <div id="customPlot" hidden class="subpanel">
+            <div class="grid2">
+              <div><label class="mini" for="cW">Frontage (ft)</label><input type="number" id="cW" min="10" max="600" step="any" value="40" inputmode="decimal"></div>
+              <div><label class="mini" for="cD">Depth (ft)</label><input type="number" id="cD" min="10" max="600" step="any" value="80" inputmode="decimal"></div>
+            </div>
+            <div class="hint" id="customHint"></div>
+          </div>
 
           <div class="field">
             <label class="ctrl-label" for="area">Covered area (SFT)</label>
@@ -335,6 +342,16 @@
             <button type="button" class="linkbtn" id="xAdd">+ Add custom item</button>
             <div class="hint">Anything not covered above, with its lump-sum amount.</div>
           </div>
+
+          <div class="opt-block">
+            <span class="ctrl-label">Discount</span>
+            <label class="chkline"><input type="checkbox" id="discOn"> Give a discount on this quotation</label>
+            <div id="discWrap" hidden class="subpanel">
+              <label class="ctrl-label" for="discAmt">Discount amount (Rs)</label>
+              <input type="number" id="discAmt" min="0" step="1000" inputmode="numeric" placeholder="Enter amount">
+              <div class="hint" id="discHint">Deducted from the total and shown in the cost summary.</div>
+            </div>
+          </div>
         </div>
 
         <!-- Step 5: Timeline & Terms -->
@@ -354,6 +371,12 @@
               <div id="dDaysBox" hidden><label class="mini" for="dDays">Design (days)</label><input type="number" id="dDays" min="1" step="1" inputmode="numeric" placeholder="Enter days"></div>
             </div>
             <div class="hint" id="daysHint"></div>
+          </div>
+
+          <div class="field" id="varField">
+            <span class="ctrl-label">Rates for variations &amp; additions</span>
+            <label class="chkline"><input type="checkbox" id="varOn"> Add the rates for variations &amp; additions to the quotation</label>
+            <div class="hint">Standard rates for extra height, walls, tanks and points the client may ask for after signing.</div>
           </div>
 
           <div class="field">
@@ -400,6 +423,10 @@
         <div class="out-row" id="rowExt" hidden>
           <div class="k">External works<em id="lExt">—</em></div>
           <div class="v" id="oExt">—</div>
+        </div>
+        <div class="out-row" id="rowDisc" hidden>
+          <div class="k">Discount<em id="lDisc">DEDUCTED FROM THE TOTAL</em></div>
+          <div class="v" id="oDisc">—</div>
         </div>
         <div class="out-row" id="rowSur" hidden>
           <div class="k">Site surcharges<em id="lSur">—</em></div>
@@ -872,6 +899,7 @@
       <span class="ttl">Quotation preview<br><span style="letter-spacing:0;text-transform:none;font-size:11.5px">In the print dialog choose <b>A4</b> paper and enable <b>Background graphics</b></span></span>
       <button class="btn ghost" type="button" id="qBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to guide</button>
       <button class="btn ghost" type="button" id="qSaveCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Save copy</button>
+      <button class="btn ghost" type="button" id="qWord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m8 12 1.5 6 2.5-4 2.5 4 1.5-6"/></svg>Download Word</button>
       <button class="btn gold" type="button" id="qPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Save as PDF</button>
     </div>
   </div>
@@ -880,6 +908,7 @@
 
 <script src="@modernAsset('js/inquiry-lookup.js')?v={{ filemtime(public_path('js/inquiry-lookup.js')) }}"></script>
 <script src="@modernAsset('js/acco-quotation-render.js')?v={{ filemtime(public_path('js/acco-quotation-render.js')) }}"></script>
+<script src="@modernAsset('js/acco-quotation-word.js')?v={{ filemtime(public_path('js/acco-quotation-word.js')) }}"></script>
 <script>
 
 (function(){
@@ -921,8 +950,8 @@
   // standard rates for variations and additions after the contract is signed
   function variationRates(){
     return [
-      ["Extra floor height above 10'-0\", or foundation deeper than 5'-6\" (PCC to DPC)", "Rs " + state.plot.ht.toLocaleString("en-US") + " per foot, per floor", "Whole plot, " + state.plot.label + "; adds 3 working days per foot"],
-      ["Basement height above 10'-0\"", "Rs 500 per SFT per foot", "On basement area"],
+      ["Extra floor height above 11'-0\", or foundation deeper than 5'-6\" (PCC to DPC)", "Rs " + state.plot.ht.toLocaleString("en-US") + " per foot, per floor", "Whole plot, " + state.plot.label + "; adds 3 working days per foot"],
+      ["Basement height above 11'-0\"", "Rs 500 per SFT per foot", "On basement area"],
       ["Additional 9\" brick wall with plaster", "Rs 1,300 per SFT", "Wall face area"],
       ["Additional 4.5\" brick wall with plaster", "Rs 1,000 per SFT", "Wall face area"],
       ["Raising parapet height (RCC)", "Rs 900 per SFT", "Additional wall area"],
@@ -949,7 +978,7 @@
   var ASSUME = [
     "Ground floor finished level +2'-0\" above road level; porch and side passages +1'-0\".",
     "Foundation depth from PCC to DPC up to 5'-6\".",
-    "Floor-to-ceiling height 10'-0\" on every floor; basement 10'-0\".",
+    "Floor-to-ceiling height 11'-0\" on every floor; basement 11'-0\".",
     "RCC slabs 6\" thick, or as per the structural design.",
     "Parapet up to 3'-0\" high; mumty up to 9'-6\" high.",
     "All stairs are in RCC; steel stairs are not part of the contract.",
@@ -972,7 +1001,8 @@
   function months(d){ return (Math.round(d/30*2)/2).toString().replace(".0","") ; }
   function durationOf(){
     var p = state.plot;
-    var scale = (state.area && p.area) ? state.area/p.area : 1;
+    var ref = p.refArea || p.area;
+    var scale = (state.area && ref) ? state.area/ref : 1;
     scale = 1 + (scale-1)*0.6;                       // damped for custom areas
     var g = Math.round(p.gd*scale/5)*5;
     var f = Math.round(p.fd*scale/5)*5;
@@ -1096,7 +1126,9 @@
                 sur:{}, dc:false, dcAmt:PLOTS[4].dc,
                 pl:false, plArea:0, plRate:0, days:0,     // days: construction completion time entered for the quotation (0 = not entered yet)
                 design:false, dRate:0, dDays:0, dDrw:{}, extras:[],
-                dPayMode:"advance", dPay:[] };   // dPay: [{s: stage, p: percent}] when design fee is paid in instalments
+                dPayMode:"advance", dPay:[],
+                disc:false, discAmt:0,   // lump-sum discount off the total
+                varOn:false };           // print the rates for variations & additions   // dPay: [{s: stage, p: percent}] when design fee is paid in instalments
 
   // scope: "design" (design only), "gray", "finish" or "turnkey"; design can also be added to any construction scope
   function hasG(){ return state.scope === "gray" || state.scope === "turnkey"; }
@@ -1106,6 +1138,8 @@
   // design fee = covered area incl. basement × the design rate entered (no default rate)
   function designArea(){ return (state.area || 0) + (state.bmt ? (state.bmtArea || 0) : 0); }
   function designFee(){ return designOn() ? Math.round(designArea() * state.dRate) : 0; }
+  // discount: off the construction amount (off the design fee on a design-only quotation), never more than it
+  function discOf(base){ return state.disc ? Math.max(0, Math.min(Math.round(state.discAmt), Math.round(base))) : 0; }
   // extra items: description + lump-sum amount, each a separate cost line
   function extrasList(){ return state.extras.filter(function(x){ return x.d.trim() || x.amt; }); }
   function extrasTotal(){ return extrasList().reduce(function(t, x){ return t + x.amt; }, 0); }
@@ -1197,23 +1231,55 @@
     return { gray: hasGray, finish: hasFin };
   }
 
+  // plot size in local units, at 225 SFT per Marla and 20 Marla per Kanal
+  function sizeName(A){
+    var m = A / 225, r = function(x, dp){ var k = Math.pow(10, dp); return Math.round(x * k) / k; };
+    return m >= 20 ? r(m / 20, 2) + " Kanal" : r(m, 1) + " Marla";
+  }
+  // a plot from frontage × depth: covered area, programme, delay compensation and extra-height rate
+  // follow the standard plot nearest in area, scaled to this plot
+  function customPlot(w, d){
+    var A = w * d, base = PLOTS[0];
+    PLOTS.forEach(function(p){ if(Math.abs(p.plot - A) < Math.abs(base.plot - A)) base = p; });
+    var k = A / base.plot;
+    return {id:"custom", label:sizeName(A), w:w, d:d, plot:Math.round(A),
+            area:Math.max(200, Math.round(base.area * k / 50) * 50), refArea:base.area, gd:base.gd, fd:base.fd,
+            dc:Math.max(5000, Math.round(base.dc * k / 5000) * 5000), ht:Math.max(25000, Math.round(base.ht * k / 25000) * 25000),
+            base:base.label};
+  }
+  // choosing a plot resets the covered area, basement and delay compensation to that plot's defaults
+  function selectPlot(p){
+    state.plot = p; state.area = p.area; state.custom = false;
+    state.bmtArea = Math.round(p.area/2/50)*50;
+    state.dcAmt = p.dc;
+    document.getElementById("dcAmt").value = p.dc;
+    document.getElementById("area").value = p.area;
+    document.getElementById("bmtArea").value = state.bmtArea;
+    Array.prototype.forEach.call(chips.children, function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-id") === p.id ? "true" : "false"); });
+    document.getElementById("customPlot").hidden = p.id !== "custom";
+    if(p.id === "custom") document.getElementById("customHint").textContent =
+      p.label + " · " + p.plot.toLocaleString("en-US") + " SFT plot area. Covered area, programme and extra-height rate are based on " + p.base + ", scaled to this plot.";
+    render();
+  }
+
   var chips = document.getElementById("plotChips");
-  PLOTS.forEach(function(p){
+  PLOTS.concat([{id:"custom", label:"Custom size"}]).forEach(function(p){
     var b = document.createElement("button");
     b.className = "chip"; b.type = "button"; b.textContent = p.label;
+    b.setAttribute("data-id", p.id);
     b.setAttribute("aria-pressed", p.id === state.plot.id ? "true" : "false");
     b.addEventListener("click", function(){
-      state.plot = p; state.area = p.area; state.custom = false;
-      state.bmtArea = Math.round(p.area/2/50)*50;
-      state.dcAmt = p.dc;
-      document.getElementById("dcAmt").value = p.dc;
-      document.getElementById("area").value = p.area;
-      document.getElementById("bmtArea").value = state.bmtArea;
-      Array.prototype.forEach.call(chips.children, function(c){ c.setAttribute("aria-pressed","false"); });
-      b.setAttribute("aria-pressed","true");
-      render();
+      selectPlot(p.id === "custom" ? customPlot(cDim("cW"), cDim("cD")) : p);
     });
     chips.appendChild(b);
+  });
+  function cDim(id){ var v = parseFloat(document.getElementById(id).value); return (isFinite(v) && v > 0) ? v : 0; }
+  ["cW","cD"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(e){
+      var w = cDim("cW"), d = cDim("cD");
+      e.target.style.borderColor = cDim(id) ? "" : "#B3261E";
+      if(w && d) selectPlot(customPlot(w, d));   // keeps the last valid plot until both are positive
+    });
   });
 
   var areaInput = document.getElementById("area");
@@ -1308,6 +1374,22 @@
     dcAmtIn.style.borderColor = "";
     render();
   });
+
+  // discount and the optional rates for variations & additions
+  var discChk = document.getElementById("discOn"), discAmtIn = document.getElementById("discAmt");
+  discChk.addEventListener("change", function(){
+    state.disc = discChk.checked;
+    document.getElementById("discWrap").hidden = !state.disc;
+    if(state.disc) discAmtIn.focus();
+    render();
+  });
+  discAmtIn.addEventListener("input", function(){
+    var v = parseFloat(discAmtIn.value);
+    state.discAmt = (isFinite(v) && v > 0) ? v : 0;
+    discAmtIn.style.borderColor = "";
+    render();
+  });
+  document.getElementById("varOn").addEventListener("change", function(e){ state.varOn = e.target.checked; });
 
   var plChk = document.getElementById("plOn"), plAreaIn = document.getElementById("plArea"), plRateIn = document.getElementById("plRate");
   plChk.addEventListener("change", function(){ state.pl = plChk.checked; render(); });
@@ -1492,7 +1574,15 @@
     var finPart  = (showF ? f : 0) + (showF ? bf : 0);
     var ext = extList();
     var dFee = designFee(), xT = extrasTotal() + eT;   // external works ride with extra items in totals and instalments
-    var total = grayPart + finPart + dFee + xT;
+    var payBase = hasBuild() ? grayPart + finPart + xT : dFee + xT, disc = discOf(payBase);
+    var total = grayPart + finPart + dFee + xT - disc;
+    document.getElementById("rowDisc").hidden = !disc;
+    document.getElementById("oDisc").textContent = "− " + rs(disc);
+    document.getElementById("lDisc").textContent = hasBuild() ? "DEDUCTED FROM CONSTRUCTION" : "DEDUCTED FROM THE DESIGN FEE";
+    document.getElementById("discHint").textContent = state.disc && Math.round(state.discAmt) > disc
+      ? "The discount cannot be more than " + rs(payBase) + " — " + rs(disc) + " is applied."
+      : "Deducted from the " + (hasBuild() ? "construction amount" : "design fee") + " and shown in the cost summary.";
+    document.getElementById("varField").hidden = !hasBuild();
 
     // design services: forced on for a design-only quotation, optional on construction scopes
     designChk.checked = designOn();
@@ -1582,7 +1672,7 @@
       : "Enter the time to deliver the drawings, counted from the advance payment.";
 
     // construction instalments cover construction (and extra items); design is paid by design stages
-    renderPayments(hasBuild() ? grayPart + finPart + xT : dFee + xT);
+    renderPayments(payBase - disc, disc);
 
     document.getElementById("areaHint").textContent = state.custom
       ? "Custom covered area. Standard for " + state.plot.label + " is " + sft(state.plot.area) + "."
@@ -1593,7 +1683,7 @@
   }
 
   // ── payment schedule ──────────────────────────
-  function renderPayments(total){
+  function renderPayments(total, disc){
     var tb = document.getElementById("payBody");
     tb.innerHTML = "";
     var running = 0;
@@ -1624,6 +1714,7 @@
       (plCost() ? ", plinth beam " + rs(plCost()) : "") +
       (extList().length ? ", external works " + rs(extCost()) : "") +
       (surTotal() ? ", site surcharges " + rs(surTotal()) : "") +
+      (disc ? ", less a discount of " + rs(disc) : "") +
       " — " + rs(total) + " total. Adjust the estimator to reprice.";
   }
 
@@ -1753,11 +1844,15 @@
     document.getElementById("qClient").value = d.name || "";
     if(d.location){ document.getElementById("qSite").value = d.location; got.push("location"); }
     if(h.plot){
-      // only the standard plot sizes exist here; anything else needs the covered area typed in
+      // a standard size picks its chip; frontage × depth becomes a custom plot; anything else needs the dimensions typed in
       var want = InquiryLookup.plotText(h.plot);
       var chip = Array.prototype.find.call(chips.children, function(c){ return c.textContent === want; });
       if(chip){ chip.click(); got.push("plot " + want); }
-      else todo.push("plot " + want + " is not a standard size — pick the nearest and set the covered area");
+      else if(h.plot.w && h.plot.d){
+        document.getElementById("cW").value = h.plot.w; document.getElementById("cD").value = h.plot.d;
+        selectPlot(customPlot(h.plot.w, h.plot.d)); got.push("plot " + want);
+      }
+      else todo.push("plot " + want + " is not a standard size — choose Custom size and enter its frontage and depth");
     } else todo.push("plot size");
     if(h.scope){
       document.querySelector('#scopeSeg [data-scope="' + h.scope + '"]').click();
@@ -1930,9 +2025,11 @@
     var el = extLines();
     var dFee = designFee(), xs = extrasList(), xT = extrasTotal() + extCost();   // external works are billed like extra items
     var construction = (showG ? g+bg : 0) + (showF ? f+bf : 0) + pl + sT;
-    var total = construction + dFee + xT;
+    // discount comes off the construction instalments (off the design fee on a design-only quote)
+    var disc = discOf(build ? construction + xT : dFee + xT);
+    var total = construction + dFee + xT - disc;
     // construction instalments cover construction + extra items; design stages cover the design fee (+ extra items on a design-only quote)
-    var buildPay = build ? construction + xT : 0, designPay = dOn ? dFee + (build ? 0 : xT) : 0;
+    var buildPay = build ? construction + xT - disc : 0, designPay = dOn ? dFee + (build ? 0 : xT - disc) : 0;
 
     var buildName = state.scope === "gray" ? "Gray Structure Construction"
                   : state.scope === "finish" ? "Finishing Works"
@@ -1967,6 +2064,10 @@
                 state.dRate.toLocaleString("en-US", {maximumFractionDigits:2}), dFee);
     el.forEach(function(x){ var b = BOM.ext[x.t]; row("External works — " + esc(b ? b[0] : x.t), esc(b ? b[1] : "As per drawings"), "—", "Lump sum", x.amt); });
     xs.forEach(function(x){ row(esc(x.d.trim()), "Extra item", "—", "Lump sum", x.amt); });
+    if(disc){
+      rows += '<tr class="sub"><td colspan="4">SUBTOTAL</td><td class="n">'+rs(total + disc)+'</td></tr>';
+      sr++; rows += '<tr><td class="c">'+sr+'</td><td colspan="3"><b>Less: Discount</b>'+qd(build ? "Deducted from the construction instalments" : "Deducted from the design fee")+'</td><td class="n">&minus; '+rs(disc)+'</td></tr>';
+    }
 
     var qtyTotal = a + ba;
     var blended  = qtyTotal ? Math.round(total/qtyTotal) : 0;
@@ -1992,6 +2093,7 @@
         (xT ? " External works and extra items are included in the construction instalments." : "")
       : designPayText() + (xT ? " Extra items are included in the design " + (state.dPayMode === "advance" ? "advance payment." : "instalments.") : "");
     if(build && dOn) payNote += " " + designPayText();
+    if(disc) payNote += " The discount of " + rs(disc) + " is deducted from the " + (build ? "construction instalments" : "design fee") + " above.";
 
     // ── exclusions and terms; extra terms typed in the estimator are added at the end
     var extMissing = EXT_ITEMS.filter(function(x){ return ext.indexOf(x) === -1; })
@@ -2008,6 +2110,8 @@
       " per month of delay, and the programme is extended accordingly. Delays from force majeure, client-requested variations or late approvals are excluded."] : [];
     var quoteTerms = (!build ? DESIGN_TERMS.map(function(t){ return t === "@@DESIGN_PAY@@" ? designPayText() : t; })
       : TERMS.filter(function(t){ return typeof t === "string" || showG; }).map(function(t){ return typeof t === "string" ? t : t.t; })
+      // without the variation rates section, variations are priced at agreed item rates only
+      .map(function(t){ return state.varOn ? t : t.replace("at the variation rates above or, where no rate is listed, at agreed item rates", "at agreed item rates"); })
       .concat(dcTerm)
       .concat(dOn ? ["The design fee covers the drawings listed in the scope of work. " + designPayText() + " Changes to an approved concept are charged as additional design work."] : []))
       .concat(dhaSubmission() ? [DHA_NOTE] : [])
@@ -2141,7 +2245,7 @@
         bodyHtml: specHtml + '<div class="qcallout"><span class="qcallout-title">Technical Notes</span>Final brand selection within each approved category is made jointly with the client before procurement. Items marked Optional are priced on request; items marked Excluded or By client are not part of this contract.</div>',
         splitMode: "table"
       });
-      sections.push({
+      if(state.varOn) sections.push({
         num: nextNum(),
         titleHtml: "Rates for variations &amp; additions",
         breakBefore: true,
@@ -2239,6 +2343,7 @@
     // every ticked external works item needs its amount
     extLines().forEach(function(x){ if(!x.amt) missing.push(extItems.querySelector('[data-a="' + x.i + '"]')); });
     if(state.dc && hasBuild() && !state.dcAmt) missing.push(dcAmtIn);
+    if(state.disc && !state.discAmt) missing.push(discAmtIn);   // a ticked discount needs its amount
     if(hasBuild() && !state.days) missing.push(daysIn);   // completion times are always entered by hand
     if(designOn() && !state.dDays) missing.push(dDaysIn);
     if(missing.length){
@@ -2277,6 +2382,12 @@
     document.title = quoteFileName();
     window.print();
     setTimeout(function(){ document.title = t; }, 1200);
+  });
+
+  // Download Word — the same quotation as an editable A4 Word file (public/js/acco-quotation-word.js)
+  document.getElementById("qWord").addEventListener("click", function(){
+    if(needClient()) return;
+    AccoQuoteWord.download(AccoQuoteRender.lastSpec, quoteFileName());
   });
 
   // Save copy — downloads the quotation as a standalone HTML file

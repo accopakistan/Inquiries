@@ -183,6 +183,7 @@
     Object.keys(STD).forEach(function(k){ r[k] = nonneg(cfg.rates[k], "Rate " + k); });
     c.rates = r;
     c.dr = {sft:nonneg(cfg.dr.sft, "Design rate"), min:nonneg(cfg.dr.min, "Design minimum")};
+    c.disc = nonneg(cfg.disc || 0, "Discount");
     var over = {};
     if(cfg.over) Object.keys(cfg.over).forEach(function(k){
       if(cfg.over[k] == null) return;
@@ -398,8 +399,11 @@
   // ── the single source of every figure on the page and in the quotation ──
   //   construction contract = gray + finishing + add-ons        (0 for design only)
   //   design fee            = max(covered SFT × design rate, minimum)   (if design is included)
-  //   preliminary total     = construction contract + design fee
+  //   discount              = lump sum, taken off the construction contract (off the design fee on a design-only quote),
+  //                           never more than the amount it comes off
+  //   preliminary total     = construction contract + design fee − discount
   // Add-ons are construction items, so they are ignored when the scope is design only.
+  // Instalments are worked out on the amounts after the discount.
   function estimate(input, designStages){
     var cfg = sanitize(input);
     var c = costOf(cfg), hasG = cfg.scope !== "none";
@@ -409,13 +413,18 @@
     var fee = designFee(cfg, c), feeT = fee ? fee.fee : 0;
     var stages = payStages(cfg);
     var dStages = fee ? (designStages || [["Complete design fee — in advance, on signing", 100]]) : [];
+    var onBuild = contract > 0, base = onBuild ? contract : feeT, want = money(cfg.disc), disc = Math.min(want, base);
+    if(want > disc) cfg.warnings.push("Discount is more than the " + (onBuild ? "construction contract" : "design fee") + " — limited to Rs " + fmt(disc));
+    var contractNet = contract - (onBuild ? disc : 0), feeNet = feeT - (onBuild ? 0 : disc);
     return {
       cfg:cfg, warnings:cfg.warnings,
       rows:c.rows, a:c.a, lines:c.L, gray:c.gray, fin:c.fin, build:c.build,
-      ads:ads, addT:addT, contract:contract, fee:fee, feeT:feeT, total:contract + feeT,
+      ads:ads, addT:addT, contract:contract, fee:fee, feeT:feeT,
+      disc:disc, discOnBuild:onBuild, contractNet:contractNet, feeNet:feeNet,
+      gross:contract + feeT, total:contract + feeT - disc,
       dur:durOf(cfg),
-      stages:stages, payAmts:stageAmounts(contract, stages),
-      dStages:dStages, dAmts:stageAmounts(feeT, dStages)
+      stages:stages, payAmts:stageAmounts(contractNet, stages),
+      dStages:dStages, dAmts:stageAmounts(feeNet, dStages)
     };
   }
 
