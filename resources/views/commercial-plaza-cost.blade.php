@@ -2180,11 +2180,7 @@
         ["Validity", "30 Days (valid till " + esc(validTill()) + ")"]
       ],
       glanceItems: [
-        { k: "Plot Size", v: cfg.label + " (" + num(D.w) + "' × " + num(D.d) + "')" },
-        { k: "Configuration", v: configStr(cfg.b, cfg.m, cfg.u) },
-        { k: "Covered Area", v: sft(a.total) },
-        { k: "Preliminary Total", v: rs(total) },
-        { k: "Scope of Contract", v: scopeTitle(cfg), full: true }
+        { k: "Preliminary Total", v: rs(total), full: true }
       ],
       introExtraHtml: '<div class="qcallout" style="margin-top:9px"><b>Preliminary estimate</b>Calculated from the floors, coverage and rates stated in this document. It is not a fixed-price offer; the contract amount is fixed only after a measured BOQ from the approved drawings.</div>',
       sections: sections

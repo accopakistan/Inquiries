@@ -713,11 +713,7 @@
         ["Valid Till", esc(validTill())]
       ],
       glanceItems: [
-        { k: "Plot Size", v: qty(cfg.plot) + " " + unit.label + " (" + fmt(e.plotSft) + " SFT)" },
-        { k: "Floors", v: e.floors + " — " + e.desc },
-        { k: "Covered Area", v: sft(e.total) },
-        { k: "Design Fee", v: rs(e.net) + "/-" },
-        { k: "Facility", v: bldg, full: true }
+        { k: "Design Fee", v: rs(e.net) + "/-", full: true }
       ],
       introExtraHtml:
         '<div class="qsubj"><b>SUBJECT</b>' + esc(subject.toUpperCase()) + '</div>' +

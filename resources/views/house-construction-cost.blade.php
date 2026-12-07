@@ -2292,11 +2292,7 @@
         ["Validity", "30 Days (valid till " + esc(validTill()) + ")"]
       ],
       glanceItems: [
-        { k: "Plot Size", v: state.plot.label + " (" + state.plot.w + "' × " + state.plot.d + "')" },
-        { k: build ? "Total Billed Area" : "Design Area", v: n0(qtyTotal) + " SFT" },
-        { k: "Total Estimate", v: rs(total) },
-        { k: "Duration", v: tlTotal + " days (≈ " + months(tlTotal) + " mo)" },
-        { k: "Scope of Contract", v: scopeName, full: true }
+        { k: "Total Estimate", v: rs(total), full: true }
       ],
       sections: sections
     });
