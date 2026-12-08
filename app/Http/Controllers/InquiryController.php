@@ -33,13 +33,29 @@ class InquiryController extends Controller
             });
         }
 
+        // Optional filters used by the status chips and the category menu.
+        $status = in_array($request->query('status'), Inquiry::STATUSES, true) ? $request->query('status') : null;
+        $typeId = $request->filled('type') ? (int) $request->query('type') : null;
+        if ($status) {
+            $query->where('status', $status);
+        }
+        if ($typeId) {
+            $query->where('project_type_id', $typeId);
+        }
+
         $data = $query->orderBy('id', 'desc')->paginate(20)->withQueryString();
 
         if ($request->ajax()) {
             return view('partials.inquiries-results', compact('data'));
         }
 
-        return view('inquiries', compact('data'));
+        $statusCounts = Inquiry::selectRaw('status, COUNT(*) as count')
+            ->when($typeId, fn ($q) => $q->where('project_type_id', $typeId))
+            ->groupBy('status')
+            ->pluck('count', 'status');
+        $projectTypes = ProjectType::orderBy('title')->get();
+
+        return view('inquiries', compact('data', 'status', 'typeId', 'statusCounts', 'projectTypes'));
     }
 
     public function dashboard()
@@ -69,8 +85,30 @@ class InquiryController extends Controller
             ->orderBy('month')
             ->pluck('count', 'month');
 
+        // Every category with its count, largest first (the old four tiles were hard-coded).
+        $typeCounts = Inquiry::selectRaw('project_type_id, COUNT(*) as count')
+            ->groupBy('project_type_id')
+            ->pluck('count', 'project_type_id');
+        $categoryCounts = ProjectType::all()
+            ->map(fn ($type) => ['id' => $type->id, 'title' => $type->title, 'count' => (int) ($typeCounts[$type->id] ?? 0)])
+            ->sortByDesc('count')
+            ->values();
+
+        $todayFollowups = \App\Models\Followup::with('inquiry.projectType')
+            ->whereDate('followup_date', now()->toDateString())
+            ->orderBy('followup_date')
+            ->get();
+
+        $thisMonthCount = Inquiry::whereYear('date', now()->year)->whereMonth('date', now()->month)->count();
+        $lastMonth = now()->startOfMonth()->subMonth();
+        $lastMonthCount = Inquiry::whereYear('date', $lastMonth->year)->whereMonth('date', $lastMonth->month)->count();
+
         // Pass all data to the dashboard view
         return view('index', compact(
+            'categoryCounts',
+            'todayFollowups',
+            'thisMonthCount',
+            'lastMonthCount',
             'totalInquiries',
             'hospitalCount',
             'residentialCount',

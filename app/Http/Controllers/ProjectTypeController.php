@@ -15,8 +15,11 @@ class ProjectTypeController extends Controller
     public function index()
     {
         $projectType = ProjectType::all();
+        $counts = \App\Models\Inquiry::selectRaw('project_type_id, COUNT(*) as count')
+            ->groupBy('project_type_id')
+            ->pluck('count', 'project_type_id');
 
-        return view('project-type', compact('projectType'));
+        return view('project-type', compact('projectType', 'counts'));
     }
 
     /**
@@ -40,7 +43,7 @@ class ProjectTypeController extends Controller
         $data->title = $request->input('title');
         $data->save();
 
-        return redirect('project-type')->with('Project type saved successfully.');
+        return redirect('project-type')->with('success', 'Category added.');
     }
 
     /**
@@ -76,7 +79,7 @@ class ProjectTypeController extends Controller
         $data->title = $request->input('title');
         $data->save();
 
-        return redirect('project-type')->with('Project updated Successfully.');
+        return redirect('project-type')->with('success', 'Category renamed.');
     }
 
     /**

@@ -22,7 +22,6 @@ Route::post('/login', [LoginController::class, 'login']);
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::middleware(['login'])->group(function () {
-    Route::get('/inquiries', [InquiryController::class, 'index']);
     Route::get('/', [InquiryController::class, 'dashboard']);
     Route::get('/inquiries', [InquiryController::class, 'index'])->name('inquiries');
     Route::get('/add-inquiry', [InquiryController::class, 'create']);
