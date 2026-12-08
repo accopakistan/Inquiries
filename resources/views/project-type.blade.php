@@ -1,63 +1,38 @@
 {{-- filepath: resources/views/project-type.blade.php --}}
 @extends('layout.master')
 
+@section('title', 'Categories')
+
 @section('content')
-<div class="page-header-row" style="width: 100% !important; display: flex !important; justify-content: space-between !important; align-items: center !important;">
-    <div class="d-flex flex-column gap-1">
-        <h2 class="display-font mb-0" style="font-weight: 800; letter-spacing: -0.03em;">Project Categories</h2>
-        <p class="text-secondary mb-0">Manage different project type categories for inquiries sorting.</p>
-    </div>
-    
-    <div class="d-flex flex-wrap gap-2 page-header-actions">
-        <a href="{{ url('/add-project-type') }}" class="modern-btn btn-primary-modern flex-grow-1 flex-md-grow-0">
-            <i class="bi bi-plus-circle"></i> Add Project Category
-        </a>
-    </div>
-</div>
+@php $counts = collect($counts ?? []); @endphp
+<x-page-header title="Categories" :subtitle="$projectType->count() . ' project ' . Str::plural('category', $projectType->count()) . ' used to sort inquiries'">
+    <x-slot name="actions">
+        <a href="{{ url('/add-project-type') }}" class="acco-btn acco-btn-primary"><i class="bi bi-plus-lg"></i>New category</a>
+    </x-slot>
+</x-page-header>
 
 @if(session('success'))
-    <div class="alert alert-success border-0 shadow-sm p-3 mb-4 d-flex align-items-center justify-content-between" role="alert" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success-color); border-radius: var(--border-radius-md);">
-        <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-check-circle-fill"></i>
-            <span>{{ session('success') }}</span>
-        </div>
-        <button type="button" class="btn-close theme-aware-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
+    <div class="acco-flash" role="status"><i class="bi bi-check-circle-fill"></i>{{ session('success') }}</div>
 @endif
 
-<div class="glass-card p-0 overflow-hidden">
-    <div class="table-wrapper">
-        <table class="modern-table">
-            <thead>
-                <tr>
-                    <th style="width: 10%;"># ID</th>
-                    <th>Category Title</th>
-                    <th style="width: 25%; text-align: center;">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($projectType as $item)
-                    <tr>
-                        <td><span class="fw-bold text-muted">#{{ $item->id }}</span></td>
-                        <td><span class="fw-bold text-primary" style="font-size:1.05rem;">{{ $item->title }}</span></td>
-                        <td>
-                            <div class="d-flex justify-content-center gap-2">
-                                <a href="{{ url('/update-project-type', $item->id) }}" class="modern-btn btn-secondary-modern py-1 px-3" style="font-size:0.85rem; padding: 6px 15px !important;">
-                                    <i class="bi bi-pencil-square"></i> Edit
-                                </a>
-                                <button class="modern-btn btn-danger-modern py-1 px-3 opacity-50" style="font-size:0.85rem; padding: 6px 15px !important; cursor: not-allowed; border:none;" title="Deletion is disabled by system policy" disabled>
-                                    <i class="bi bi-trash"></i> Delete
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="3" class="text-center py-5 text-muted">No project categories found.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+@if($projectType->isEmpty())
+    <div class="acco-card">
+        <x-empty-state icon="bi-tags" title="No categories yet" text="Add categories such as Residential or Commercial to sort inquiries.">
+            <a href="{{ url('/add-project-type') }}" class="acco-btn acco-btn-primary"><i class="bi bi-plus-lg"></i>New category</a>
+        </x-empty-state>
     </div>
-</div>
+@else
+    <ul class="cat-grid">
+        @foreach($projectType->sortByDesc(fn ($t) => $counts[$t->id] ?? 0) as $item)
+            <li class="acco-card cat-card">
+                <a href="{{ url('/inquiry-by-type', $item->id) }}" class="cat-main">
+                    <span class="cat-ic"><i class="bi bi-tag"></i></span>
+                    <span class="cat-text"><b>{{ $item->title }}</b><span>{{ number_format($counts[$item->id] ?? 0) }} {{ Str::plural('inquiry', $counts[$item->id] ?? 0) }}</span></span>
+                </a>
+                <a href="{{ url('/update-project-type', $item->id) }}" class="ra" aria-label="Rename {{ $item->title }}" title="Rename"><i class="bi bi-pencil"></i></a>
+            </li>
+        @endforeach
+    </ul>
+    <p class="page-note"><i class="bi bi-info-circle"></i>Categories can be renamed but not deleted, so existing inquiries always keep their category.</p>
+@endif
 @endsection

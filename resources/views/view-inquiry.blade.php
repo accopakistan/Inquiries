@@ -1,247 +1,169 @@
 {{-- filepath: resources/views/view-inquiry.blade.php --}}
 @extends('layout.master')
 
+@section('title', $inquiry->name)
+@section('back', url('/inquiries'))
+
 @section('content')
-<div class="page-header-row" style="width: 100% !important; display: flex !important; justify-content: space-between !important; align-items: center !important;">
-    <div class="d-flex flex-column gap-1">
-        <h2 class="display-font mb-0" style="font-weight: 800; letter-spacing: -0.03em;">Client Profile</h2>
-        <p class="text-secondary mb-0">Detailed view of inquiry #{{ str_pad($inquiry->id, 5, '0', STR_PAD_LEFT) }}.</p>
+@php
+    use App\Support\InquiryStatus;
+    $quotePages = \App\Support\QuotationPages::PAGES;
+    $quotePage = \App\Support\QuotationPages::forCategory(optional($inquiry->projectType)->title);
+    $digits = InquiryStatus::phoneDigits($inquiry->phone);
+    $cred = InquiryStatus::credibility($inquiry->credibility);
+    $credValue = (int) ($inquiry->credibility ?? 0);
+    $hasQuote = $inquiry->quotation && $inquiry->quotation !== 'nofile.pdf';
+    $hasDoc = $inquiry->document && $inquiry->document !== 'nofile.pdf';
+    $fileCount = (int) $hasQuote + (int) $hasDoc;
+    $followups = $inquiry->followups;
+    $email = $inquiry->email && $inquiry->email !== 'admin@email.com' ? $inquiry->email : null;
+@endphp
+
+<header class="detail-head">
+    <span class="acco-avatar lg" aria-hidden="true">{{ InquiryStatus::initials($inquiry->name) }}</span>
+    <div class="detail-title">
+        <h1>{{ $inquiry->name }}</h1>
+        <p>#{{ $inquiry->id }} · {{ $inquiry->projectType->title ?? 'No category' }}{{ $inquiry->location ? ' · ' . $inquiry->location : '' }}</p>
+        <x-status-pill :status="$inquiry->status" />
     </div>
-    
-    <div class="d-flex flex-wrap gap-2 page-header-actions">
-        @php
-            $quotePages = \App\Support\QuotationPages::PAGES;
-            $quotePage = \App\Support\QuotationPages::forCategory(optional($inquiry->projectType)->title);
-        @endphp
-        {{-- Prepare Quotation: opens the page for this category with the inquiry filled in; the arrow picks another page --}}
-        <div class="d-flex flex-grow-1 flex-md-grow-0" style="gap: 2px;">
-            <a href="{{ route('inquiry.quotation', $inquiry->id) }}" class="modern-btn btn-primary-modern flex-grow-1" style="padding: 10px 18px !important;"
+    <div class="detail-actions">
+        <a href="https://wa.me/{{ $digits }}" target="_blank" rel="noopener" class="acco-btn"><i class="bi bi-whatsapp wa-ink"></i>WhatsApp</a>
+        <button type="button" class="acco-btn" data-sheet-open="followup-sheet"><i class="bi bi-chat-left-text"></i>Add follow-up</button>
+        <div class="split">
+            <a href="{{ route('inquiry.quotation', $inquiry->id) }}" class="acco-btn acco-btn-primary"
                title="{{ $quotePage ? 'Opens the ' . strtolower($quotePages[$quotePage]['label']) . ' quotation with this inquiry filled in' : 'Choose which quotation to prepare' }}">
-                <i class="bi bi-file-earmark-text"></i> Prepare Quotation{{ $quotePage ? ' · ' . $quotePages[$quotePage]['short'] : '' }}
+                <i class="bi bi-file-earmark-text"></i>Prepare quotation{{ $quotePage ? ' · ' . $quotePages[$quotePage]['short'] : '' }}
             </a>
-            <div class="dropdown">
-                <button type="button" class="modern-btn btn-primary-modern dropdown-toggle h-100" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choose quotation type" style="padding: 10px 12px !important;"></button>
-                <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 p-2" style="background-color: var(--bg-surface-solid); border-radius: var(--border-radius-md);">
-                    @foreach($quotePages as $key => $p)
-                        <li>
-                            <a class="dropdown-item py-2" href="{{ route('inquiry.quotation', ['id' => $inquiry->id, 'page' => $key]) }}">
-                                <i class="bi {{ $p['icon'] }} me-2 text-primary"></i> {{ $p['label'] }} quotation
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
+            <button type="button" class="acco-btn acco-btn-primary split-caret" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choose quotation type"><i class="bi bi-chevron-down"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                @foreach($quotePages as $key => $p)
+                    <li><a class="dropdown-item" href="{{ route('inquiry.quotation', ['id' => $inquiry->id, 'page' => $key]) }}"><i class="bi {{ $p['icon'] }} me-2"></i>{{ $p['label'] }} quotation</a></li>
+                @endforeach
+            </ul>
         </div>
-        <a href="{{ url('/update-inquiry-data', $inquiry->id) }}" class="modern-btn btn-primary-modern flex-grow-1 flex-md-grow-0" style="padding: 10px 18px !important;">
-            <i class="bi bi-pencil-square"></i> Edit Profile
-        </a>
-        <a href="{{ url('/inquiries/' . $inquiry->id . '/followups') }}" class="modern-btn btn-success-modern flex-grow-1 flex-md-grow-0" style="padding: 10px 18px !important;">
-            <i class="bi bi-chat-left-text"></i> Follow-up Log
-        </a>
-        <form action="{{ route('inquiries.destroy', $inquiry->id) }}" method="POST" class="d-inline flex-grow-1 flex-md-grow-0" onsubmit="return confirm('Are you sure you want to delete this inquiry?');">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="modern-btn btn-danger-modern w-100" style="padding: 10px 18px !important; border:none;">
-                <i class="bi bi-trash"></i> Delete
-            </button>
-        </form>
+        <div class="dropdown">
+            <button type="button" class="acco-icon-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More actions"><i class="bi bi-three-dots"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="{{ url('/update-inquiry-data', $inquiry->id) }}"><i class="bi bi-pencil me-2"></i>Edit inquiry</a></li>
+                <li><a class="dropdown-item" href="{{ route('followup', $inquiry->id) }}"><i class="bi bi-clock-history me-2"></i>Full follow-up log</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <form action="{{ route('inquiries.destroy', $inquiry->id) }}" method="POST" data-confirm="Delete inquiry #{{ $inquiry->id }}?" data-confirm-text="{{ $inquiry->name }}, its follow-ups and its files will be removed. This cannot be undone.">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="dropdown-item text-danger"><i class="bi bi-trash me-2"></i>Delete inquiry</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
     </div>
-</div>
+</header>
 
-<div class="row g-4">
-    <!-- Profile & Contact Card (Left Column) -->
-    <div class="col-lg-4">
-        <div class="glass-card p-4 text-center mb-4">
-            <div class="mb-3 d-inline-flex align-items-center justify-content-center" style="width: 75px; height: 75px; border-radius: 50%; background-color: rgba(var(--accent-rgb), 0.1); color: var(--accent-color);">
-                <i class="bi bi-person-bounding-box" style="font-size: 2.25rem;"></i>
-            </div>
-            <h4 class="mb-1 text-primary" style="font-weight: 700;">{{ $inquiry->name }}</h4>
-            <span class="text-secondary d-block mb-3" style="font-size:0.9rem;">Client ID: #{{ str_pad($inquiry->id, 5, '0', STR_PAD_LEFT) }}</span>
-            
-            <div class="mb-4">
-                <span class="modern-badge {{ $inquiry->status_badge_class }} px-3 py-2" style="font-size: 0.8rem;">
-                    {{ $inquiry->status }}
-                </span>
-            </div>
+@if(session('success'))
+    <div class="acco-flash" role="status"><i class="bi bi-check-circle-fill"></i>{{ session('success') }}</div>
+@endif
 
-            <hr style="border-color: var(--border-color); margin: 20px 0;">
-
-            <div class="text-start">
-                <div class="mb-3">
-                    <span class="text-secondary d-block" style="font-size: 0.8rem; font-weight:600; text-transform:uppercase;">Phone Number</span>
-                    <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $inquiry->phone) }}" target="_blank" class="text-primary fw-bold text-decoration-none d-flex align-items-center gap-2 mt-1">
-                        <i class="bi bi-whatsapp text-success fs-5"></i>
-                        <span>{{ $inquiry->phone }}</span>
-                    </a>
-                </div>
-                
-                <div class="mb-3">
-                    <span class="text-secondary d-block" style="font-size: 0.8rem; font-weight:600; text-transform:uppercase;">Email Address</span>
-                    <span class="text-primary fw-semibold mt-1 d-block"><i class="bi bi-envelope me-2 text-muted"></i>{{ $inquiry->email ?? '-' }}</span>
-                </div>
-
-                <div class="mb-3">
-                    <span class="text-secondary d-block" style="font-size: 0.8rem; font-weight:600; text-transform:uppercase;">Project Category</span>
-                    <span class="text-primary fw-semibold mt-1 d-block"><i class="bi bi-tag me-2 text-muted"></i>{{ $inquiry->projectType->title ?? 'Uncategorized' }}</span>
-                </div>
-
-                <div class="mb-3">
-                    <span class="text-secondary d-block" style="font-size: 0.8rem; font-weight:600; text-transform:uppercase;">Location</span>
-                    <span class="text-primary fw-semibold mt-1 d-block"><i class="bi bi-geo-alt me-2 text-muted"></i>{{ $inquiry->location }}</span>
-                </div>
-
-                <div class="mb-0">
-                    <span class="text-secondary d-block" style="font-size: 0.8rem; font-weight:600; text-transform:uppercase;">Inquiry Date</span>
-                    <span class="text-primary fw-semibold mt-1 d-block"><i class="bi bi-calendar me-2 text-muted"></i>{{ \Carbon\Carbon::parse($inquiry->date)->format('d M, Y') }}</span>
-                </div>
-            </div>
+<div class="detail-grid">
+    <div class="detail-main">
+        <div class="acco-tabs" role="tablist" aria-label="Inquiry sections" data-tabs>
+            <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+            <button type="button" role="tab" id="tab-followups" aria-controls="panel-followups" aria-selected="false" tabindex="-1">Follow-ups <small>{{ $followups->count() }}</small></button>
+            <button type="button" role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false" tabindex="-1">Files <small>{{ $fileCount }}</small></button>
         </div>
-        
-        <!-- Files & Uploads Preview -->
-        <div class="glass-card p-4">
-            <h5 class="mb-3" style="font-weight: 700;"><i class="bi bi-paperclip me-2 text-primary"></i>Uploaded Documents</h5>
-            
-            <div class="d-flex flex-column gap-3">
-                <!-- Quotation -->
-                <div class="p-3 rounded border" style="background-color: var(--bg-light); border-color: var(--border-color) !important;">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <strong class="text-secondary" style="font-size:0.9rem;">Quotation:</strong>
-                        @if($inquiry->quotation && $inquiry->quotation !== 'nofile.pdf')
-                            <a href="@modernAsset('quotations/' . $inquiry->quotation)" target="_blank" class="modern-btn btn-secondary-modern py-1 px-3" style="font-size: 0.75rem; padding: 4px 10px !important;">
-                                <i class="bi bi-box-arrow-up-right"></i> External Open
-                            </a>
-                        @else
-                            <span class="badge bg-secondary p-1">None</span>
-                        @endif
+
+        <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" class="tab-panel">
+            <div class="acco-card prose-card">
+                <h2>Project</h2>
+                <p>{!! nl2br(e($inquiry->description ?: 'No project details recorded.')) !!}</p>
+                <h2>Our response</h2>
+                <p>{!! nl2br(e($inquiry->response ?: 'No response logged yet.')) !!}</p>
+            </div>
+
+            <div class="acco-card">
+                <div class="card-head">
+                    <h2>Recent activity</h2>
+                    @if($followups->count())<button type="button" class="link-btn" data-tab-go="tab-followups">All {{ $followups->count() }}</button>@endif
+                </div>
+                @if($followups->isEmpty())
+                    <x-empty-state icon="bi-chat-square-dots" title="No follow-ups yet" text="Log your first call, message or meeting with this client.">
+                        <button type="button" class="acco-btn acco-btn-primary" data-sheet-open="followup-sheet"><i class="bi bi-plus-lg"></i>Add follow-up</button>
+                    </x-empty-state>
+                @else
+                    @include('partials.followup-timeline', ['items' => $followups->take(3)])
+                @endif
+            </div>
+        </section>
+
+        <section role="tabpanel" id="panel-followups" aria-labelledby="tab-followups" class="tab-panel" hidden>
+            <div class="acco-card">
+                <div class="card-head">
+                    <h2>Follow-ups</h2>
+                    <a href="{{ route('followup', $inquiry->id) }}" class="link-btn">Full log</a>
+                </div>
+                @if($followups->isEmpty())
+                    <x-empty-state icon="bi-chat-square-dots" title="No follow-ups yet" text="Log your first call, message or meeting with this client." />
+                @else
+                    @include('partials.followup-timeline', ['items' => $followups])
+                @endif
+                <div class="card-foot"><button type="button" class="acco-btn acco-btn-primary" data-sheet-open="followup-sheet"><i class="bi bi-plus-lg"></i>Add follow-up</button></div>
+            </div>
+        </section>
+
+        <section role="tabpanel" id="panel-files" aria-labelledby="tab-files" class="tab-panel" hidden>
+            @foreach([['Quotation', 'quotations', $inquiry->quotation, $hasQuote, 'No quotation PDF uploaded yet.'], ['Client document', 'documents', $inquiry->document, $hasDoc, 'The client has not sent a document yet.']] as [$label, $folder, $file, $has, $none])
+                <div class="acco-card file-card">
+                    <div class="file-head">
+                        <span class="file-ic"><i class="bi bi-file-earmark-pdf"></i></span>
+                        <div class="file-name"><b>{{ $label }}</b><span>{{ $has ? $file : $none }}</span></div>
+                        @if($has)<a href="@modernAsset($folder . '/' . $file)" target="_blank" rel="noopener" class="acco-btn"><i class="bi bi-box-arrow-up-right"></i>Open</a>@endif
                     </div>
-                    @if($inquiry->quotation && $inquiry->quotation !== 'nofile.pdf')
-                        <div class="border rounded overflow-hidden mt-2" style="height: 250px; background-color: var(--bg-surface-solid);">
-                            <iframe src="@modernAsset('quotations/' . $inquiry->quotation)" width="100%" height="100%" style="border:none;"></iframe>
-                        </div>
-                    @else
-                        <p class="text-muted mb-0" style="font-size:0.85rem;">No quotation file uploaded for this inquiry.</p>
+                    @if($has)
+                        <iframe src="@modernAsset($folder . '/' . $file)" title="{{ $label }} preview" class="file-preview" loading="lazy"></iframe>
                     @endif
                 </div>
-
-                <!-- Client specifications -->
-                <div class="p-3 rounded border" style="background-color: var(--bg-light); border-color: var(--border-color) !important;">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <strong class="text-secondary" style="font-size:0.9rem;">Client Document:</strong>
-                        @if($inquiry->document && $inquiry->document !== 'nofile.pdf')
-                            <a href="@modernAsset('documents/' . $inquiry->document)" target="_blank" class="modern-btn btn-secondary-modern py-1 px-3" style="font-size: 0.75rem; padding: 4px 10px !important;">
-                                <i class="bi bi-box-arrow-up-right"></i> External Open
-                            </a>
-                        @else
-                            <span class="badge bg-secondary p-1">None</span>
-                        @endif
-                    </div>
-                    @if($inquiry->document && $inquiry->document !== 'nofile.pdf')
-                        <div class="border rounded overflow-hidden mt-2" style="height: 250px; background-color: var(--bg-surface-solid);">
-                            <iframe src="@modernAsset('documents/' . $inquiry->document)" width="100%" height="100%" style="border:none;"></iframe>
-                        </div>
-                    @else
-                        <p class="text-muted mb-0" style="font-size:0.85rem;">No specification files uploaded by client.</p>
-                    @endif
-                </div>
-            </div>
-        </div>
+            @endforeach
+            <p class="page-note"><i class="bi bi-info-circle"></i>To add or replace a file, <a href="{{ url('/update-inquiry-data', $inquiry->id) }}">edit the inquiry</a>.</p>
+        </section>
     </div>
 
-    <!-- Inquiry Details & Followup Feeds (Right Column) -->
-    <div class="col-lg-8">
-        <!-- Details Card -->
-        <div class="glass-card p-4 mb-4">
-            <h5 class="mb-3" style="font-weight: 700;"><i class="bi bi-info-circle-fill me-2 text-primary"></i>Inquiry Specifications</h5>
-            
-            <div class="mb-4">
-                <span class="text-secondary d-block mb-2" style="font-size: 0.85rem; font-weight:600; text-transform:uppercase;">Project details & description</span>
-                <div class="p-3 rounded" style="background-color: var(--bg-light); border: 1px solid var(--border-color); line-height: 1.6; font-size:0.95rem;">
-                    {!! nl2br(e($inquiry->description ?? 'No project details provided.')) !!}
-                </div>
-            </div>
-
-            <div class="mb-4">
-                <span class="text-secondary d-block mb-2" style="font-size: 0.85rem; font-weight:600; text-transform:uppercase;">Response Log</span>
-                <div class="p-3 rounded" style="background-color: var(--bg-light); border: 1px solid var(--border-color); line-height: 1.6; font-size:0.95rem;">
-                    {!! nl2br(e($inquiry->response ?? 'No official response logged.')) !!}
-                </div>
-            </div>
-
-            <div>
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="text-secondary" style="font-size: 0.85rem; font-weight:600; text-transform:uppercase;">Credibility Score</span>
-                    <strong class="text-primary fs-5">{{ $inquiry->credibility ?? 0 }}%</strong>
-                </div>
-                @php
-                    $cred = $inquiry->credibility ?? 0;
-                    $progressColor = 'bg-warning';
-                    if ($cred < 30) $progressColor = 'bg-danger';
-                    elseif ($cred >= 80) $progressColor = 'bg-success';
-                    elseif ($cred >= 50) $progressColor = 'bg-info';
-                @endphp
-                <div class="progress" style="height: 12px; border-radius: 6px; background-color: var(--border-color);">
-                    <div class="progress-bar progress-bar-striped progress-bar-animated {{ $progressColor }}" role="progressbar" style="width: {{ $cred }}%;" aria-valuenow="{{ $cred }}" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-            </div>
+    <aside class="detail-side">
+        <div class="acco-card">
+            <div class="card-head"><h2>Details</h2><a href="{{ url('/update-inquiry-data', $inquiry->id) }}" class="link-btn">Edit</a></div>
+            <dl class="facts">
+                <dt>Phone</dt><dd><a href="tel:{{ $digits }}">{{ $inquiry->phone }}</a></dd>
+                <dt>Email</dt><dd>@if($email)<a href="mailto:{{ $email }}">{{ $email }}</a>@else<span class="muted">Not given</span>@endif</dd>
+                <dt>Category</dt><dd>{{ $inquiry->projectType->title ?? 'No category' }}</dd>
+                <dt>Location</dt><dd>{{ $inquiry->location ?: '—' }}</dd>
+                <dt>Source</dt><dd>@if($inquiry->source)<i class="bi {{ InquiryStatus::sourceIcon($inquiry->source) }} me-1"></i>{{ $inquiry->source }}@else<span class="muted">Not recorded</span>@endif</dd>
+                <dt>Received</dt><dd>{{ \Carbon\Carbon::parse($inquiry->date)->format('j M Y') }}</dd>
+            </dl>
         </div>
-
-        <!-- Recent Followups -->
-        <div class="glass-card p-4">
-            <div class="d-flex align-items-center justify-content-between mb-4">
-                <h5 class="mb-0" style="font-weight: 700;"><i class="bi bi-chat-square-text me-2 text-primary"></i>Recent Follow-up Activity</h5>
-                <a href="{{ route('followups.create', $inquiry->id) }}" class="modern-btn btn-primary-modern py-1 px-3" style="font-size:0.8rem; padding: 6px 12px !important;">
-                    <i class="bi bi-plus-circle"></i> Add Follow-up
-                </a>
+        <div class="acco-card cred-card">
+            <div class="card-head"><h2>Credibility</h2><b class="cred-value">{{ $credValue }}%</b></div>
+            <div class="cred-scale" aria-label="Credibility {{ $credValue }}%, {{ $cred['label'] }}">
+                @foreach(InquiryStatus::CREDIBILITY as [$min, $label])
+                    <span class="{{ $cred['label'] === $label ? 'on' : '' }}">{{ $label }}</span>
+                @endforeach
             </div>
-
-            @if($inquiry->followups->count() > 0)
-                <div class="modern-timeline">
-                    @foreach($inquiry->followups as $followup)
-                        @php
-                            $contactIcon = 'bi-chat-dots-fill';
-                            $iconColor = 'var(--accent-color)';
-                            switch(strtolower($followup->type_of_contact)) {
-                                case 'phone': $contactIcon = 'bi-telephone-fill'; $iconColor = 'var(--info-color)'; break;
-                                case 'email': $contactIcon = 'bi-envelope-fill'; $iconColor = 'var(--danger-color)'; break;
-                                case 'whatsapp': $contactIcon = 'bi-whatsapp'; $iconColor = 'var(--success-color)'; break;
-                            }
-                        @endphp
-                        <div class="position-relative">
-                            <!-- Dot indicators -->
-                            <div class="timeline-dot" style="background-color: {{ $iconColor }};"></div>
-                            
-                            <div class="timeline-card">
-                                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-1 mb-2">
-                                    <h6 class="mb-0 fw-bold" style="color: {{ $iconColor }}">
-                                        <i class="bi {{ $contactIcon }} me-2"></i>
-                                        {{ ucfirst($followup->type_of_contact) }}
-                                    </h6>
-                                    <small class="text-muted" style="font-size: 0.8rem;">
-                                        <i class="bi bi-calendar-event me-1"></i>
-                                        {{ \Carbon\Carbon::parse($followup->followup_date)->format('M d, Y h:i A') }}
-                                    </small>
-                                </div>
-                                <p class="mb-0 text-secondary" style="font-size: 0.92rem;">{{ $followup->remarks ?? 'No comments recorded.' }}</p>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-                
-                <div class="text-center mt-4 pt-2">
-                    <a href="{{ url('/inquiries/' . $inquiry->id . '/followups') }}" class="modern-btn btn-secondary-modern py-1 px-4" style="font-size: 0.85rem;">
-                        View All Activity Log ({{ $inquiry->followups->count() }}) <i class="bi bi-arrow-right-circle ms-1"></i>
-                    </a>
-                </div>
-            @else
-                <div class="text-center py-5">
-                    <i class="bi bi-chat-square-dots text-muted display-4 d-block mb-3"></i>
-                    <p class="text-muted mb-0">No follow-ups recorded for this client yet.</p>
-                    <a href="{{ route('followups.create', $inquiry->id) }}" class="modern-btn btn-primary-modern mt-3" style="font-size:0.85rem;">
-                        Record First Follow-up
-                    </a>
-                </div>
-            @endif
+            <div class="cred-bar"><i style="width: {{ $credValue }}%; background: {{ $cred['color'] }}"></i></div>
         </div>
-    </div>
+    </aside>
 </div>
+
+<nav class="detail-actionbar acco-mobile-only" aria-label="Quick actions">
+    <a href="tel:{{ $digits }}"><i class="bi bi-telephone"></i>Call</a>
+    <a href="https://wa.me/{{ $digits }}" target="_blank" rel="noopener" class="wa"><i class="bi bi-whatsapp"></i>WhatsApp</a>
+    <button type="button" data-sheet-open="followup-sheet"><i class="bi bi-chat-left-text"></i>Follow-up</button>
+    <a href="{{ route('inquiry.quotation', $inquiry->id) }}"><i class="bi bi-file-earmark-text"></i>Quote</a>
+</nav>
+
+<x-sheet id="followup-sheet" title="Add follow-up">
+    @include('partials.followup-form', ['inquiry' => $inquiry])
+</x-sheet>
 @endsection
+
+@if($errors->hasAny(['type_of_contact', 'followup_date', 'remarks']))
+    @push('scripts')
+        <script>window.ACCO && ACCO.openSheet('followup-sheet');</script>
+    @endpush
+@endif

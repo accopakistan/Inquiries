@@ -1,42 +1,31 @@
 {{-- filepath: resources/views/export-status.blade.php --}}
 @extends('layout.master')
 
+@section('title', 'Export by status')
+
 @section('content')
-<div class="d-flex flex-column gap-1 mb-4">
-    <h2 class="display-font mb-0" style="font-weight: 800; letter-spacing: -0.03em;">Export Inquiries by Status</h2>
-    <p class="text-secondary mb-0">Select an inquiry status category to download a styled Excel worksheet.</p>
-</div>
+<x-page-header title="Export" subtitle="Download inquiries as a spreadsheet." />
+@include('partials.export-tabs')
 
-<div class="row">
-    <div class="col-lg-6 offset-lg-3">
-        <div class="glass-card p-4">
-            <form method="POST" action="{{ route('inquiries.exportStatus') }}">
-                @csrf
-                
-                <h5 class="mb-4 text-primary" style="font-weight: 700;"><i class="bi bi-file-earmark-excel me-2"></i>Filter Status Selection</h5>
-
-                <p class="text-secondary" style="font-size:0.9rem; line-height: 1.5; margin-bottom: 20px;">
-                    The resulting file will contain columns formatted for printing: **ID, Client Name, Contact Number, Project Type, Date of Inquiry**, and a blank **Remarks** column for custom physical notation.
-                </p>
-
-                <div class="form-group-custom">
-                    <label for="status" class="form-label-custom">Select Project Status</label>
-                    <select name="status" id="status" class="modern-select" required>
-                        <option value="">-- Choose Status --</option>
-                        @foreach (\App\Models\Inquiry::STATUSES as $statusOption)
-                            <option value="{{ $statusOption }}">{{ $statusOption }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="mt-4 pt-2 d-flex gap-2">
-                    <button type="submit" class="modern-btn btn-primary-modern flex-grow-1 flex-md-grow-0">
-                        <i class="bi bi-download"></i> Export Excel
-                    </button>
-                    <a href="/inquiries" class="modern-btn btn-secondary-modern">Back to Inquiries</a>
-                </div>
-            </form>
+<div class="acco-card form-card">
+    <h2 class="form-card-title">By status</h2>
+    <p class="sec-note">An Excel sheet set up for printing, with <b>ID, client name, contact number, project type and date of inquiry</b>, plus an empty <b>Remarks</b> column for handwritten notes.</p>
+    <form method="POST" action="{{ route('inquiries.exportStatus') }}">
+        @csrf
+        <fieldset class="acco-field">
+            <legend>Status <span aria-hidden="true">*</span></legend>
+            <div class="acco-chips choice">
+                @foreach(\App\Support\InquiryStatus::all() as $s)
+                    <label class="acco-chip">
+                        <input type="radio" name="status" value="{{ $s }}" @checked(old('status') === $s) required>
+                        <span class="chip-dot" style="background: {{ \App\Support\InquiryStatus::color($s) }}"></span>{{ $s }}
+                    </label>
+                @endforeach
+            </div>
+        </fieldset>
+        <div class="form-actions">
+            <button type="submit" class="acco-btn acco-btn-primary"><i class="bi bi-download"></i>Download Excel</button>
         </div>
-    </div>
+    </form>
 </div>
 @endsection
