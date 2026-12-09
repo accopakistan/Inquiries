@@ -93,6 +93,39 @@
     </x-card>
 </div>
 
+<section class="acco-card trend-card" id="trend" aria-labelledby="trend-title">
+    <div class="trend-head">
+        <div class="trend-title">
+            <h2 id="trend-title">Inquiry trends</h2>
+            <p id="trend-sub">Loading…</p>
+        </div>
+        <div class="trend-controls">
+            <div class="trend-seg" role="group" aria-label="Group by">
+                <button type="button" data-range="days" aria-pressed="false">Days</button>
+                <button type="button" data-range="months" aria-pressed="true">Months</button>
+                <button type="button" data-range="years" aria-pressed="false">Years</button>
+            </div>
+            <label for="trend-source" class="visually-hidden">Source</label>
+            <select id="trend-source" class="acco-input trend-source">
+                <option value="*">All sources</option>
+                @foreach(\App\Support\InquiryStatus::SOURCES as $src => $icon)
+                    <option value="{{ $src }}">{{ $src }}</option>
+                @endforeach
+                <option value="">Source not recorded</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="trend-legend" id="trend-legend" role="group" aria-label="Show or hide lines"></div>
+
+    <div class="trend-canvas">
+        <canvas id="trend-chart" role="img" aria-label="Line chart of inquiries received, quotations sent, pending, completed and cancelled over time"></canvas>
+        <p class="trend-empty" id="trend-empty" hidden><i class="bi bi-graph-up"></i><span></span></p>
+    </div>
+
+    <p class="trend-note"><i class="bi bi-info-circle"></i>Each point counts the inquiries received in that day, month or year. Quotation sent, pending, completed and cancelled show where those inquiries stand today, because the system keeps only each inquiry's current status.</p>
+</section>
+
 <div class="dash-grid rev">
     <x-card title="Today's follow-ups" :link="route('today.followups')" link-label="See all">
         @if($todayFollowups->isEmpty())
@@ -147,3 +180,196 @@
     </div>
 </x-card>
 @endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+    if (!window.Chart) return;
+    const data = @json($trend);
+    const canvas = document.getElementById('trend-chart');
+    const legendEl = document.getElementById('trend-legend');
+    const subEl = document.getElementById('trend-sub');
+    const sourceEl = document.getElementById('trend-source');
+    const segButtons = document.querySelectorAll('.trend-seg [data-range]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // "all" is every inquiry received; the rest are by current status.
+    const SERIES = [
+        { key: 'all', label: 'Received', light: '#1E356B', dark: '#C9D8F5', fill: true },
+        { key: 'Quotation Sent', label: 'Quotation sent', light: '#2991FB', dark: '#4AA6FF' },
+        { key: 'Pending', label: 'Pending', light: '#CA8A04', dark: '#FBBF24' },
+        { key: 'Completed', label: 'Completed', light: '#059669', dark: '#34D399' },
+        { key: 'Cancelled', label: 'Cancelled', light: '#DC2626', dark: '#F87171' },
+    ];
+    const hidden = new Set();
+    let range = 'months';
+    let chart = null;
+
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const pad = (n) => String(n).padStart(2, '0');
+    const [ty, tm, td] = data.today.split('-').map(Number);
+
+    function periods() {
+        const list = [];
+        if (range === 'days') {
+            for (let i = 29; i >= 0; i--) {
+                const d = new Date(Date.UTC(ty, tm - 1, td - i));
+                list.push({ key: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`, label: `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}` });
+            }
+        } else if (range === 'months') {
+            for (let i = 11; i >= 0; i--) {
+                const d = new Date(Date.UTC(ty, tm - 1 - i, 1));
+                const m = d.getUTCMonth();
+                list.push({ key: `${d.getUTCFullYear()}-${pad(m + 1)}`, label: `${MONTHS[m]} ’${String(d.getUTCFullYear()).slice(2)}` });
+            }
+        } else {
+            const years = data.years.map((r) => +r[0]).filter(Boolean);
+            const first = years.length ? Math.min(...years) : ty;
+            for (let y = first; y <= ty; y++) list.push({ key: String(y), label: String(y) });
+        }
+        return list;
+    }
+
+    function aggregate(list) {
+        const source = sourceEl.value;
+        const index = new Map(list.map((p, i) => [p.key, i]));
+        const out = Object.fromEntries(SERIES.map((s) => [s.key, new Array(list.length).fill(0)]));
+        data[range].forEach(([p, status, src, c]) => {
+            if (source !== '*' && src !== source) return;
+            const i = index.get(String(p));
+            if (i === undefined) return;
+            out.all[i] += c;
+            if (out[status]) out[status][i] += c;
+        });
+        return out;
+    }
+
+    function themeColour(s) { return document.documentElement.classList.contains('dark-theme') ? s.dark : s.light; }
+    function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+    const sum = (arr) => arr.reduce((a, b) => a + b, 0);
+
+    function renderLegend(values) {
+        legendEl.innerHTML = '';
+        SERIES.forEach((s) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'trend-key';
+            btn.setAttribute('aria-pressed', hidden.has(s.key) ? 'false' : 'true');
+            btn.style.setProperty('--k', themeColour(s));
+            const dot = document.createElement('span'); dot.className = 'k-dot';
+            const name = document.createElement('span'); name.className = 'k-name'; name.textContent = s.label;
+            const total = document.createElement('b'); total.textContent = sum(values[s.key]).toLocaleString('en-US');
+            btn.append(dot, name, total);
+            btn.addEventListener('click', () => {
+                hidden.has(s.key) ? hidden.delete(s.key) : hidden.add(s.key);
+                if (hidden.size === SERIES.length) hidden.delete(s.key); // keep at least one line
+                draw();
+            });
+            legendEl.appendChild(btn);
+        });
+    }
+
+    function renderSubtitle(values, list) {
+        const what = range === 'days' ? 'Last 30 days' : range === 'months' ? 'Last 12 months' : `${list[0].label} to ${list[list.length - 1].label}`;
+        const from = sourceEl.value === '*' ? '' : ` · from ${sourceEl.value || 'unrecorded sources'}`;
+        const received = sum(values.all);
+        const won = sum(values.Completed);
+        const rate = received ? Math.round(won / received * 100) : 0;
+        subEl.textContent = `${what}${from} · ${received.toLocaleString('en-US')} received · ${rate}% completed`;
+    }
+
+    function draw() {
+        const list = periods();
+        const values = aggregate(list);
+        renderLegend(values);
+        renderSubtitle(values, list);
+
+        const empty = document.getElementById('trend-empty');
+        empty.hidden = sum(values.all) > 0;
+        if (!empty.hidden) {
+            const when = range === 'days' ? 'in the last 30 days' : range === 'months' ? 'in the last 12 months' : 'yet';
+            empty.querySelector('span').textContent = `No inquiries ${sourceEl.value === '*' ? '' : 'from this source '}received ${when}.`;
+        }
+
+        const ink2 = cssVar('--acco-ink-2') || '#46536E';
+        const mute = cssVar('--acco-mute') || '#7A869F';
+        const line = cssVar('--acco-line') || '#E6EBF3';
+        const surface = cssVar('--acco-surface') || '#fff';
+        const ctx = canvas.getContext('2d');
+
+        const datasets = SERIES.map((s) => {
+            const colour = themeColour(s);
+            let background = 'transparent';
+            if (s.fill) {
+                const g = ctx.createLinearGradient(0, 0, 0, canvas.clientHeight || 340);
+                g.addColorStop(0, colour + '33');
+                g.addColorStop(1, colour + '00');
+                background = g;
+            }
+            return {
+                label: s.label,
+                data: values[s.key],
+                hidden: hidden.has(s.key),
+                borderColor: colour,
+                backgroundColor: background,
+                fill: !!s.fill,
+                borderWidth: s.fill ? 3 : 2.25,
+                tension: 0.35,
+                cubicInterpolationMode: 'monotone',
+                pointRadius: list.length > 20 ? 0 : 3,
+                pointHoverRadius: 5,
+                pointBackgroundColor: surface,
+                pointBorderColor: colour,
+                pointBorderWidth: 2,
+            };
+        });
+
+        if (chart) chart.destroy();
+        chart = new Chart(canvas, {
+            type: 'line',
+            data: { labels: list.map((p) => p.label), datasets },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: reduced ? false : { duration: 600, easing: 'easeOutQuart' },
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#0F1B33', titleColor: '#fff', bodyColor: '#E9EFFA',
+                        borderColor: 'rgba(255,255,255,.12)', borderWidth: 1, padding: 12, cornerRadius: 12,
+                        titleFont: { family: 'Plus Jakarta Sans', weight: '700', size: 13 },
+                        bodyFont: { family: 'Plus Jakarta Sans', size: 12.5 },
+                        boxPadding: 6, usePointStyle: true,
+                        callbacks: { label: (c) => ` ${c.dataset.label}: ${c.parsed.y.toLocaleString('en-US')}` },
+                    },
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        border: { color: line },
+                        ticks: { color: mute, font: { family: 'Plus Jakarta Sans', size: 12 }, maxRotation: 0, autoSkipPadding: 12 },
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: line },
+                        border: { display: false },
+                        ticks: { color: ink2, precision: 0, font: { family: 'Plus Jakarta Sans', size: 12 }, padding: 8 },
+                    },
+                },
+            },
+        });
+    }
+
+    segButtons.forEach((btn) => btn.addEventListener('click', () => {
+        range = btn.dataset.range;
+        segButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        draw();
+    }));
+    sourceEl.addEventListener('change', draw);
+    document.addEventListener('acco:themechange', draw);
+    draw();
+})();
+</script>
+@endpush

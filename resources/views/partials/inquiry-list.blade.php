@@ -39,6 +39,9 @@
                             <td class="t-contact">
                                 @if($item->source)<i class="bi {{ InquiryStatus::sourceIcon($item->source) }}" title="Source: {{ $item->source }}" aria-label="Source: {{ $item->source }}"></i>@endif
                                 <a href="https://wa.me/{{ $digits }}" target="_blank" rel="noopener" title="Chat on WhatsApp">{{ $item->phone }}</a>
+                                @if($item->phone)
+                                    <button type="button" class="copy-btn" data-copy="{{ $item->phone }}" title="Copy number" aria-label="Copy {{ $item->phone }}"><i class="bi bi-copy"></i></button>
+                                @endif
                             </td>
                             <td class="col-cat">{{ $item->projectType->title ?? '—' }}</td>
                             <td><x-status-pill :status="$item->status" /></td>
@@ -83,20 +86,29 @@
     <ul class="inq-cards only-narrow">
         @foreach($data as $item)
             <li>
-                <a href="{{ route('inquiry.view', $item->id) }}" class="inq-card" target="_blank" rel="noopener" style="--sc: {{ InquiryStatus::color($item->status) }}">
+                {{-- The name link stretches over the whole card, so the card stays one tap
+                     target while the copy button above it keeps working on its own. --}}
+                <div class="inq-card" style="--sc: {{ InquiryStatus::color($item->status) }}">
                     <span class="inq-top">
                         <span class="acco-avatar sm">{{ InquiryStatus::initials($item->name) }}</span>
                         <span class="inq-main">
-                            <b>{{ $item->name }}</b>
+                            <a href="{{ route('inquiry.view', $item->id) }}" class="inq-link" target="_blank" rel="noopener"><b>{{ $item->name }}</b></a>
                             <span>{{ $item->projectType->title ?? 'No category' }}{{ $item->location ? ' · ' . $item->location : '' }}</span>
                         </span>
                         <i class="bi bi-chevron-right inq-chev" aria-hidden="true"></i>
                     </span>
+                    @if($item->phone)
+                        <span class="inq-phone">
+                            <i class="bi bi-telephone" aria-hidden="true"></i>
+                            <span class="num">{{ $item->phone }}</span>
+                            <button type="button" class="copy-btn" data-copy="{{ $item->phone }}" aria-label="Copy {{ $item->phone }}"><i class="bi bi-copy"></i><span>Copy</span></button>
+                        </span>
+                    @endif
                     <span class="inq-bottom">
                         <x-status-pill :status="$item->status" />
                         <span class="inq-meta">#{{ $item->id }} · {{ \Carbon\Carbon::parse($item->date)->format('d M') }} · {{ (int) $item->credibility }}%</span>
                     </span>
-                </a>
+                </div>
             </li>
         @endforeach
     </ul>

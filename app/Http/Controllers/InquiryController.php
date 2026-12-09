@@ -103,8 +103,27 @@ class InquiryController extends Controller
         $lastMonth = now()->startOfMonth()->subMonth();
         $lastMonthCount = Inquiry::whereYear('date', $lastMonth->year)->whereMonth('date', $lastMonth->month)->count();
 
+        // Trend chart: inquiries received per day (last 30), month (last 12) and year,
+        // split by their current status and source. Rows are [period, status, source, count].
+        $trendRows = function (string $periodSql, ?string $from) {
+            return Inquiry::selectRaw("$periodSql as p, status, COALESCE(source, '') as src, COUNT(*) as c")
+                ->when($from, fn ($q) => $q->whereRaw('DATE(`date`) >= ?', [$from]))
+                ->whereRaw('YEAR(`date`) >= 2000') // skip mistyped years such as 0026
+                ->groupBy('p', 'status', 'src')
+                ->get()
+                ->map(fn ($r) => [(string) $r->p, $r->status, $r->src, (int) $r->c])
+                ->values();
+        };
+        $trend = [
+            'today' => now()->toDateString(),
+            'days' => $trendRows('DATE(`date`)', now()->subDays(29)->toDateString()),
+            'months' => $trendRows("DATE_FORMAT(`date`, '%Y-%m')", now()->startOfMonth()->subMonths(11)->toDateString()),
+            'years' => $trendRows('YEAR(`date`)', null),
+        ];
+
         // Pass all data to the dashboard view
         return view('index', compact(
+            'trend',
             'categoryCounts',
             'todayFollowups',
             'thisMonthCount',

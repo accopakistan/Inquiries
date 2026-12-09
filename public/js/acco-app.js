@@ -267,5 +267,53 @@
         if (links[0]) links[0].classList.add('active');
     }
 
-    window.ACCO = { openSheet: open, closeSheet: close, toast: toast, setTheme: setTheme, isDark: isDark };
+    /* Copy buttons: <button data-copy="text"> --------------------------- */
+    function copyText(text) {
+        // Prefer the clipboard API; if it is missing (plain-http addresses such as a
+        // LAN IP) or the browser refuses it, copy through a hidden field instead.
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(function () { return copyWithField(text); });
+        }
+        return copyWithField(text);
+    }
+    function copyWithField(text) {
+        return new Promise(function (resolve, reject) {
+            var field = document.createElement('textarea');
+            field.value = text;
+            field.setAttribute('readonly', '');
+            field.style.position = 'fixed';
+            field.style.opacity = '0';
+            document.body.appendChild(field);
+            field.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            field.remove();
+            ok ? resolve() : reject(new Error('copy failed'));
+        });
+    }
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-copy]');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var text = btn.getAttribute('data-copy');
+        copyText(text).then(function () {
+            toast('Copied ' + text);
+            var icon = btn.querySelector('i');
+            var label = btn.querySelector('span');
+            btn.classList.add('copied');
+            if (icon) icon.className = 'bi bi-check2';
+            if (label) label.textContent = 'Copied';
+            clearTimeout(btn._copyTimer);
+            btn._copyTimer = setTimeout(function () {
+                btn.classList.remove('copied');
+                if (icon) icon.className = 'bi bi-copy';
+                if (label) label.textContent = 'Copy';
+            }, 1600);
+        }).catch(function () {
+            toast('Could not copy. Select the number and copy it instead.', 'error');
+        });
+    });
+
+    window.ACCO = { openSheet: open, closeSheet: close, toast: toast, setTheme: setTheme, isDark: isDark, copy: copyText };
 })();
