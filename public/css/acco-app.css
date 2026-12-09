@@ -1038,69 +1038,70 @@ body.acco .glass-card h1 { color: #fff; text-align: center; font-size: 40px; fon
     .orb.o1 { left: 8%; top: 4%; width: 60px; height: 60px; }
 }
 
-/* Sign-in button: truck ride on submit (about 1.65s, see ANIMATION_MS in login.blade.php) */
-.truck-btn { isolation: isolate; }
-.truck-btn .tb-default { display: inline-flex; align-items: center; gap: 10px; transition: opacity 200ms ease, transform 260ms var(--acco-ease); }
-.truck-btn .tb-success {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
-    opacity: 0; transform: scale(.9); pointer-events: none; color: #1E356B;
+/* Sign-in button: a staff badge taps the site-gate reader, the barrier lifts and the
+   badge passes through (1.2s). The form submits as the barrier lifts (SUBMIT_AT_MS
+   in login.blade.php); the button then rests on "Signing in…". */
+.gate-btn { isolation: isolate; }
+.gate-btn .gb-default { display: inline-flex; align-items: center; gap: 10px; transition: opacity 180ms ease, transform 240ms var(--acco-ease); }
+.gate-btn .gb-final { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: #1E356B; opacity: 0; pointer-events: none; }
+.gate-btn .gb-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(30, 53, 107, .22); border-top-color: #2991FB; animation: acco-spin .7s linear infinite; }
+.gate-btn .gb-ground { position: absolute; left: 18px; right: 18px; bottom: 9px; height: 2px; opacity: 0; background: repeating-linear-gradient(90deg, rgba(30, 53, 107, .28) 0 8px, transparent 8px 15px); }
+.gate-btn .gb-badge {
+    position: absolute; left: calc(50% - 96px); top: 15px; width: 32px; height: 22px; border-radius: 5px;
+    background: linear-gradient(135deg, #1E356B, #1F4C9C); box-shadow: 0 4px 10px -4px rgba(15, 27, 51, .55);
+    opacity: 0; transform: translateX(-240px);
 }
-.truck-btn .tb-success i { color: #059669; font-size: 19px; }
-.truck-btn .tb-road {
-    position: absolute; left: 14px; right: 14px; bottom: 9px; height: 2px; opacity: 0;
-    background: repeating-linear-gradient(90deg, rgba(30, 53, 107, .35) 0 10px, transparent 10px 20px);
-    background-size: 20px 2px;
+.gate-btn .gb-badge::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; border-radius: 5px 5px 0 0; background: #2991FB; }
+.gate-btn .gb-badge .av { position: absolute; left: 4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: #CFE6FF; }
+.gate-btn .gb-badge .ln { position: absolute; left: 16px; top: 9px; width: 12px; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, .75); }
+.gate-btn .gb-badge .ln.s { top: 14px; width: 8px; opacity: .6; }
+.gate-btn .gb-gate { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.gate-btn .gb-post { position: absolute; left: calc(50% + 4px); bottom: 10px; width: 8px; height: 30px; border-radius: 3px; background: #1E356B; }
+.gate-btn .gb-light { position: absolute; left: 1px; top: 3px; width: 6px; height: 6px; border-radius: 50%; background: #F59E0B; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+.gate-btn .gb-arm {
+    position: absolute; left: calc(50% - 50px); top: 19px; width: 56px; height: 6px; border-radius: 3px;
+    background: repeating-linear-gradient(90deg, #2991FB 0 8px, #1E356B 8px 14px);
+    transform-origin: calc(100% - 3px) 50%;
 }
-.truck-btn .tb-vehicle { position: absolute; left: 50%; top: 8px; width: 74px; height: 36px; margin-left: -37px; opacity: 0; transform: translateX(-260px); }
-.truck-btn .tb-truck { display: block; width: 74px; height: 36px; overflow: visible; }
-.truck-btn .tb-truck .bed { fill: #1E356B; }
-.truck-btn .tb-truck .cab { fill: #2991FB; }
-.truck-btn .tb-truck .glass { fill: #CFE6FF; }
-.truck-btn .tb-truck .lamp { fill: #FFD66B; }
-.truck-btn .tb-truck .wheel { fill: #0F1B33; }
-.truck-btn .tb-truck .hub { fill: #fff; }
-.truck-btn .tb-block {
-    position: absolute; left: 14px; top: -6px; width: 22px; height: 18px; border-radius: 4px;
-    display: grid; place-items: center;
-    background: linear-gradient(135deg, #4FB3FF, #2991FB); color: #fff; font: 800 11px var(--acco-font);
-    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15);
-    opacity: 0; transform: translateY(-40px);
+
+.gate-btn.animating { pointer-events: none; }
+.gate-btn.animating::after { display: none; }
+.gate-btn.animating .gb-default { opacity: 0; transform: translateY(-18px); }
+.gate-btn.animating .gb-ground { animation: gb-fade 1200ms both; }
+.gate-btn.animating .gb-gate { animation: gb-fade 1200ms both; }
+.gate-btn.animating .gb-badge { animation: gb-badge 1200ms both; }
+.gate-btn.animating .gb-light { animation: gb-light 1200ms both; }
+.gate-btn.animating .gb-arm { animation: gb-arm 1200ms both; }
+.gate-btn.animating .gb-final { animation: gb-final 1200ms both; }
+@keyframes gb-fade { 0%, 6% { opacity: 0; } 16%, 84% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes gb-badge {
+    0%, 6% { opacity: 0; transform: translateX(-240px); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+    14% { opacity: 1; }
+    34% { transform: translateX(0); }
+    39% { transform: translateX(7px); }      /* tap the reader */
+    45%, 56% { transform: translateX(0); animation-timing-function: cubic-bezier(.5, 0, .75, .3); }
+    84% { opacity: 1; transform: translateX(190px); }
+    92%, 100% { opacity: 0; transform: translateX(220px); }
 }
-.truck-btn.animating { pointer-events: none; }
-.truck-btn.animating::after { display: none; }
-.truck-btn.animating .tb-default { opacity: 0; transform: translateY(-18px); }
-.truck-btn.animating .tb-road { animation: tb-road-show 1650ms linear both, tb-road-move 360ms linear infinite; }
-.truck-btn.animating .tb-vehicle { animation: tb-vehicle 1650ms both; }
-.truck-btn.animating .tb-truck .wheel, .truck-btn.animating .tb-truck .hub { transform-box: fill-box; transform-origin: center; }
-.truck-btn.animating .tb-block { animation: tb-block 1650ms both; }
-.truck-btn.animating .tb-success { animation: tb-success 1650ms both; }
-@keyframes tb-road-show { 0%, 12% { opacity: 0; } 20%, 82% { opacity: 1; } 92%, 100% { opacity: 0; } }
-@keyframes tb-road-move { to { background-position: -20px 0; } }
-@keyframes tb-vehicle {
-    0%, 12% { opacity: 0; transform: translateX(-260px); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-    16% { opacity: 1; }
-    40% { transform: translateX(0); }
-    42% { transform: translateX(-3px); }
-    44%, 62% { transform: translateX(0); animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
-    66% { transform: translateX(-6px); animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
-    90% { opacity: 1; transform: translateX(300px); }
-    100% { opacity: 0; transform: translateX(300px); }
+@keyframes gb-light {
+    0%, 39% { background: #F59E0B; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    41% { background: #10B981; box-shadow: 0 0 0 0 rgba(16, 185, 129, .7); }
+    55% { background: #10B981; box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    100% { background: #10B981; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
-@keyframes tb-block {
-    0%, 40% { opacity: 0; transform: translateY(-40px); }
-    44% { opacity: 1; }
-    52% { transform: translateY(2px); }
-    56% { transform: translateY(-3px); }
-    60%, 100% { opacity: 1; transform: translateY(0); }
+@keyframes gb-arm {
+    0%, 44% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+    58% { transform: rotate(88deg); }
+    63% { transform: rotate(74deg); }
+    68%, 100% { transform: rotate(80deg); }
 }
-@keyframes tb-success { 0%, 84% { opacity: 0; transform: scale(.9); } 100% { opacity: 1; transform: scale(1); } }
-.truck-btn.animating .tb-success { pointer-events: none; }
-/* Empty field: a quick nudge instead of the ride */
-.truck-btn.nudge { animation: tb-nudge 360ms var(--acco-ease); }
-@keyframes tb-nudge { 25%, 75% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+@keyframes gb-final { 0%, 84% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: none; } }
+/* Empty field: a quick nudge instead of the gate */
+.gate-btn.nudge { animation: gb-nudge 360ms var(--acco-ease); }
+@keyframes gb-nudge { 25%, 75% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) {
-    .truck-btn.animating .tb-vehicle, .truck-btn.animating .tb-road { display: none; }
-    .truck-btn.animating .tb-success { animation: none; opacity: 1; transform: none; }
+    .gate-btn.animating .gb-badge, .gate-btn.animating .gb-gate, .gate-btn.animating .gb-ground { display: none; }
+    .gate-btn.animating .gb-final { animation: none; opacity: 1; transform: none; }
 }
 
 /* Branded preloader and page-change progress bar */

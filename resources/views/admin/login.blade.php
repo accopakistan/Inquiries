@@ -94,22 +94,17 @@
                     <p class="glass-note warn" id="caps-warn" hidden><i class="bi bi-capslock-fill"></i>Caps Lock is on</p>
                 </div>
 
-                {{-- On submit: the label slides away, a truck rolls in, an ACCO block drops
-                     into its bed, the truck drives off and the button settles on a tick. --}}
-                <button type="submit" class="glass-submit truck-btn stagger" style="--i:6" id="auth-submit">
-                    <span class="tb-default"><span class="lbl">Sign in</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-                    <span class="tb-success" aria-hidden="true"><i class="bi bi-check2-circle"></i>Welcome back</span>
-                    <span class="tb-road" aria-hidden="true"></span>
-                    <span class="tb-vehicle" aria-hidden="true">
-                    <span class="tb-block">A</span>
-                    <svg class="tb-truck" viewBox="0 0 74 36">
-                        <rect class="bed" x="2" y="6" width="46" height="20" rx="3"/>
-                        <path class="cab" d="M50 10h12l9 9v7a2 2 0 0 1-2 2H50z"/>
-                        <path class="glass" d="M54 13h7l5 5h-12z"/>
-                        <rect class="lamp" x="69" y="21" width="3" height="3" rx="1"/>
-                        <circle class="wheel" cx="14" cy="28" r="5"/><circle class="hub" cx="14" cy="28" r="2"/>
-                        <circle class="wheel" cx="60" cy="28" r="5"/><circle class="hub" cx="60" cy="28" r="2"/>
-                    </svg>
+                {{-- On submit: the label slides away, an ACCO staff badge slides in and taps the
+                     gate reader, the light turns green, the barrier lifts, the badge passes
+                     through and the button settles on "Signing in…". --}}
+                <button type="submit" class="glass-submit gate-btn stagger" style="--i:6" id="auth-submit">
+                    <span class="gb-default"><span class="lbl">Sign in</span><i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                    <span class="gb-final" aria-hidden="true"><span class="gb-spin"></span>Signing in…</span>
+                    <span class="gb-ground" aria-hidden="true"></span>
+                    <span class="gb-badge" aria-hidden="true"><i class="av"></i><i class="ln"></i><i class="ln s"></i></span>
+                    <span class="gb-gate" aria-hidden="true">
+                        <span class="gb-arm"></span>
+                        <span class="gb-post"><i class="gb-light"></i></span>
                     </span>
                     <span class="visually-hidden" aria-live="polite" id="tb-status"></span>
                 </button>
@@ -158,14 +153,14 @@
             var submit = document.getElementById('auth-submit');
             var email = document.getElementById('email');
             var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var ANIMATION_MS = 1650; // keep in step with the truck keyframes in acco-app.css
+            var SUBMIT_AT_MS = 850; // the barrier is up by now; see the gate keyframes in acco-app.css
 
             form.addEventListener('submit', function (e) {
                 if (form.dataset.go === '1') return;           // second pass: really submit
                 e.preventDefault();
                 if (submit.classList.contains('animating')) return;
 
-                // Empty field: no truck ride, just a nudge and focus.
+                // Empty field: no gate animation, just a nudge and focus.
                 var missing = !email.value.trim() ? email : (!pw.value ? pw : null);
                 if (missing) {
                     missing.classList.add('is-invalid');
@@ -178,7 +173,7 @@
                 submit.setAttribute('aria-busy', 'true');
                 document.getElementById('tb-status').textContent = 'Signing in';
                 var go = function () { form.dataset.go = '1'; form.requestSubmit ? form.requestSubmit(submit) : form.submit(); };
-                setTimeout(go, reduced ? 0 : ANIMATION_MS);
+                setTimeout(go, reduced ? 0 : SUBMIT_AT_MS);
             });
 
             // Coming back with the Back button: reset the button.
