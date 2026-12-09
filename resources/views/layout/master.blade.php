@@ -35,6 +35,8 @@
     @stack('styles')
 </head>
 <body class="acco">
+    @include('partials.preloader')
+    <div class="acco-progress" id="acco-progress" aria-hidden="true"><i></i></div>
     <a href="#acco-main" class="visually-hidden-focusable">Skip to content</a>
 
     <div class="acco-shell">

@@ -315,5 +315,34 @@
         });
     });
 
+    /* Slim progress bar while the next page loads ------------------------ */
+    var progress = document.getElementById('acco-progress');
+    var progressTimer = null;
+    function startProgress() {
+        if (!progress) return;
+        progress.classList.remove('run');
+        void progress.offsetWidth;
+        progress.classList.add('run');
+        clearTimeout(progressTimer);
+        progressTimer = setTimeout(function () { progress.classList.remove('run'); }, 10000);
+    }
+    // Exports download a file and never leave the page.
+    var isExport = function (url) { return /\/export/.test(url); };
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target && a.target !== '_self') return;
+        if (a.hasAttribute('download') || a.origin !== location.origin || isExport(a.pathname)) return;
+        if (a.pathname === location.pathname && a.search === location.search) return; // same page / hash link
+        // Leave in-page handlers (live-search paging, sheets) a tick to cancel first.
+        setTimeout(function () { if (!e.defaultPrevented) startProgress(); }, 0);
+    });
+    document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if ((form.target && form.target !== '_self') || isExport(form.action)) return;
+        setTimeout(function () { if (!e.defaultPrevented) startProgress(); }, 0);
+    });
+    window.addEventListener('pageshow', function () { if (progress) progress.classList.remove('run'); });
+
     window.ACCO = { openSheet: open, closeSheet: close, toast: toast, setTheme: setTheme, isDark: isDark, copy: copyText };
 })();
